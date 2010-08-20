@@ -25,7 +25,7 @@ chmod +x rvm-install-system-wide
 sudo ./rvm-install-system-wide</code></pre>
 On the installer's advice, we also have to change our .bashrc file (~/.bashrc). Change <code>[ -z "$PS1" ] && return</code> near the top to <code>if [[ -n "$PS1" ]] ; then</code> and add an extra <code>fi</code> on its own line at the end.
 
-Now we need to actually install a ruby. We'll be using ruby 1.9.2, since that fixes a bunch of issues, particularly those related to performance, in earlier releases of the 1.9 branch. To do so, simply run <code>sudo rvm install 1.9.2</code> and wait while rvm downloads and compiles it. This will take a while on our poor atoms, so find a good book.
+First we need to install libopenssl-ruby: <code>sudo rvm package install openssl</code>. This will take a while on our poor atoms, so find a good book. When that's done, we need to actually install a ruby. We'll be using ruby 1.9.2, since that fixes a bunch of issues, particularly those related to performance, in earlier releases of the 1.9 branch. To do so, simply run <code>sudo rvm install 1.9.2 -C --with-openssl-dir=/usr/local/rvm/usr</code> and wait while rvm downloads and compiles it. This will also take a while. I hope that book is engrossing.
 
 h3. Fix grub
 
