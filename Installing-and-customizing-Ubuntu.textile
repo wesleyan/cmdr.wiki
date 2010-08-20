@@ -162,7 +162,7 @@ tar xvfz cortesi-qtile-38488ba.tar.gz
 cd cortesi-qtile-38488ba/
 sudo python setup.py install</code></pre>
 
-Then save the following as /root/.config/qtile/config.py:
+Then save the following as /home/roomtrol/.config/qtile/config.py:
 
 <pre><code>from libqtile.manager import Key, Screen
 from libqtile.command import lazy
