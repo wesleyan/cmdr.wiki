@@ -11,6 +11,18 @@ sudo apt-get dist-upgrade</code></pre>
 Install needed packages:
 <pre><code>sudo apt-get install couchdb xorg xorg-dev nvidia-current libusb-dev build-essential pkg-config evtouch python-software-properties xdg-utils python-xlib rubygems1.8 ruby1.8-dev libopenssl-ruby</code></pre>
 
+h3. Fix grub
+
+Edit /etc/grub.d/00_header, and comment out lines such that the bottom looks like this:
+
+<pre><code>cat << EOF
+#if [ \${recordfail} = 1 ]; then
+#  set timeout=-1
+#else
+  set timeout=${GRUB_TIMEOUT}
+#fi
+EOF</code></pre>
+
 h3. Add init files
 
 Save the following as /etc/init/X.conf:
