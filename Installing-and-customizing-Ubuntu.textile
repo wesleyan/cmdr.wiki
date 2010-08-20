@@ -48,6 +48,7 @@ rm -rf xf86-video-displaylink</code></pre>
 h3. Configurating Xorg
 
 Copy the following to /etc/X11/xorg.conf:
+
 <pre><code>Section "Files"
 	ModulePath   "/usr/lib/xorg/modules"
 	ModulePath   "/usr/local/lib/xorg/modules"
@@ -106,4 +107,5 @@ EndSection</pre></code>
 h3. Fix touchscreen orientation
 
 Edit /usr/share/hal/fdi/policy/20thirdparty/50-eGalax.fdi and add this line
+
 <pre><code><merge key="input.x11_options.swapx" type="string">1</merge></pre></code>
