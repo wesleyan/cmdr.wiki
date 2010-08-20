@@ -155,7 +155,7 @@ Section "ServerLayout"
         InputDevice "dummy"
 EndSection</code></pre>
 
-h3. Fix touchscreen orientation
+h3. (ANTIQUATED: Only necessary for iMo 7" Pivot touchscreens from our pilot systems) Fix touchscreen orientation
 
 Edit /usr/share/hal/fdi/policy/20thirdparty/50-eGalax.fdi and add this line
 
