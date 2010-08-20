@@ -243,7 +243,7 @@ Create a database called "rooms". Add the following document:
 
 h3. Set up IR transceiver
 
-Add the IguanaWorks source to apt:
+Add the IguanaWorks source to apt by editing /etc/apt/sources.list.  Add the following:
 
 <pre><code>deb http://iguanaworks.net/downloads/debian binary-amd64/</code></pre>
 
