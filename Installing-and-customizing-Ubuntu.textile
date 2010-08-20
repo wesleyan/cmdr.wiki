@@ -7,3 +7,17 @@ h1. Customizing install
 When the computer boots up, log into the account created earlier. Run
 <pre><code>sudo apt-get update
 sudo apt-get dist-upgrade</code></pre>
+
+Install needed packages:
+<pre><code>sudo apt-get install couchdb xorg nvidia-current</code</pre
+
+h2. Add X init file
+Save the following as /etc/init/X.conf:
+<pre><code>description     "X11"
+
+start on (filesystem
+        and started hal)
+stop on runlevel [06]
+respawn
+
+exec startx /usr/lib/X11/xinit/xinitrc</pre</code>
