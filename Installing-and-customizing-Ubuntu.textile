@@ -211,6 +211,91 @@ Create a database called "rooms". Add the following document:
    }
 }</code></pre>
 
+h3. Set up IR transceiver
+
+Add the IguanaWorks source to apt:
+
+<pre><code>deb http://iguanaworks.net/downloads/debian binary-amd64/</code></pre>
+
+<pre><code>sudo apt-get update
+sudo apt-get install iguanair</code></pre>
+
+Select none, none when asked. Plug in the IR transceiver and do <pre><code>sudo /etc/init.d/iguanaIR restart</code></pre>
+
+Now we need to compile our own version of lirc, with support for iguanaIR.
+
+<pre><code>mkdir ~/lirc
+cd ~/lirc
+sudo apt-get build-dep lirc
+sudo apt-get -b source lirc
+sudo dpkg -i lirc_0.8.6-0ubuntu2_amd64.deb</code></pre>
+
+Replace /etc/lirc/hardware.conf with the following
+
+<pre><code># /etc/lirc/hardware.conf
+#
+#Chosen Remote Control
+REMOTE="None"
+REMOTE_MODULES=""
+REMOTE_DRIVER=""
+REMOTE_DEVICE=""
+REMOTE_LIRCD_CONF=""
+REMOTE_LIRCD_ARGS=""
+
+#Chosen IR Transmitter
+TRANSMITTER="None"
+TRANSMITTER_MODULES=""
+TRANSMITTER_DRIVER="iguanaIR"
+TRANSMITTER_DEVICE="/dev/iguanaIR/0"
+TRANSMITTER_LIRCD_CONF=""
+TRANSMITTER_LIRCD_ARGS=""
+
+#Enable lircd
+START_LIRCD="false"
+
+#Don't start lircmd even if there seems to be a good config file
+#START_LIRCMD="false"
+
+#Try to load appropriate kernel modules
+LOAD_MODULES="true"
+
+# Default configuration files for your hardware if any
+LIRCMD_CONF=""
+
+#Forcing noninteractive reconfiguration
+#If lirc is to be reconfigured by an external application
+#that doesn't have a debconf frontend available, the noninteractive
+#frontend can be invoked and set to parse REMOTE and TRANSMITTER
+#It will then populate all other variables without any user input
+#If you would like to configure lirc via standard methods, be sure
+#to leave this set to "false"
+FORCE_NONINTERACTIVE_RECONFIGURATION="false"
+START_LIRCMD=""
+REMOTE_SOCKET=""
+TRANSMITTER_SOCKET=""</code></pre>
+
+Now, create or download an lircd.conf file, and put it in /etc/lircd.conf. Remove the init scripts that come with lirc by doing <pre><code>sudo update-rc.d -f lirc remove</code></pre>, and replace them with an upstart script /etc/init/lirc.conf:
+
+<pre><code>description "lircd"
+
+start on (filesystem and started hal)
+stop on runlevel [06]
+expect fork
+respawn
+
+exec lircd -H iguanaIR -d /dev/iguanaIR/0</code></pre>.
+
+Do the same for iguanaIR: <pre><code>sudo update-rc.d -f iguanaIR remove</code></pre>, and in /etc/init/iguanaIR.conf
+
+<pre><code>description "iguanaIR"
+
+start on (filesystem and started hal)
+stop on runlevel [06]
+expect fork
+respawn
+
+exec igdaemon</code></pre>
+
 h3. Set up nginx
 
 Install
