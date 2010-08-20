@@ -70,14 +70,19 @@ And this as /etc/init/roomtrol.conf:
 
 h3. Make display-link devices work
 
+To make DisplayLink devices work, we need two things: udlfb and the xorg displaylink driver.
+
+Visit udlfb's git repo: http://git.plugable.com/gitphp/index.php?p=udlfb&a=summary and grab the snapshot of udlfb-0.4
+
 Run the following commands:
-<pre><code>wget http://projects.unbit.it/downloads/udlfb-0.2.3_and_xf86-video-displaylink-0.3.tar.gz
-tar xvfz  udlfb-0.2.3_and_xf86-video-displaylink-0.3.tar.gz
+<pre><code>tar xvfz  udlfb.tar
 cd udlfb
 make && sudo make install && sudo depmod -a
 cd ..
-rm -rf udlfb
-rm -rf xf86-video-displaylink</code></pre>
+rm -rf udlfb</code></pre>
+
+Installing the displaylink driver is much easier, as it is in Lucid's repositories.
+<pre><code>sudo apt-get install xserver-xorg-video-displaylink</code></pre>
 
 h3. Configurating Xorg
 
