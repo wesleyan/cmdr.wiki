@@ -21,7 +21,7 @@ Save the following as /etc/init/X.conf:
   stop on runlevel \[06\]
   respawn
 
-  exec startx /usr/lib/X11/xinit/xinitrc</pre></code>
+  exec startx /usr/lib/X11/xinit/xinitrc</code></pre>
 
 And this as /etc/init/wescontrol.conf:
 <pre><code>description "WesControl daemon script"
@@ -32,7 +32,7 @@ And this as /etc/init/wescontrol.conf:
   start on (filesystem and started hal)
   stop on runlevel \[6\]
 
-  exec wescontrol</pre></code>
+  exec wescontrol</code></pre>
 
 h3. Make display-link devices work
 
@@ -102,13 +102,13 @@ Section "ServerLayout"
 	Screen "screen0"
 #	InputDevice "touchscreen" "CorePointer"
 	InputDevice "dummy"
-EndSection</pre></code>
+EndSection</code></pre>
 
 h3. Fix touchscreen orientation
 
 Edit /usr/share/hal/fdi/policy/20thirdparty/50-eGalax.fdi and add this line
 
-<pre><code><merge key="input.x11_options.swapx" type="string">1</merge></pre></code>
+<pre><code><merge key="input.x11_options.swapx" type="string">1</merge></code></pre>
 
 Also change "longtouched_action" to "down" and "longtouchtimer" to 30.
 
@@ -220,7 +220,7 @@ Create web directory and permission it appropriately
 
 <pre><code>sudo mkdir /var/www
 sudo chown -R wescontrol /var/www
-sudo chgrp -R wescontrol /var/www</pre></code>
+sudo chgrp -R wescontrol /var/www</code></pre>
 
 h4. Configure nginx
 
