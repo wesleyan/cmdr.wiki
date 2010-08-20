@@ -214,6 +214,10 @@ h3. Set up nginx
 
 Install
 
-<pre><code>sudo add-apt-repository ppa:jdub/devel
-sudo apt-get update
-sudo apt-get install nginx</code></pre>
+<pre><code>sudo apt-get install lighthttpd</code></pre>
+
+Create web directory and permission it appropriately
+
+<pre><code>sudo mkdir /var/www
+sudo chown -R wescontrol /var/www
+sudo chgrp -R wescontrol /var/www</pre></code>
