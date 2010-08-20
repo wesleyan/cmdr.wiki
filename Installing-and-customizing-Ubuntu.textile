@@ -1,6 +1,10 @@
 h1. Installing Ubuntu
 
-Install the server 10.04 CD as normal, creating one user (name: "roomtrol", password: labuser password). Select no automatic updates when prompted. On the package selection screen, choose only OpenSSH and continue with install. When prompted, install grub2 to the usb stick. Remove the installation media and let the computer reboot.
+Download Ubuntu Server 10.04: http://releases.ubuntu.com/lucid/ubuntu-10.04-server-amd64.iso
+
+Write it to your preferred media (CD/DVD/flash drive)
+
+Install as normal, creating one user (name: "roomtrol", password: labuser password). Select no automatic updates when prompted. On the package selection screen, choose only OpenSSH and continue with install. When prompted, install grub2 to the usb stick. Remove the installation media and let the computer reboot.
 
 h1. Customizing install
 
