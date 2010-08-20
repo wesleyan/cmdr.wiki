@@ -207,13 +207,13 @@ Find the latest gem and download it to the computer. Alternatively, grab the sou
 
 <pre><code>sudo gem build roomtrol.gemspec</code></pre>
 
-Once you have a gem, run: <pre><code>sudo gem install wescontrol.gem</code></pre> This will take awhile while it installs all the dependencies, but when it's finished everything should be installed.
+Once you have a gem, run: <pre><code>sudo gem install roomtrol-X.X.X.gem</code></pre> X's are the current version of the gem you've built.  This will take awhile while it installs all the dependencies, but when it's finished everything should be installed.
 
 h3. Set the daemon to run automatically
 
-Add this to /etc/init/wescontrol-daemon.conf
+Add this to /etc/init/roomtrol-daemon.conf
 
-<pre><code>description "WesControl daemon script"
+<pre><code>description "Roomtrol daemon script"
 
 expect fork
 respawn
