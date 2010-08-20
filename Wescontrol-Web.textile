@@ -1,0 +1,1 @@
+Wescontrol Web will be built using "Sproutcore":http://www.sproutcore.com/ and a ruby-based backend (possibly running rails, though probably something thinner). Some interface mockups are attached.
