@@ -9,7 +9,7 @@ When the computer boots up, log into the account created earlier. Run
 sudo apt-get dist-upgrade</code></pre>
 
 Install needed packages:
-<pre><code>sudo apt-get install couchdb xorg xorg-dev nvidia-current libusb-dev build-essential pkg-config evtouch</code></pre>
+<pre><code>sudo apt-get install couchdb xorg xorg-dev nvidia-current libusb-dev build-essential pkg-config evtouch python-software-properties</code></pre>
 
 h3. Add init files
 
@@ -109,3 +109,14 @@ h3. Fix touchscreen orientation
 Edit /usr/share/hal/fdi/policy/20thirdparty/50-eGalax.fdi and add this line
 
 <pre><code><merge key="input.x11_options.swapx" type="string">1</merge></pre></code>
+
+h3. Install webkit-gtk
+
+Add the ppa:
+
+<pre><code>sudo add-apt-repository ppa:webkit-team/ppa</code></pre>
+
+And install:
+
+<pre><code>sudo apt-get update
+sudo apt-get install libwebkit-1.0-2</code></pre>
