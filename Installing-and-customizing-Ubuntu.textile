@@ -25,7 +25,9 @@ chmod +x rvm-install-system-wide
 sudo ./rvm-install-system-wide</code></pre>
 On the installer's advice, we also have to change our .bashrc file (~/.bashrc). Change <code>[ -z "$PS1" ] && return</code> near the top to <code>if [[ -n "$PS1" ]] ; then</code> and add an extra <code>fi</code> on its own line at the end.
 
-First we need to install libopenssl-ruby: <code>sudo rvm package install openssl</code>. This will take a while on our poor atoms, so find a good book. When that's done, we need to actually install a ruby. We'll be using ruby 1.9.2, since that fixes a bunch of issues, particularly those related to performance, in earlier releases of the 1.9 branch. To do so, simply run <code>sudo rvm install 1.9.2 -C --with-openssl-dir=/usr/local/rvm/usr</code> and wait while rvm downloads and compiles it. This will also take a while. I hope that book is engrossing.
+First we need to install libopenssl-ruby: <code>sudo rvm package install openssl</code>. This will take a while on our poor atoms, so find a good book. When that's done, we need to actually install a ruby. We'll be using ruby 1.9.2, since that fixes a bunch of issues, particularly those related to performance, in earlier releases of the 1.9 branch. To do so, simply run <code>sudo rvm install 1.9.2 -C --with-openssl-dir=/usr/local/rvm/usr</code> and wait while rvm downloads and compiles it. This will also take a while. I hope that book is engrossing. In any case I had to do this like four times to get the OpenSSL thing right, so you're not in much of a position to complain.
+
+Anyways...
 
 h3. Fix grub
 
@@ -52,17 +54,6 @@ Save the following as /etc/init/X.conf (remove the backslashes):
   respawn
 
   exec startx /usr/lib/X11/xinit/xinitrc</code></pre>
-
-And this as /etc/init/roomtrol.conf:
-<pre><code>description "Roomtrol daemon script"
-
-  expect fork
-  respawn
-
-  start on (filesystem and started hal)
-  stop on runlevel \[06\]
-
-  exec roomtrol</code></pre>
 
 h3. Make DisplayLink devices work
 
@@ -234,6 +225,7 @@ cd couchrest
 gem build couchrest.gemspec
 gem install couchrest-1.0.0.gem
 gem install roomtrol-X.X.X.gem
+rvm wrapper 1.9.2 bootup roomtrol #this creates a wrapper script that calls rvm
 exit</code></pre>
 The X's are the current version of the gem you've built.  This will take awhile while it installs all the dependencies, but when it's finished everything should be installed.
 
@@ -250,7 +242,7 @@ start on (filesystem
       and started hal)
 stop on runlevel [06]
 
-exec /var/lib/gems/1.9.0/bin/roomtrol --system --fork</code></pre>
+exec bootup_roomtrol --system --fork</code></pre>
 
 h3. Set up CouchDB
 
