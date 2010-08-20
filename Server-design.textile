@@ -17,3 +17,9 @@ h3. _What_ do we want to store on the server
 
 h3. How does the web application communicate with the server?
 * Probably run eventmachine/"node.js":http://nodejs.org/ or something comparable on the server
+
+h3. How does the server communicate with the client?
+* It would be kind of cool if the server could just add state entries to the couchdb database which the client is watching
+** However, this may not really be practical/desireable
+* If the clients are running an eventmachine style server, there could just be a RESTful API for updating values
+** Probably the best option
