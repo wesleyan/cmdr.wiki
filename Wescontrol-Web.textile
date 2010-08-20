@@ -1,1 +1,21 @@
 Wescontrol Web will be built using "Sproutcore":http://www.sproutcore.com/ and a ruby-based backend (possibly running rails, though probably something thinner). Some interface mockups are in the downloads section.
+
+h3. Features
+* "User" features
+** Lets user control every room
+** Lets user see information and statistics for every room and whole installation
+*** Projector bulb information
+*** Average use time of projector per day
+*** Number of users who use each component
+** Lets user see what rooms are currently being used, and all information about each room
+** Lets user push emergency messages to every room or specific rooms
+* "Admin" features
+** Lets admin deploy new image to specific or all machines
+** Lets admin change configuration files on specific machines
+*** Configure components in room, as well as their drivers
+
+h3. Built around 3 "big" features
+* Control
+* Monitor
+** Approximate power usage
+* Configure
