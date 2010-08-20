@@ -242,7 +242,7 @@ start on (filesystem
       and started hal)
 stop on runlevel [06]
 
-exec /var/lib/gems/1.8/bin/wescontrol-daemon --system --fork</code></pre>
+exec /var/lib/gems/1.9.0/bin/roomtrol --system --fork</code></pre>
 
 h3. Set up CouchDB
 
