@@ -144,7 +144,9 @@ Also change "longtouched_action" to "down" and "longtouchtimer" to 30.
 
 h3. Install Chrome
 
-<pre><code>wget http://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+<pre><code>
+sudo apt-get install libgconf
+sudo wget http://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
 sudo dpkg -i google-chrome-stable_current_amd64.deb</code></pre>
 
 h3. Install qtile
