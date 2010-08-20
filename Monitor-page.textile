@@ -1,0 +1,27 @@
+h2. Features
+
+The monitor page should show both a good overview of how the system is functioning along with any problems, as well as detailed statistics at various levels of organization (by room, building etc.)
+
+h3. News feed
+
+* A news-feed should should recent activity
+** Banal events (projectors turned on), possible issues (projectors left on, lamps nearing their end, filters needing to be replaced, etc.)
+** Errors/serious issues should be prioritized (rooms unreachable, devices unplugged, etc.)
+
+h3. Overview graphs
+
+* System utilization
+** For example, show percentage of rooms in use over time
+** Maybe some measure of electricity usage?
+
+h3. Notifications
+
+* User should be able to set notifications for various channels (email, SMS, IM, etc.) 
+** Notify things like when a projector bulb is nearly out, error conditions (like room down)
+
+h3. Fine grain
+
+* Per-room statistics
+** Show graphs and data for room utilization
+** Show any events pertaining to that room
+** Allow setting of notifications for just that room
