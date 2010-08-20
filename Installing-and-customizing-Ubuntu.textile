@@ -13,6 +13,12 @@ Install needed packages:
 
 For graphics drivers, do <code>nvidia-current</code> or <code>xorg-driver-fglrx</code> for nvidia and ATI respectively.
 
+h3. Symlink Ruby 1.9 binaries
+
+We want to use ruby1.9 for everything, so it's easiest (and best, because we want shebang lines with <code>#!/usr/bin/env ruby</code> to provide the right ruby version) to symlink the ruby1.9 binaries to just ruby.
+<pre><code>sudo ln -s /usr/bin/ruby1.9 /usr/bin/ruby
+sudo ln -s /usr/bin/gem1.9 /usr/bin/gem</code></pre>
+
 h3. Fix grub
 
 Edit /etc/grub.d/00_header, and comment out lines such that the bottom looks like this:
