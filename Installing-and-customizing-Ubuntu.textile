@@ -23,6 +23,8 @@ Edit /etc/grub.d/00_header, and comment out lines such that the bottom looks lik
 #fi
 EOF</code></pre>
 
+Then run <code>sudo update-grub</code>
+
 h3. Add init files
 
 Save the following as /etc/init/X.conf:
