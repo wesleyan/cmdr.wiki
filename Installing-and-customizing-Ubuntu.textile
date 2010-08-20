@@ -223,7 +223,6 @@ h3. Set up CouchDB
 Create a database called "rooms". Add the following document:
 <pre><code>{
    "_id": "_design/wescontrol_web",
-   "_rev": "4-6b06e3d4bb5f9a4ca0dcb0f3c5a10e61",
    "language": "javascript",
    "views": {
        "building": {
