@@ -3,7 +3,7 @@ So a big question is how to structure the client/server relationship between the
 h3. How does the client communicate with the server?
 * Run the client daemon in something like "Event machine":http://rubyeventmachine.com/, which keeps a comet-like connection to the server and sends updates in client state
 ** Alternatively, have the event machine be a separate program that communicates with the main daemon using either dbus or drb
-*Actually, probably best if the daemon just updates the database on the server itself
+* Actually, probably best if the daemon just updates the database on the server itself
 ** I think I'm going to redefine dbus_signal such that in addition to signalling dbus it also updates the server
 
 h3. How do we want to store information on the server?
