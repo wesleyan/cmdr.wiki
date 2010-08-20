@@ -1,6 +1,6 @@
 h1. Installing Ubuntu
 
-Install the server 9.10 CD as normal, creating one user (name: "wescontrol", password: labuser password). Select no automatic updates when prompted. On the package selection screen, choose only OpenSSH and continue with install. When prompted, install grub2 to the usb stick. Remove the installation media and let the compute reboot.
+Install the server 10.04 CD as normal, creating one user (name: "wescontrol", password: labuser password). Select no automatic updates when prompted. On the package selection screen, choose only OpenSSH and continue with install. When prompted, install grub2 to the usb stick. Remove the installation media and let the compute reboot.
 
 h1. Customizing install
 
@@ -9,7 +9,7 @@ When the computer boots up, log into the account created earlier. Run
 sudo apt-get dist-upgrade</code></pre>
 
 Install needed packages:
-<pre><code>sudo apt-get install couchdb xorg xorg-dev nvidia-current libusb-dev build-essential pkg-config</code></pre>
+<pre><code>sudo apt-get install couchdb xorg xorg-dev nvidia-current libusb-dev build-essential pkg-config xf86-video-displaylink=</code></pre>
 
 h3. Add init files
 
@@ -41,3 +41,63 @@ Run the following commands:
 tar xvfz  udlfb-0.2.3_and_xf86-video-displaylink-0.3.tar.gz
 cd udlfb
 make && sudo make install && sudo depmod -a
+cd ..
+rm -rf udlfb
+rm -rf xf86-video-displaylink</pre></code>
+
+h3. Configurating Xorg
+Copy the following to /etc/X11/xorg.conf:
+<pre><code>Section "Files"
+	ModulePath   "/usr/lib/xorg/modules"
+	ModulePath   "/usr/local/lib/xorg/modules"
+	FontPath     "/usr/share/fonts/X11/misc"
+	FontPath     "/usr/share/fonts/X11/cyrillic"
+	FontPath     "/usr/share/fonts/X11/100dpi/:unscaled"
+	FontPath     "/usr/share/fonts/X11/75dpi/:unscaled"
+	FontPath     "/usr/share/fonts/X11/Type1"
+	FontPath     "/usr/share/fonts/X11/100dpi"
+	FontPath     "/usr/share/fonts/X11/75dpi"
+	FontPath     "/var/lib/defoma/x-ttcidfont-conf.d/dirs/TrueType"
+EndSection
+
+Section "Module"
+	Load  "glx"
+EndSection
+
+Section "InputDevice"
+	Identifier  "Keyboard0"
+	Driver      "kbd"
+EndSection
+
+Section "InputDevice"
+	Identifier "dummy"
+	Driver "void"
+	Option "Device" "/dev/input/mice"
+EndSection
+
+Section "Device"
+	Identifier	"DisplayLinkDevice"
+	Driver		"displaylink"
+	Option		"fbdev" "/dev/fb0"
+EndSection
+
+Section "Screen"
+	Identifier	"screen0"
+	Device		"DisplayLinkDevice"
+	Monitor		"monitor0"
+	#SubSection "Display"
+	#	Depth 24
+	#	Modes "800x480"
+	#EndSubSection
+EndSection
+
+Section "Monitor"
+	Identifier "monitor0"
+EndSection
+
+Section "ServerLayout"
+	Identifier "Default Layout"
+	Screen "screen0"
+#	InputDevice "touchscreen" "CorePointer"
+	InputDevice "dummy"
+EndSection</pre></code>
