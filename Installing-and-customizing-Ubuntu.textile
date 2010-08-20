@@ -89,58 +89,70 @@ h3. Configurating Xorg
 Copy the following to /etc/X11/xorg.conf:
 
 <pre><code>Section "Files"
-	ModulePath   "/usr/lib/xorg/modules"
-	ModulePath   "/usr/local/lib/xorg/modules"
-	FontPath     "/usr/share/fonts/X11/misc"
-	FontPath     "/usr/share/fonts/X11/cyrillic"
-	FontPath     "/usr/share/fonts/X11/100dpi/:unscaled"
-	FontPath     "/usr/share/fonts/X11/75dpi/:unscaled"
-	FontPath     "/usr/share/fonts/X11/Type1"
-	FontPath     "/usr/share/fonts/X11/100dpi"
-	FontPath     "/usr/share/fonts/X11/75dpi"
-	FontPath     "/var/lib/defoma/x-ttcidfont-conf.d/dirs/TrueType"
+        ModulePath   "/usr/lib/xorg/modules"
+        ModulePath   "/usr/local/lib/xorg/modules"
+        FontPath     "/usr/share/fonts/X11/misc"
+        FontPath     "/usr/share/fonts/X11/cyrillic"
+        FontPath     "/usr/share/fonts/X11/100dpi/:unscaled"
+        FontPath     "/usr/share/fonts/X11/75dpi/:unscaled"
+        FontPath     "/usr/share/fonts/X11/Type1"
+        FontPath     "/usr/share/fonts/X11/100dpi"
+        FontPath     "/usr/share/fonts/X11/75dpi"
+        FontPath     "/var/lib/defoma/x-ttcidfont-conf.d/dirs/TrueType"
 EndSection
 
 Section "Module"
-	Load  "glx"
+        Load  "glx"
 EndSection
 
 Section "InputDevice"
-	Identifier  "Keyboard0"
-	Driver      "kbd"
+        Identifier  "Keyboard0"
+        Driver      "kbd"
 EndSection
 
 Section "InputDevice"
-	Identifier "dummy"
-	Driver "void"
-	Option "Device" "/dev/input/mice"
+        Identifier "dummy"
+        Driver "void"
+        Option "Device" "/dev/input/mice"
+EndSection
+
+Section "InputDevice"
+        Identifier "touchscreen"
+        Driver "evdev"
+        Option "Device" "/dev/input/event5"
+        Option "DeviceName" "touchscreen"
+        Option "ReportingMode" "Raw"
+        Option "SendCoreEvents" "On"
+        Option "Calibrate" "1"
+        Option "InvertX" "true"
+        Option "InvertY" "true"
 EndSection
 
 Section "Device"
-	Identifier	"DisplayLinkDevice"
-	Driver		"displaylink"
-	Option		"fbdev" "/dev/fb0"
+        Identifier      "DisplayLinkDevice"
+        Driver          "displaylink"
+        Option          "fbdev" "/dev/fb1"
 EndSection
 
 Section "Screen"
-	Identifier	"screen0"
-	Device		"DisplayLinkDevice"
-	Monitor		"monitor0"
-	#SubSection "Display"
-	#	Depth 24
-	#	Modes "800x480"
-	#EndSubSection
+        Identifier      "screen0"
+        Device          "DisplayLinkDevice"
+        Monitor         "monitor0"
+        SubSection "Display"
+                Depth 24
+                Modes "800x480"
+        EndSubSection
 EndSection
 
 Section "Monitor"
-	Identifier "monitor0"
+        Identifier "monitor0"
 EndSection
 
 Section "ServerLayout"
-	Identifier "Default Layout"
-	Screen "screen0"
-#	InputDevice "touchscreen" "CorePointer"
-	InputDevice "dummy"
+        Identifier "Default Layout"
+        Screen "screen0"
+        InputDevice "touchscreen" "CorePointer"
+        InputDevice "dummy"
 EndSection</code></pre>
 
 h3. Fix touchscreen orientation
