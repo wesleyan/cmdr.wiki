@@ -203,7 +203,11 @@ h1. Installing WesControl
 
 h3. Installing the daemon
 
-Find the latest gem (or build it from the source) and download it to the computer. Then run <pre><code>sudo gem install wescontrol.gem</code></pre> This will take awhile while it installs all the dependencies, but when it's finished everything should be installed.
+Find the latest gem and download it to the computer. Alternatively, grab the source from this repository and extract.  Run the following commands from within the roomtrol source directory:
+
+<pre><code>sudo gem build roomtrol.gemspec</code></pre>
+
+Once you have a gem, run: <pre><code>sudo gem install wescontrol.gem</code></pre> This will take awhile while it installs all the dependencies, but when it's finished everything should be installed.
 
 h3. Set the daemon to run automatically
 
