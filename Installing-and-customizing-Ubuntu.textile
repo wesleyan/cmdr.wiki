@@ -170,3 +170,40 @@ h1. Installing WesControl
 h3. Installing the daemon
 
 Find the latest gem (or build it from the source) and download it to the computer. Then run <pre><code>sudo gem install wescontrol.gem</code></pre> This will take awhile while it installs all the dependencies, but when it's finished everything should be installed.
+
+h3. Set the daemon to run automatically
+
+Add this to /etc/init/wescontrol-daemon.conf
+<code><pre>description "WesControl daemon script"
+
+expect fork
+respawn
+
+start on (filesystem
+      and started hal)
+stop on runlevel [06]
+
+exec /var/lib/gems/1.8/bin/wescontrol-daemon --system --fork</code></pre>
+
+h3. Set up CouchDB
+
+Create a database called "rooms". Add the following document:
+<pre><code>{
+   "_id": "_design/wescontrol_web",
+   "_rev": "4-6b06e3d4bb5f9a4ca0dcb0f3c5a10e61",
+   "language": "javascript",
+   "views": {
+       "building": {
+           "map": "function(doc) {\n\tif(doc.class && doc.class == \"Building\" && doc.attributes && doc.attributes[\"name\"])\n\t{\n\t\temit([doc._id, 0], {name: doc.attributes[\"name\"], guid: doc._id, rooms:[]});\n\t}\n\tif(doc.class && doc.class == \"Room\" && doc.belongs_to)\n\t{\n\t\temit([doc.belongs_to, 1], {guid: doc._id, name: doc.attributes.name, building: doc.belongs_to, devices: [], attributes: doc.attributes});\n\t}\n\tif(doc.device && doc.belongs_to)\n\t{\n\t\t//the [0] in the key makes sure all of the devices are sorted after the other docs\n\t\temit([[0], 2], {\n\t\t\tguid: doc._id, name: doc.attributes.name, room: doc.belongs_to, state_vars: doc.attributes.state_vars\n\t\t});\n\t}\n}"
+       },
+       "sources": {
+           "map": "function(doc) {\n  if(doc.source && doc.belongs_to)\n      emit(doc.belongs_to, doc);\n\n}"
+       },
+       "actions": {
+           "map": "function(doc) {\n  if(doc.action && doc.belongs_to)\n      emit(doc.belongs_to, doc);\n\n}"
+       }
+   },
+   "filters": {
+       "device": "function(doc, req) { if(doc.device)return true; return false; }"
+   }
+}</code></pre>
