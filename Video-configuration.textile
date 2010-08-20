@@ -1,3 +1,3 @@
 h3. Install stuff
 
-<pre><code>sudo apt-get install ffmpeg transcode</code></pre>
+<pre><code>sudo apt-get install ffmpeg transcode ivtv-utils</code></pre>
