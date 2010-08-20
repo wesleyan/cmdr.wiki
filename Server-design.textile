@@ -1,0 +1,12 @@
+So a big question is how to structure the client/server relationship between the devices and the central controlling server. Below are some of my ideas (note that client refers to the individual wescontrol devices, and server to the central server):
+
+h3. How does the client communicate with the server?
+* Run the client daemon in something like "Event machine":http://rubyeventmachine.com/, which keeps a comet-like connection to the server and sends updates in client state
+** Alternatively, have the event machine be a separate program that communicates with the main daemon using either dbus or drb
+
+h3. How do we want to store information on the server?
+* An SQL database
+* Something like "couchdb":http://couchdb.apache.org/
+
+h3. How does the web application communicate with the server?
+* Probably run eventmachine/"node.js":http://nodejs.org/ or something comparable on the server
