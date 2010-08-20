@@ -13,6 +13,14 @@ Install needed packages:
 
 For graphics drivers, do <code>nvidia-current</code> or <code>xorg-driver-fglrx</code> for nvidia and ATI respectively.
 
+h3. Manually install RubyGems 1.3.7
+
+The current gem requires RubyGems >= 1.3.6 to install and the package in the Ubuntu repos is currently 1.3.5, so we need to download and install it manually:
+<pre><code>wget http://production.cf.rubygems.org/rubygems/rubygems-1.3.7.tgz
+tar zxvf rubygems-1.3.7.tgz
+cd rubygems-1.3.7
+ruby setup.rb</code></pre>
+
 h3. Symlink Ruby 1.9 binaries
 
 We want to use ruby1.9 for everything, so it's easiest (and best, because we want shebang lines with <code>#!/usr/bin/env ruby</code> to provide the right ruby version) to symlink the ruby1.9 binaries to just ruby.
