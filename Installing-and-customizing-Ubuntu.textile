@@ -24,15 +24,15 @@ respawn
 exec startx /usr/lib/X11/xinit/xinitrc</pre></code>
 
 And this as /etc/init/wescontrol.conf:
-<pre><code>description "WesControl daemon script"
+==<pre><code>description "WesControl daemon script"
 
 expect fork
 respawn
 
 start on (filesystem and started hal)
-stop on runlevel \[6\]
+stop on runlevel [6]
 
-exec wescontrol</pre></code>
+exec wescontrol</pre></code>==
 
 h3. Make display-link devices work
 
@@ -46,6 +46,7 @@ rm -rf udlfb
 rm -rf xf86-video-displaylink</pre></code>
 
 h3. Configurating Xorg
+
 Copy the following to /etc/X11/xorg.conf:
 <pre><code>Section "Files"
 	ModulePath   "/usr/lib/xorg/modules"
