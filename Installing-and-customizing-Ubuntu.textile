@@ -162,3 +162,5 @@ setuidgid wescontrol google-chrome --kiosk http://129.133.125.148:4020/tp5 &
 qtile</code></pre>
 
 h3. Install the fonts
+
+Download the fonts.zip file from github and copy it to the computer. Extract to /usr/share/fonts. (Note: you probably need to apt-get install unzip to extract the files).
