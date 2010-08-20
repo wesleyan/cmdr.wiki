@@ -8,5 +8,9 @@ h3. How do we want to store information on the server?
 * An SQL database
 * Something like "couchdb":http://couchdb.apache.org/
 
+h3. _What_ do we want to store on the server
+* Obviously current state of all clients
+* Historical data? How much? For how long?
+
 h3. How does the web application communicate with the server?
 * Probably run eventmachine/"node.js":http://nodejs.org/ or something comparable on the server
