@@ -53,8 +53,8 @@ Save the following as /etc/init/X.conf (remove the backslashes):
 
   exec startx /usr/lib/X11/xinit/xinitrc</code></pre>
 
-And this as /etc/init/wescontrol.conf:
-<pre><code>description "WesControl daemon script"
+And this as /etc/init/roomtrol.conf:
+<pre><code>description "Roomtrol daemon script"
 
   expect fork
   respawn
@@ -62,7 +62,7 @@ And this as /etc/init/wescontrol.conf:
   start on (filesystem and started hal)
   stop on runlevel \[06\]
 
-  exec wescontrol</code></pre>
+  exec roomtrol</code></pre>
 
 h3. Make display-link devices work
 
@@ -191,15 +191,15 @@ h3. Configure X start up behavior
 Save the following as /usr/lib/X11/xinit/xinitrc
 
 <pre><code>xsetroot -cursor /usr/share/X11/empty_cursor.xbm /usr/share/X11/empty_cursor.xbm
-sed -i 's/"exited_cleanly": false/"exited_cleanly": true/' /home/wescontrol/.config/google-chrome/Default/Preferences
-setuidgid wescontrol google-chrome --kiosk http://129.133.125.148:4020/tp5 &
+sed -i 's/"exited_cleanly": false/"exited_cleanly": true/' /home/roomtrol/.config/google-chrome/Default/Preferences
+setuidgid roomtrol google-chrome --kiosk http://localhost:4020/tp5 &
 qtile</code></pre>
 
 h3. Install the fonts
 
 Download the fonts.zip file from github and copy it to the computer. Extract to /usr/share/fonts. (Note: you probably need to apt-get install unzip to extract the files).
 
-h1. Installing WesControl
+h1. Installing Roomtrol
 
 h3. Installing the daemon
 
