@@ -25,7 +25,7 @@ chmod +x rvm-install-system-wide
 sudo ./rvm-install-system-wide</code></pre>
 On the installer's advice, we also have to change our .bashrc file (~/.bashrc). Change <code>[ -z "$PS1" ] && return</code> near the top to <code>if [[ -n "$PS1" ]] ; then</code> and add an extra <code>fi</code> on its own line at the end.
 
-Now we need to actually install a ruby. We'll be using ruby 1.9.2, since that fixes a bunch of issues, particularly those related to performance, in earlier releases of the 1.9 branch. To do so, simply run <code>sudo rvm install 1.9.2</code> and wait while rvm downloads and compiles it.
+Now we need to actually install a ruby. We'll be using ruby 1.9.2, since that fixes a bunch of issues, particularly those related to performance, in earlier releases of the 1.9 branch. To do so, simply run <code>sudo rvm install 1.9.2</code> and wait while rvm downloads and compiles it. This will take a while on our poor atoms, so find a good book.
 
 h3. Fix grub
 
@@ -221,9 +221,21 @@ h3. Installing the daemon
 
 Find the latest gem and download it to the computer. Alternatively, grab the source from this repository and extract.  Run the following commands from within the roomtrol source directory:
 
-<pre><code>sudo gem build roomtrol.gemspec</code></pre>
+<pre><code>gem build roomtrol.gemspec</code></pre>
 
-Once you have a gem, run: <pre><code>sudo gem install roomtrol-X.X.X.gem</code></pre> X's are the current version of the gem you've built.  This will take awhile while it installs all the dependencies, but when it's finished everything should be installed.
+(However, at the moment the gem version of couchrest (which we use to communicate with CouchDB) seems to be broken, as it asks for an old version of the json gem which is no longer available. We can get around this by installing the latest version from the git repository. These instructions may become unnecessary at some point in the future.)
+
+Once you have a gem, run: 
+<pre><code>sudo su
+source /usr/local/lib/rvm
+rvm 1.9.2
+git clone git://github.com/couchrest/couchrest.git
+cd couchrest
+gem build couchrest.gemspec
+gem install couchrest-1.0.0.gem
+gem install roomtrol-X.X.X.gem
+exit</code></pre>
+The X's are the current version of the gem you've built.  This will take awhile while it installs all the dependencies, but when it's finished everything should be installed.
 
 h3. Set the daemon to run automatically
 
