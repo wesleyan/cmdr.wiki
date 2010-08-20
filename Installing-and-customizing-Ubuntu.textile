@@ -9,7 +9,7 @@ When the computer boots up, log into the account created earlier. Run
 sudo apt-get dist-upgrade</code></pre>
 
 Install needed packages:
-<pre><code>sudo apt-get install couchdb xorg xorg-dev nvidia-current libusb-dev build-essential pkg-config evtouch python-software-properties</code></pre>
+<pre><code>sudo apt-get install couchdb xorg xorg-dev nvidia-current libusb-dev build-essential pkg-config evtouch python-software-properties xdg-utils python-xlib</code></pre>
 
 h3. Add init files
 
@@ -110,13 +110,40 @@ Edit /usr/share/hal/fdi/policy/20thirdparty/50-eGalax.fdi and add this line
 
 <pre><code><merge key="input.x11_options.swapx" type="string">1</merge></pre></code>
 
-h3. Install webkit-gtk
+h3. Install Chrome
 
-Add the ppa:
+<pre><code>wget http://dl.google.com/dl/linux/direct/google-chrome-beta_current_amd64.deb
+sudo dpkg -i google-chrome-beta_current_amd64.deb</code></pre>
 
-<pre><code>sudo add-apt-repository ppa:webkit-team/ppa</code></pre>
+h3. Install qtile
 
-And install:
+Go to the "qtile github":http://github.com/cortesi/qtile and generate a tar.gz of the latest version. Let's say it's http://download.github.com/cortesi-qtile-38488ba.tar.gz.
 
-<pre><code>sudo apt-get update
-sudo apt-get install libwebkit-1.0-2</code></pre>
+<pre><code>wget http://download.github.com/cortesi-qtile-38488ba.tar.gz
+tar xvfz cortesi-qtile-38488ba.tar.gz
+cd cortesi-qtile-38488ba/
+sudo python setup.py</code></pre>
+
+Then save the following as ~/.config/qtile/config.py:
+
+<pre><code>from libqtile.manager import Key, Screen
+from libqtile.command import lazy
+from libqtile import layout, bar, widget
+
+keys = [
+    Key(
+        ["mod1"], "k",
+        lazy.layout.down()
+    )
+]
+groups = ["a"]
+
+layouts = [
+    layout.Max(),
+]
+
+screens = [
+    Screen(
+        bottom = None
+    )
+]</code></pre>
