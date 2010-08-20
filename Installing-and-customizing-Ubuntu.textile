@@ -9,7 +9,7 @@ When the computer boots up, log into the account created earlier. Run
 sudo apt-get dist-upgrade</code></pre>
 
 Install needed packages:
-<pre><code>sudo apt-get install couchdb xorg xorg-dev nvidia-current libusb-dev build-essential pkg-config xf86-video-displaylink=</code></pre>
+<pre><code>sudo apt-get install couchdb xorg xorg-dev nvidia-current libusb-dev build-essential pkg-config xf86-video-displaylink debhelper quilt automake xutils-dev</code></pre>
 
 h3. Add init files
 
@@ -24,26 +24,26 @@ respawn
 exec startx /usr/lib/X11/xinit/xinitrc</pre></code>
 
 And this as /etc/init/wescontrol.conf:
-==<pre><code>description "WesControl daemon script"
+<pre><code>description "WesControl daemon script"
 
 expect fork
 respawn
 
 start on (filesystem and started hal)
-stop on runlevel [6]
+stop on runlevel \[6\]
 
-exec wescontrol</pre></code>==
+exec wescontrol</pre></code>
 
 h3. Make display-link devices work
 
 Run the following commands:
-<pre><code>wget http://projects.unbit.it/downloads/udlfb-0.2.3_and_xf86-video-displaylink-0.3.tar.gz
+<pre>wget http://projects.unbit.it/downloads/udlfb-0.2.3_and_xf86-video-displaylink-0.3.tar.gz
 tar xvfz  udlfb-0.2.3_and_xf86-video-displaylink-0.3.tar.gz
 cd udlfb
 make && sudo make install && sudo depmod -a
 cd ..
 rm -rf udlfb
-rm -rf xf86-video-displaylink</pre></code>
+rm -rf xf86-video-displaylink</code>
 
 h3. Configurating Xorg
 
