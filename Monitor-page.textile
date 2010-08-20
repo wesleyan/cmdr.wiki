@@ -12,7 +12,8 @@ h3. Overview graphs
 
 * System utilization
 ** For example, show percentage of rooms in use over time
-** Maybe some measure of electricity usage?
+** Some metric of electricity
+** Projectors on over time
 
 h3. Notifications
 
