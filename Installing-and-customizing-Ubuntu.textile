@@ -9,9 +9,10 @@ When the computer boots up, log into the account created earlier. Run
 sudo apt-get dist-upgrade</code></pre>
 
 Install needed packages:
-<pre><code>sudo apt-get install couchdb xorg nvidia-current</code</pre
+<pre><code>sudo apt-get install couchdb xorg nvidia-current</code></pre>
 
-h2. Add X init file
+h3. Add init files
+
 Save the following as /etc/init/X.conf:
 <pre><code>description     "X11"
 
