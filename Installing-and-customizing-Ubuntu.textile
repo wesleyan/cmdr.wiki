@@ -9,7 +9,9 @@ When the computer boots up, log into the account created earlier. Run
 sudo apt-get dist-upgrade</code></pre>
 
 Install needed packages:
-<pre><code>sudo apt-get install couchdb xorg xorg-dev nvidia-current libusb-dev build-essential pkg-config evtouch python-software-properties xdg-utils python-xlib python-imaging rubygems1.8 ruby1.8-dev libopenssl-ruby daemontools</code></pre>
+<pre><code>sudo apt-get install couchdb xorg xorg-dev libusb-dev build-essential pkg-config xserver-xorg-input-evtouch python-software-properties xdg-utils python-xlib python-imaging rubygems1.8 ruby1.8-dev libopenssl-ruby daemontools</code></pre>
+
+For graphics drivers, do <code>nvidia-current</code> or <code>xorg-driver-fglrx</code> for nvidia and ATI respectively.
 
 h3. Fix grub
 
