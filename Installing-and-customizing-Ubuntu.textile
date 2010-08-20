@@ -138,7 +138,7 @@ Go to the "qtile github":http://github.com/cortesi/qtile and generate a tar.gz o
 <pre><code>wget http://download.github.com/cortesi-qtile-38488ba.tar.gz
 tar xvfz cortesi-qtile-38488ba.tar.gz
 cd cortesi-qtile-38488ba/
-sudo python setup.py</code></pre>
+sudo python setup.py install</code></pre>
 
 Then save the following as /root/.config/qtile/config.py:
 
