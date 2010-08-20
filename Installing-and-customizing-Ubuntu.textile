@@ -1,0 +1,9 @@
+h1. Installing Ubuntu
+
+Install the server 9.10 CD as normal, creating one user (name: "wescontrol", password: labuser password). Select no automatic updates when prompted. On the package selection screen, choose only OpenSSH and continue with install. When prompted, install grub2 to the usb stick. Remove the installation media and let the compute reboot.
+
+h1. Customizing install
+
+When the computer boots up, log into the account created earlier. Run
+<pre><code>sudo apt-get update
+sudo apt-get dist-upgrade</code></pre>
