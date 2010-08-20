@@ -25,3 +25,7 @@ h3. Fine grain
 ** Show graphs and data for room utilization
 ** Show any events pertaining to that room
 ** Allow setting of notifications for just that room
+
+h2. Initial design
+
+!https://github.com/downloads/mwylde/wescontrol/monitor.003.png!
