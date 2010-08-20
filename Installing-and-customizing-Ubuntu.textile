@@ -9,7 +9,7 @@ When the computer boots up, log into the account created earlier. Run
 sudo apt-get dist-upgrade</code></pre>
 
 Install needed packages:
-<pre><code>sudo apt-get install couchdb xorg xorg-dev libusb-dev build-essential pkg-config xserver-xorg-input-evtouch python-software-properties xdg-utils python-xlib python-imaging rubygems1.8 ruby1.8-dev libopenssl-ruby daemontools</code></pre>
+<pre><code>sudo apt-get install couchdb xorg xorg-dev libusb-dev build-essential pkg-config xserver-xorg-input-evtouch python-software-properties xdg-utils python-xlib python-imaging rubygems1.8 ruby1.8-dev libopenssl-ruby daemontools libxslt1.1</code></pre>
 
 For graphics drivers, do <code>nvidia-current</code> or <code>xorg-driver-fglrx</code> for nvidia and ATI respectively.
 
@@ -29,12 +29,12 @@ Then run <code>sudo update-grub</code>
 
 h3. Add init files
 
-Save the following as /etc/init/X.conf:
+Save the following as /etc/init/X.conf (remove the backslashes):
 <pre><code>description     "X11"
 
   start on (filesystem
         and started hal)
-  stop on runlevel [06]
+  stop on runlevel \[06\]
   respawn
 
   exec startx /usr/lib/X11/xinit/xinitrc</code></pre>
@@ -46,7 +46,7 @@ And this as /etc/init/wescontrol.conf:
   respawn
 
   start on (filesystem and started hal)
-  stop on runlevel \[6\]
+  stop on runlevel \[06\]
 
   exec wescontrol</code></pre>
 
