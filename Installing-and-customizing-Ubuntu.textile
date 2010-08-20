@@ -9,7 +9,7 @@ When the computer boots up, log into the account created earlier. Run
 sudo apt-get dist-upgrade</code></pre>
 
 Install needed packages:
-<pre><code>sudo apt-get install couchdb xorg xorg-dev nvidia-current libusb-dev build-essential pkg-config evtouch python-software-properties xdg-utils python-xlib python-imaging rubygems1.8 ruby1.8-dev libopenssl-ruby</code></pre>
+<pre><code>sudo apt-get install couchdb xorg xorg-dev nvidia-current libusb-dev build-essential pkg-config evtouch python-software-properties xdg-utils python-xlib python-imaging rubygems1.8 ruby1.8-dev libopenssl-ruby daemontools</code></pre>
 
 h3. Fix grub
 
