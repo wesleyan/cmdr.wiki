@@ -9,7 +9,7 @@ When the computer boots up, log into the account created earlier. Run
 sudo apt-get dist-upgrade</code></pre>
 
 Install needed packages:
-<pre><code>sudo apt-get install couchdb xorg xorg-dev nvidia-current libusb-dev build-essential pkg-config evtouch python-software-properties xdg-utils python-xlib</code></pre>
+<pre><code>sudo apt-get install couchdb xorg xorg-dev nvidia-current libusb-dev build-essential pkg-config evtouch python-software-properties xdg-utils python-xlib rubygems1.8 ruby1.8-dev</code></pre>
 
 h3. Add init files
 
@@ -164,3 +164,9 @@ qtile</code></pre>
 h3. Install the fonts
 
 Download the fonts.zip file from github and copy it to the computer. Extract to /usr/share/fonts. (Note: you probably need to apt-get install unzip to extract the files).
+
+h1. Installing WesControl
+
+h3. Installing the daemon
+
+Find the latest gem (or build it from the source) and download it to the computer. Then run <pre><code>sudo gem install wescontrol.gem</code></pre> This will take awhile while it installs all the dependencies, but when it's finished everything should be installed.
