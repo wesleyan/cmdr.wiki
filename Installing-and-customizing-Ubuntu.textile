@@ -176,7 +176,8 @@ Find the latest gem (or build it from the source) and download it to the compute
 h3. Set the daemon to run automatically
 
 Add this to /etc/init/wescontrol-daemon.conf
-<code><pre>description "WesControl daemon script"
+
+<pre><code>description "WesControl daemon script"
 
 expect fork
 respawn
