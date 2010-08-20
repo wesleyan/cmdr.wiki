@@ -68,14 +68,14 @@ And this as /etc/init/roomtrol.conf:
 
   exec roomtrol</code></pre>
 
-h3. Make display-link devices work
+h3. Make DisplayLink devices (we are currently using the MIMO 720-S/F) work
 
 To make DisplayLink devices work, we need two things: udlfb and the xorg displaylink driver.
 
 Visit udlfb's git repo: http://git.plugable.com/gitphp/index.php?p=udlfb&a=summary and grab the snapshot of udlfb-0.4
 
 Run the following commands:
-<pre><code>tar xvfz  udlfb.tar
+<pre><code>tar xvf udlfb.tar
 cd udlfb
 make && sudo make install && sudo depmod -a
 cd ..
