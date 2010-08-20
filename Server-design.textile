@@ -11,6 +11,7 @@ h3. How do we want to store information on the server?
 h3. _What_ do we want to store on the server
 * Obviously current state of all clients
 * Historical data? How much? For how long?
+** Space is cheap. We could just store the state of every variable as it's changed, giving us both a view of the current state of everything as well as a complete historical view of how things have changed, which makes it easy to calculate all sorts of interesting statistics
 
 h3. How does the web application communicate with the server?
 * Probably run eventmachine/"node.js":http://nodejs.org/ or something comparable on the server
