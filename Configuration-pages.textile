@@ -1,0 +1,22 @@
+Here are some mockups I've made of the configuration pages for WescontrolWeb. The idea is, of course, that anything someone installing or maintaining the system should need to do should be doable from a simple web interface.
+
+
+h1. General
+
+!{width:400px}https://github.com/downloads/mwylde/wescontrol/configure-general.png!
+
+h1. Devices
+
+!{width:400px}https://github.com/downloads/mwylde/wescontrol/configure-devices.png!
+
+h1. Sources
+
+!{width:400px}https://github.com/downloads/mwylde/wescontrol/configure-sources.png!
+
+h1. Actions
+
+!{width:400px}https://github.com/downloads/mwylde/wescontrol/configure-actions.png!
+
+h1. Preview
+
+!{width:400px}https://github.com/downloads/mwylde/wescontrol/configure-preview.png!
