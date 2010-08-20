@@ -16,34 +16,34 @@ h3. Add init files
 Save the following as /etc/init/X.conf:
 <pre><code>description     "X11"
 
-start on (filesystem
+  start on (filesystem
         and started hal)
-stop on runlevel \[06\]
-respawn
+  stop on runlevel \[06\]
+  respawn
 
-exec startx /usr/lib/X11/xinit/xinitrc</pre></code>
+  exec startx /usr/lib/X11/xinit/xinitrc</pre></code>
 
 And this as /etc/init/wescontrol.conf:
 <pre><code>description "WesControl daemon script"
 
-expect fork
-respawn
+  expect fork
+  respawn
 
-start on (filesystem and started hal)
-stop on runlevel \[6\]
+  start on (filesystem and started hal)
+  stop on runlevel \[6\]
 
-exec wescontrol</pre></code>
+  exec wescontrol</pre></code>
 
 h3. Make display-link devices work
 
 Run the following commands:
-<pre>wget http://projects.unbit.it/downloads/udlfb-0.2.3_and_xf86-video-displaylink-0.3.tar.gz
+<pre><code>wget http://projects.unbit.it/downloads/udlfb-0.2.3_and_xf86-video-displaylink-0.3.tar.gz
 tar xvfz  udlfb-0.2.3_and_xf86-video-displaylink-0.3.tar.gz
 cd udlfb
 make && sudo make install && sudo depmod -a
 cd ..
 rm -rf udlfb
-rm -rf xf86-video-displaylink</code>
+rm -rf xf86-video-displaylink</code></pre>
 
 h3. Configurating Xorg
 
@@ -102,3 +102,30 @@ Section "ServerLayout"
 #	InputDevice "touchscreen" "CorePointer"
 	InputDevice "dummy"
 EndSection</pre></code>
+
+h3. Fix touchscreen orientation
+
+<pre><code><?xml version="1.0" encoding="UTF-8"?> <!-- -*- SGML -*- -->
+<deviceinfo version="0.2">
+  <device>
+    <match key="info.product" contains="eGalax">
+      <match key="info.capabilities" contains="input">
+        <merge key="input.x11_driver" type="string">evtouch</merge>
+        <merge key="input.x11_options.minx" type="string">130</merge>
+        <merge key="input.x11_options.miny" type="string">197</merge>
+        <merge key="input.x11_options.maxx" type="string">3945</merge>
+        <merge key="input.x11_options.maxy" type="string">3894</merge>
+        <merge key="input.x11_options.swapx" type="string">1</merge>
+	<merge key="input.x11_options.taptimer" type="string">30</merge>
+        <merge key="input.x11_options.longtouchtimer" type="string">750</merge>
+        <merge key="input.x11_options.longtouched_action" type="string">click</merge>
+        <merge key="input.x11_options.longtouched_button" type="string">3</merge>
+        <merge key="input.x11_options.oneandhalftap_button" type="string">2</merge>
+        <merge key="input.x11_options.movelimit" type="string">10</merge>
+        <merge key="input.x11_options.touched_drag" type="string">1</merge>
+        <merge key="input.x11_options.maybetapped_action" type="string">click</merge>
+        <merge key="input.x11_options.maybetapped_button" type="string">1</merge>
+      </match>
+    </match>
+  </device>
+</deviceinfo></pre></code>
