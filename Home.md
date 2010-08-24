@@ -1,0 +1,9 @@
+#Roomtrol
+
+This is the roomtrol wiki, where information about various aspects of roomtrol--from planning docs, to information about writing devices and setting up controllers--is located. All of the pages can be found [here](https://github.com/mwylde/roomtrol-daemon/wiki/_pages), but below are some highlights:
+
++ [Setting up Ubuntu](https://github.com/mwylde/roomtrol-daemon/wiki/Installing-and-customizing-Ubuntu): how to install and customize Ubuntu for computers serving as controllers.
++ [Writing devices drivers](https://github.com/mwylde/roomtrol-daemon/wiki/Device): how to use Device to write device drivers (taken from the Device docs, which has more information)
++ [Writing RS232 device drivers](https://github.com/mwylde/roomtrol-daemon/wiki/RS232Device): how to use RS232Device to write drivers for such devices
+
+This wiki contains information for the three roomtrol repositories: [roomtrol-daemon](https://github.com/mwylde/roomtrol-daemon), [roomtrol-server](https://github.com/mwylde/roomtrol-server) and [roomtrol-devices](https://github.com/mwylde/roomtrol-devices), each of which have more information in their READMEs and inline documentation.
