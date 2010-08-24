@@ -94,7 +94,7 @@ used to set the initial value.
 System defined config vars, on the other hand, are not modifiable by the user. They are
 specified in the device definition (as can be seen here) and cannot change. You can add
 whatever configuration variables you need, though they should be named using lowercase
-letters connected by underscores. Configuration information is accessible through the
+letters connected\_by\_underscores. Configuration information is accessible through the
 {Device#configuration} method, which returns a hash mapping between a symbol of the name
 to the value. More information in the {Device::configure} method definition.
 
