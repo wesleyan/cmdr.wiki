@@ -418,3 +418,12 @@ http {
     include /etc/nginx/conf.d/*.conf;
     include /etc/nginx/sites-enabled/*;
 }</code></pre>
+
+
+h1. Don't Panic! Errors and Debugging
+
+h3. Grub Errors - Grub fails to install
+We experienced a grub install error while installing Ubuntu Server which seemed to be caused by a problem in the MBR. The fix was to completely erase all data in the MBR (first 512 bytes on disk) and restart the install process.
+The following dd command cleared the mbr. Other options include using sfdisk or fdisk to clear the mbr.
+
+<code>dd if=/dev/zero of=/dev/hda bs=512 count=1</code>
