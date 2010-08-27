@@ -1,4 +1,3 @@
-
 h3. Debugging Xorg Errors
 
 h5. Problems with evtouch
