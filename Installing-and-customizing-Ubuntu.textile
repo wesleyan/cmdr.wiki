@@ -1,5 +1,7 @@
 h1. Installing Ubuntu
 
+If you encounter issues with this section, please check [[Debugging]]
+
 Download Ubuntu Server 10.04 (x86_64): http://releases.ubuntu.com/lucid/ubuntu-10.04-server-amd64.iso
 
 Write it to your preferred media (CD/DVD/flash drive)
