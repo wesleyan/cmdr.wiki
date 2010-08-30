@@ -250,7 +250,7 @@ h3. Set up CouchDB
 
 Create a database called "rooms". Add the following document:
 <pre><code>{
-   "_id": "_design/wescontrol_web",
+   "_id": "_design/roomtrol_web",
    "language": "javascript",
    "views": {
        "building": {
@@ -362,8 +362,8 @@ Install
 Create web directory and permission it appropriately
 
 <pre><code>sudo mkdir /var/www
-sudo chown -R wescontrol /var/www
-sudo chgrp -R wescontrol /var/www</code></pre>
+sudo chown -R roomtrol /var/www
+sudo chgrp -R roomtrol /var/www</code></pre>
 
 h4. Configure nginx
 
