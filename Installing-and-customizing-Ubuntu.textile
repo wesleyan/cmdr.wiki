@@ -248,7 +248,27 @@ exec bootup_roomtrol --system --fork</code></pre>
 
 h3. Set up CouchDB
 
-Create a database called "rooms". Add the following document:
+CouchDB will be installed through apt-get, but you need to start it. This can be done through it's init.d script
+```sudo /etc/init.d/couchdb start```
+
+This should start CouchDB, but let's check anyways:
+```roomtrol@roomtrol-fisk412:~$ curl localhost:5984
+{"couchdb":"Welcome","version":"0.10.0"}```
+
+If we see the Welcome JSON string then it's running. We need to create a database and and a document. This can be easily done through a GUI. It may possibly be done even more easily through the command line.
+
+h4. Create a SSH Tunnel to the roomtrol machine with Firefox
+
+Create a SSH Tunnel to the machine, for example, roomtrol@roomtrol-fisk412.class.wesleyan.edu at port 9999 on the localhost.
+```ssh -ND localhost:9999 roomtrol@roomtrol-fisk412.class.wesleyan.edu```
+
+Go into Firefox (or browser of your choice) and change the Network Options to use a SOCKS proxy at localhost:9999.
+On Firefox go to *Preferences* -> *Advanced* --> *Network* --> *Settings* and choose *Manual proxy configuration* Fill in the SOCKS Host with *localhost* and the port with *9999*
+
+Then visiting localhost:5984/_utils/ will display CouchDB's Futon Administration Interface.
+
+Choose *Create Database* and name it *rooms*. Then Add a Document, click on the *Source* tab on the right and paste the following:
+
 <pre><code>{
    "_id": "_design/roomtrol_web",
    "language": "javascript",
@@ -267,6 +287,8 @@ Create a database called "rooms". Add the following document:
        "device": "function(doc, req) { if(doc.device)return true; return false; }"
    }
 }</code></pre>
+
+Be sure to save this document using the *Save Document* button.
 
 h3. Set up IR transceiver
 
