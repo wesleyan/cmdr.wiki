@@ -1,0 +1,14 @@
+h3. Using dd
+
+*dd* is a unix low-level copying tool. 
+
+1. It can be used to copy a device to a file - create an image of a roomtrol setup.
+2. It can be used to copy the contents of a file to a device - place an image of a roomtrol setup on a device.
+
+For these two uses of dd, we only need to use the if and of options.
+
+To copy a device, for example */dev/sdb* to a file, for example, */home/ims/roomtrol/images/roomtrol8gb.img*:
+```dd if=/dev/sdb of=/home/ims/roomtrol/images/roomtrol8gb.img```
+
+Then, to copy that image file to a device, say a different flash drive that is also at */dev/sdb*:
+```dd if=/home/ims/roomtrol/images/roomtrol8gb.img of=/dev/sdb```
