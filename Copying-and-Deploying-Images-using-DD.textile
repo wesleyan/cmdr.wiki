@@ -30,3 +30,14 @@ h3. Meta info and README.txt
 
 Create a README.txt file in the same directory as the image file.
 It should look like this with the appropriate hashes and dates:
+```20100831 - 31 August 2010
+File: 
+-rw-r--r-- 1 root root 8086618112 2010-08-31 09:49 roomtrol8gb.img
+MD5 Hash: 
+dd24453b1fe6b6961c80aa73a03e332f  roomtrol8gb.img
+SHA1 Hash: 
+c18f6111bc7afade38f4c0297108c57a0f23fd13  roomtrol8gb.img
+
+Image of a 8gb pico flash drive running Ubuntu Server 10.04.1 LTS.
+
+Roomtrol and most necessary packages are installed.```
