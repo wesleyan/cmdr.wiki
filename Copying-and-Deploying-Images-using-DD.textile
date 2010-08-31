@@ -30,6 +30,7 @@ h3. Meta info and README.txt
 
 Create a README.txt file in the same directory as the image file.
 It should look like this with the appropriate hashes and dates:
+
 ```20100831 - 31 August 2010
 File: 
 -rw-r--r-- 1 root root 8086618112 2010-08-31 09:49 roomtrol8gb.img
