@@ -41,7 +41,7 @@ If you run into problems getting Xorg to start up and see an error similar to th
 
 h3. No Network Connection
 
-Check what the network interfaces are: ```ifconfig -a``
+Check what the network interfaces are: ```ifconfig -a```
 
 To request a DHCP lease for an interface, do ```sudo dhclient $interface```
 (where $interface is whatever network interface you want the DHCP lease on)
