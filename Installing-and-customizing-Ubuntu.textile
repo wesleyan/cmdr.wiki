@@ -27,6 +27,12 @@ chmod +x rvm-install-system-wide
 sudo ./rvm-install-system-wide</code></pre>
 On the installer's advice, we also have to change our .bashrc file (~/.bashrc). Change <code>[ -z "$PS1" ] && return</code> near the top to <code>if [ -n "$PS1" ] ; then</code> and add an extra <code>fi</code> on its own line at the end.
 
+It also seems we need to add the following at the bottom of the .bashrc file after then above added <code>fi</code>:
+<pre><code># RVM
+[[ -s "/usr/local/lib/rvm" ]] && . "/usr/local/lib/rvm"  # This loads RVM into a shell session.</code></pre>
+
+To check that RVM is installed correctly <code>type rvm | head -n1</code> should output <code>rvm is a function</code>. If you don't see this rvm is a function output, then you probably have a problem. Troubleshoot it!
+
 First we need to install libopenssl-ruby: <code>sudo rvm package install openssl</code>. This will take a while on our poor atoms, so find a good book. When that's done, we need to actually install a ruby. We'll be using ruby 1.9.2, since that fixes a bunch of issues, particularly those related to performance, in earlier releases of the 1.9 branch. To do so, simply run <code>sudo rvm install 1.9.2 -C --with-openssl-dir=/usr/local/rvm/usr</code> and wait while rvm downloads and compiles it. This will also take a while. I hope that book is engrossing. In any case I had to do this like four times to get the OpenSSL thing right, so you're not in much of a position to complain.
 
 Anyways...
