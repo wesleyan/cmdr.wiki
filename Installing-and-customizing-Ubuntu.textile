@@ -27,9 +27,11 @@ chmod +x rvm-install-system-wide
 sudo ./rvm-install-system-wide</code></pre>
 On the installer's advice, we also have to change our .bashrc file (~/.bashrc). Change <code>[ -z "$PS1" ] && return</code> near the top to <code>if [ -n "$PS1" ] ; then</code> and add an extra <code>fi</code> on its own line at the end.
 
-It also seems we need to add the following at the bottom of the .bashrc file after then above added <code>fi</code>:
-<pre><code># RVM
-[[ -s "/usr/local/lib/rvm" ]] && . "/usr/local/lib/rvm"  # This loads RVM into a shell session.</code></pre>
+It also seems we need to add the following at the bottom of the .bashrc file after the above added <code>fi</code> statement:
+Textile can format the line correctly, *so you must copy the source*<pre><code>
+# RVM
+[[ -s "/usr/local/lib/rvm" ]] && . "/usr/local/lib/rvm"  # This loads RVM into a shell session.
+</code></pre>
 
 To check that RVM is installed correctly <code>type rvm | head -n1</code> should output <code>rvm is a function</code>. If you don't see this rvm is a function output, then you probably have a problem. Troubleshoot it!
 
