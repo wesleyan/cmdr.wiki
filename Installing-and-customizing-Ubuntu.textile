@@ -25,12 +25,12 @@ h3. Install RVM (ruby version manager)
 
 Ubuntu's ruby 1.9 packages seem pretty broken, so we're going to use the excellent ruby version manager instead. RVM is an awesome bundle of scripts that makes managing multiple ruby installs painless. Installing it is very easy:
 <pre><code>wget http://bit.ly/rvm-install-system-wide
-chmod +x rvm-install-system-wide
-sudo ./rvm-install-system-wide</code></pre>
+chmod +x install-system-wide
+sudo ./install-system-wide</code></pre>
 On the installer's advice, we also have to change our .bashrc file (~/.bashrc). Change <code>[ -z "$PS1" ] && return</code> near the top to <code>if [ -n "$PS1" ] ; then</code> and add an extra <code>fi</code> on its own line at the end.
 
 It also seems we need to add the following at the bottom of the .bashrc file after the above added <code>fi</code> statement:
-Textile can format the line correctly, *so you must copy the source*
+Textile can't format the line correctly, *so you must copy the source*
 <pre><code># RVM
 [[ -s "/usr/local/lib/rvm" ]] && . "/usr/local/lib/rvm"  # This loads RVM into a shell session.</code></pre>
 
