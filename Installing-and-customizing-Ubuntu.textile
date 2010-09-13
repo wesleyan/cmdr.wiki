@@ -242,7 +242,7 @@ start on (filesystem
       and started hal)
 stop on runlevel [06]
 
-exec bootup_roomtrol --system --fork</code></pre>
+exec bootup_roomtrol</code></pre>
 
 h3. Set up CouchDB
 
