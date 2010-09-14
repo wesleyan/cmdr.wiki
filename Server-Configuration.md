@@ -1,4 +1,4 @@
-###Server configuration
+#Server configuration
 
 This document will outline the steps neccessary to set up roomtrol server on a linux machine. These instructions were written for CentOS 5.5, but they should work with some modification for other linux distributions (or OS X). Note that much of this guide will change when we move to a more sensible deployment strategy (like capistrano).
 
@@ -6,7 +6,7 @@ This document will outline the steps neccessary to set up roomtrol server on a l
 
 We need some things to start out with:
 
-sudo yum install -y git gcc-c++ patch readline readline-devel zlib zlib-devel libyaml-devel libffi-devel iconv-develle
+sudo yum install -y git gcc-c++ patch readline readline-devel zlib zlib-devel libyaml-devel libffi-devel iconv-develle couchdb
 
 ##Installing RVM
 
@@ -19,13 +19,28 @@ I highly recommend using RVM (the ruby version manager) instead of trying to use
 
 When that's done, we need to actually install a ruby. We'll be using ruby 1.9.2, since that fixes a bunch of issues, particularly those related to performance, in earlier releases of the 1.9 branch. To do so, simply run 
 	
-	# rvm install 1.9.2 -C --with-openssl-dir=/usr/local/rvm/usr` 
+	# rvm install 1.9.2
 
 and wait while rvm downloads and compiles it. This will take a while.
 
-##Adding machine to github
+##Creating roomtrol user
 
-In order to actually deploy code to a machine, we need to add its public key to github as a deploy key. To do this, navigate to https://github.com/mwylde/roomtrol-server/edit and click "Deploy Keys" and "Add another deploy key." Then, copy in a public key generated on the machine for root (for help generating a key pair, look here: http://help.github.com/linux-key-setup/).
+We don't want to run the server as root, so we're going to create a roomtrol user to run everything under
+	
+	$ sudo su -
+	# useradd roomtrol
+
+##Add deploy public key
+
+In order to deploy code onto the server, you need to add your personal public key to the roomtrol user's .ssh directory. If you don't yet have a personal key pair, on your local machine do:
+	
+	$ ssh-keygen -t rsa -C "yourname@yourdomain.com"
+
+Make sure to set a strong passphrase for your key. To set up ssh key authentication, copy the ~/.ssh/id_rsa.pub file you just created to the server. I assume that it is located at /home/roomtrol/id_rsa.pub.
+	
+	$ sudo su roomtrol
+	$ mkdir ~/.ssh
+	$ 
 
 ##Pull down the code
 
