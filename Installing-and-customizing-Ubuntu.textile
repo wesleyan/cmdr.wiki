@@ -360,9 +360,9 @@ stop on runlevel [06]
 expect fork
 respawn
 
-exec lircd -H iguanaIR -d /dev/iguanaIR/0</code></pre>.
+exec lircd -H iguanaIR -d /dev/iguanaIR/0</code></pre>
 
-Do the same for iguanaIR: <pre><code>sudo update-rc.d -f iguanaIR remove</code></pre>, and in /etc/init/iguanaIR.conf
+Do the same for iguanaIR: <pre><code>sudo update-rc.d -f iguanaIR remove</code></pre> and in /etc/init/iguanaIR.conf
 
 <pre><code>description "iguanaIR"
 

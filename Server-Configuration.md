@@ -17,9 +17,9 @@ I highly recommend using RVM (the ruby version manager) instead of trying to use
 	# chmod +x install-system-wide
 	# ./install-system-wide
 
-When that's done, we need to actually install a ruby. We'll be using ruby 1.9.2, since that fixes a bunch of issues, particularly those related to performance, in earlier releases of the 1.9 branch. To do so, simply run 
+When that's done, we need to actually install a ruby. We'll be using ruby 1.9.1, since the code doesn't presently work with 1.9.2.
 	
-	# rvm install 1.9.2
+	# rvm install 1.9.1
 
 and wait while rvm downloads and compiles it. This will take a while.
 
@@ -32,28 +32,30 @@ We don't want to run the server as root, so we're going to create a roomtrol use
 
 ##Add deploy public key
 
-In order to deploy code onto the server, you need to add your personal public key to the roomtrol user's .ssh directory. If you don't yet have a personal key pair, on your local machine do:
+In order to deploy code onto the server, you need to add your personal public key to the roomtrol user's .ssh directory for SSH public key authentication. If you don't yet have a personal key pair, on your local machine do:
 	
 	$ ssh-keygen -t rsa -C "yourname@yourdomain.com"
 
-Make sure to set a strong passphrase for your key. To set up ssh key authentication, copy the ~/.ssh/id_rsa.pub file you just created to the server. I assume that it is located at /home/roomtrol/id_rsa.pub.
+Make sure to set a strong passphrase for your key. To set up ssh key authentication, copy the ~/.ssh/id\_rsa.pub file you just created to the server. I assume that it is located at /home/roomtrol/id\_rsa.pub.
 	
 	$ sudo su roomtrol
 	$ mkdir ~/.ssh
-	$ 
+	$ cat ~/id_rsa.pub > ~/.ssh/authorized_keys
+	
+You should now be able to ssh in to the server without providing a password (though you will need to decrypt your private key with the passphrase you set earlier).
 
-##Pull down the code
+##Get a copy of the repository
 
-Now that we're authenticated with github, we can use git to download all of the server code.
+You're going to need a local copy of the roomtrol-server repository to push to the server.
 
-	$ cd /usr/local
 	$ sudo git clone git@github.com:mwylde/roomtrol-server.git
 	$ cd roomtrol-server
 	$ sudo git submodule init
 	$ sudo git submodule update
 
-Now append these lines to /etc/rc.d/rc.local
-	
-	/usr/local/bin/server start
-	
-	
+## Pushing with Capistrano
+
+Finally we're ready to actually push the code to the server. Navigate into your local roomtrol-server directory and run
+
+	$ bundle install # installs all the gems we need, including capistrano
+	$ rake build # builds wescontrol_web (the sproutcore app)
