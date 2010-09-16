@@ -31,7 +31,15 @@ Ubuntu's ruby 1.9 packages seem pretty broken, so we're going to use the excelle
 	chmod +x install-system-wide
 	sudo ./install-system-wide
 
-On the installer's advice, we also have to change our .bashrc file (~/.bashrc). Change `[ -z "$PS1" ] && return` near the top to `if [ -n "$PS1" ] ; then` and add an extra `fi` on its own line at the end.
+On the installer's advice, we also have to change our .bashrc file (~/.bashrc). Change 
+
+	[ -z "$PS1" ] && return
+
+near the top to
+
+	if [ -n "$PS1" ] ; then
+
+and add an extra `fi` on its own line at the end.
 
 It also seems we need to add the following at the bottom of the .bashrc file after the above added 	`fi` statement:
 
@@ -40,7 +48,15 @@ It also seems we need to add the following at the bottom of the .bashrc file aft
 
 To check that RVM is installed correctly type `rvm | head -n1` which should output `rvm is a function`. If you don't see this output you probably have a problem. Troubleshoot it!
 
-First we need to install libopenssl-ruby: `sudo rvm package install openssl`. This will take a while on our poor atoms, so find a good book. When that's done, we need to actually install a ruby. We'll be using ruby 1.9.2, since that fixes a bunch of issues, particularly those related to performance, in earlier releases of the 1.9 branch. To do so, simply run `sudo rvm install 1.9.2 -C --with-openssl-dir=/usr/local/rvm/usr` and wait while rvm downloads and compiles it. This will also take a while. I hope that book is engrossing. In any case I had to do this like four times to get the OpenSSL thing right, so you're not in much of a position to complain.
+First we need to install libopenssl-ruby: 
+	
+	$ sudo rvm package install openssl
+
+This will take a while on our poor atoms, so find a good book. When that's done, we need to actually install a ruby. We'll be using ruby 1.9.2, since that fixes a bunch of issues, particularly those related to performance, in earlier releases of the 1.9 branch. To do so, simply run 
+
+	$ sudo rvm install 1.9.2 -C --with-openssl-dir=/usr/local/rvm/usr
+	
+and wait while rvm downloads and compiles it. This will also take a while. I hope that book is engrossing. In any case I had to do this like four times to get the OpenSSL thing right, so you're not in much of a position to complain.
 
 Anyways...
 
@@ -187,6 +203,7 @@ In the home directory of roomtrol create this configuration directory:
 	$ mkdir ~/.config/awesome/
 
 Create configuration file for awesome named *rc.lua* in this directory and add the following:
+
 	require("awful")
 	tags = {}
 	tags[1] = awful.tag({ 1 }, 1,  awful.layout.suit.max.fullscreen)
@@ -221,17 +238,18 @@ Find the latest gem and download it to the computer. Alternatively, grab the sou
 
 (However, at the moment the gem version of couchrest (which we use to communicate with CouchDB) seems to be broken, as it asks for an old version of the json gem which is no longer available. We can get around this by installing the latest version from the git repository. These instructions may become unnecessary at some point in the future.)
 
-	Once you have a gem, run: 
-	sudo su
-	source /usr/local/lib/rvm
-	rvm 1.9.2
-	git clone git://github.com/couchrest/couchrest.git
-	cd couchrest
-	gem build couchrest.gemspec
-	gem install couchrest-1.0.0.gem
-	gem install roomtrol-X.X.X.gem
-	rvm wrapper 1.9.2 bootup roomtrol #this creates a wrapper script that calls rvm
-	exit
+Once you have a gem, run:
+ 
+	$ sudo su
+	# source /usr/local/lib/rvm
+	# rvm 1.9.2
+	# git clone git://github.com/couchrest/couchrest.git
+	# cd couchrest
+	# gem build couchrest.gemspec
+	# gem install couchrest-1.0.0.gem
+	# gem install roomtrol-X.X.X.gem
+	# rvm wrapper 1.9.2 bootup roomtrol #this creates a wrapper script that calls rvm
+	# exit
 
 The X's are the current version of the gem you've built. This will take awhile while it installs all the dependencies, but when it's finished everything should be installed.
 
@@ -267,7 +285,7 @@ If we see the Welcome JSON string then it's running. We need to create a databas
 
 Create a SSH Tunnel to the machine, for example, roomtrol@roomtrol-fisk412.class.wesleyan.edu at port 9999 on the localhost.
 
-	ssh -ND localhost:9999 roomtrol@roomtrol-fisk412.class.wesleyan.edu
+	$ ssh -ND localhost:9999 roomtrol@roomtrol-fisk412.class.wesleyan.edu
 
 Go into Firefox (or browser of your choice) and change the Network Options to use a SOCKS proxy at localhost:9999.
 On Firefox go to *Preferences* -> *Advanced* --> *Network* --> *Settings* and choose *Manual proxy configuration* Fill in the SOCKS Host with *localhost* and the port with *9999*
@@ -314,11 +332,11 @@ Select none, none when asked. Plug in the IR transceiver and do
 
 Now we need to compile our own version of lirc, with support for iguanaIR.
 
-	mkdir ~/lirc
-	cd ~/lirc
-	sudo apt-get build-dep lirc
-	sudo apt-get -b source lirc
-	sudo dpkg -i lirc_0.8.6-0ubuntu2_amd64.deb
+	$ mkdir ~/lirc
+	$ cd ~/lirc
+	$ sudo apt-get build-dep lirc
+	$ sudo apt-get -b source lirc
+	$ sudo dpkg -i lirc_0.8.6-0ubuntu2_amd64.deb
 
 Replace /etc/lirc/hardware.conf with the following
 
@@ -398,9 +416,9 @@ Install
 
 Create web directory and permission it appropriately
 
-	sudo mkdir /var/www
-	sudo chown -R roomtrol /var/www
-	sudo chgrp -R roomtrol /var/www
+	$ sudo mkdir /var/www
+	$ sudo chown -R roomtrol /var/www
+	$ sudo chgrp -R roomtrol /var/www
 
 ####Configure nginx
 
@@ -493,4 +511,4 @@ Note that running the second command will redeploy the web interface onto every 
 We experienced a grub install error while installing Ubuntu Server which seemed to be caused by a problem in the MBR. The fix was to completely erase all data in the MBR (first 512 bytes on disk) and restart the install process.
 The following dd command cleared the mbr. Other options include using sfdisk or fdisk to clear the mbr.
 
-	dd if=/dev/zero of=/dev/hda bs=512 count=1
+	$ dd if=/dev/zero of=/dev/hda bs=512 count=1
