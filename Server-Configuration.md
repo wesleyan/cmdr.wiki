@@ -86,7 +86,7 @@ the roomtrol-server directory. servers.json should look like this:
 	{
 		"servers": [
 			"ozymandias.class.wesleyan.edu",
-			"YOU_SERVER_ADDRESS_HERE"
+			"YOUR_SERVERS_ADDRESS_HERE"
 		],
 		"controllers": [
 			"wescontrol-509a.class.wesleyan.edu"

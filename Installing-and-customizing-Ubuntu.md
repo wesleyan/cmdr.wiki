@@ -386,6 +386,10 @@ Do the same for iguanaIR: `sudo update-rc.d -f iguanaIR remove` and in /etc/init
 
 	exec igdaemon
 
+##Install touchscreen interface
+
+The touchscreen interface is an HTML5 application which is served by nginx and runs in a full-screen chrome window.
+
 ###Set up nginx
 
 Install
@@ -454,6 +458,33 @@ Replace /etc/nginx/nginx.conf with the following:
 	    include /etc/nginx/sites-enabled/*;
 	}
 
+###Deploy touchscreen code
+
+The code for the touchscreen interface is in the wescontrol-server repository, because it is part of the same sproutcore "application" as the web interface (and they also share a lot of code). To deploy it, we're going to need to check out that repository:
+
+	$ sudo git clone git@github.com:mwylde/roomtrol-server.git
+	$ cd roomtrol-server
+	$ sudo git submodule init
+	$ sudo git submodule update
+
+Next we need to add the controller's address to the list of controllers in the servers.json file located in the roomtrol-server directory. servers.json should look like this:
+
+	{
+		"servers": [
+			"ozymandias.class.wesleyan.edu"
+		],
+		"controllers": [
+			"wescontrol-509a.class.wesleyan.edu",
+			"YOUR_CONTROLLERS_ADDRESS_HERE"
+		]
+	}
+
+This file needs to be valid json. If it's not, you'll likely get an error when you run the next commands. Now, navigate into your local roomtrol-server directory and run
+
+	$ bundle install # installs all the gems we need to build and deploy the sproutcore app
+	$ rake deploy    # deploys the sproutcore app onto *ALL OF THE CONTROLLERS* 
+
+Note that running the second command will redeploy the web interface onto every controller in the list in servers.json, as well as restart all of the X servers to display the new code. This might be jarring for users who are using it. I'll probably add a way to deploy to just a single controller before this becomes a problem, though.
 
 #Don't Panic! Errors and Debugging
 
