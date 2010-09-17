@@ -28,7 +28,11 @@ When that's done, we need to actually install a ruby. We'll be using ruby
 	
 	# rvm install 1.9.1
 
-and wait while rvm downloads and compiles it. This will take a while.
+and wait while rvm downloads and compiles it. This will take a while. Finally,
+we need to add rvm loading code to the system-wide .bashrc file. Open /etc/bashrc
+and add this line to the end:
+
+	[[ -s "/usr/local/rvm/scripts/rvm" ]] && . "/usr/local/rvm/scripts/rvm"
 
 ###Creating roomtrol user
 
@@ -96,6 +100,7 @@ the roomtrol-server directory. servers.json should look like this:
 You should add your server if it's not already there. Now, navigate into your
 local roomtrol-server directory and run
 
-	$ bundle install     # installs all the gems we need, including capistrano
-	$ rake deploy_server # deploys the sproutcore app onto the server 
-	$ cap deploy         # deploys the server code onto the server
+	$ bundle install              # installs all the gems we need, including capistrano
+	$ rake deploy_servers         # deploys the sproutcore app onto the server 
+	$ cap production deploy:setup # set up the directory structure on the server
+	$ 

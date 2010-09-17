@@ -46,7 +46,7 @@ It also seems we need to add the following at the bottom of the .bashrc file aft
 	# RVM
 	[[ -s "/usr/local/lib/rvm" ]] && . "/usr/local/lib/rvm"  # This loads RVM into a shell session.
 
-To check that RVM is installed correctly type `rvm | head -n1` which should output `rvm is a function`. If you don't see this output you probably have a problem. Troubleshoot it!
+To check that RVM is installed correctly type `type rvm | head -n1` which should output `rvm is a function`. If you don't see this output you probably have a problem. Troubleshoot it!
 
 First we need to install libopenssl-ruby: 
 	
@@ -281,40 +281,6 @@ This should start CouchDB, but let's check anyways:
 
 If we see the Welcome JSON string then it's running. We need to create a database and and a document. This can be easily done through a GUI. It may possibly be done even more easily through the command line.
 
-####Create a SSH Tunnel to the roomtrol machine with Firefox
-
-Create a SSH Tunnel to the machine, for example, roomtrol@roomtrol-fisk412.class.wesleyan.edu at port 9999 on the localhost.
-
-	$ ssh -ND localhost:9999 roomtrol@roomtrol-fisk412.class.wesleyan.edu
-
-Go into Firefox (or browser of your choice) and change the Network Options to use a SOCKS proxy at localhost:9999.
-On Firefox go to *Preferences* -> *Advanced* --> *Network* --> *Settings* and choose *Manual proxy configuration* Fill in the SOCKS Host with *localhost* and the port with *9999*
-
-Then visiting localhost:5984/_utils/ will display CouchDB's Futon Administration Interface.
-
-Choose *Create Database* and name it *rooms*. Then Add a Document, click on the *Source* tab on the right and paste the following:
-
-	{
-	   "_id": "_design/roomtrol_web",
-	   "language": "javascript",
-	   "views": {
-	       "building": {
-	           "map": "function(doc) {\n\tif(doc.class && doc.class == \"Building\" && doc.attributes && doc.attributes[\"name\"])\n\t{\n\t\temit([doc._id, 0], {name: doc.attributes[\"name\"], guid: doc._id, rooms:[]});\n\t}\n\tif(doc.class && doc.class == \"Room\" && doc.belongs_to)\n\t{\n\t\temit([doc.belongs_to, 1], {guid: doc._id, name: doc.attributes.name, building: doc.belongs_to, devices: [], attributes: doc.attributes});\n\t}\n\tif(doc.device && doc.belongs_to)\n\t{\n\t\t//the [0] in the key makes sure all of the devices are sorted after the other docs\n\t\temit([[0], 2], {\n\t\t\tguid: doc._id, name: doc.attributes.name, room: doc.belongs_to, state_vars: doc.attributes.state_vars\n\t\t});\n\t}\n}"
-	       },
-	       "sources": {
-	           "map": "function(doc) {\n  if(doc.source && doc.belongs_to)\n      emit(doc.belongs_to, doc);\n\n}"
-	       },
-	       "actions": {
-	           "map": "function(doc) {\n  if(doc.action && doc.belongs_to)\n      emit(doc.belongs_to, doc);\n\n}"
-	       }
-	   },
-	   "filters": {
-	       "device": "function(doc, req) { if(doc.device)return true; return false; }"
-	   }
-	}
-
-Be sure to save this document using the *Save Document* button.
-
 ###Set up IR transceiver
 
 Add the IguanaWorks source to apt by editing /etc/apt/sources.list.  Add the following:
@@ -499,8 +465,8 @@ Next we need to add the controller's address to the list of controllers in the s
 
 This file needs to be valid json. If it's not, you'll likely get an error when you run the next commands. Now, navigate into your local roomtrol-server directory and run
 
-	$ bundle install # installs all the gems we need to build and deploy the sproutcore app
-	$ rake deploy    # deploys the sproutcore app onto *ALL OF THE CONTROLLERS* 
+	$ bundle install          # installs all the gems we need to build and deploy the sproutcore app
+	$ rake deploy_controllers # deploys the sproutcore app onto *ALL OF THE CONTROLLERS* 
 
 Note that running the second command will redeploy the web interface onto every controller in the list in servers.json, as well as restart all of the X servers to display the new code. This might be jarring for users who are using it. I'll probably add a way to deploy to just a single controller before this becomes a problem, though.
 
