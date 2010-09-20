@@ -26,7 +26,8 @@ probably not worth the hassle. Installing RVM is simple:
 When that's done, we need to actually install a ruby. We'll be using ruby
 1.9.1, since the code doesn't presently work with 1.9.2.
 	
-	# rvm install 1.9.1
+	# rvm package install openssl
+	# rvm install 1.9.1 -C --with-openssl-dir=/usr/local/rvm/usr
 
 and wait while rvm downloads and compiles it. This will take a while. Finally,
 we need to add rvm loading code to the system-wide .bashrc file. Open /etc/bashrc
@@ -40,7 +41,7 @@ We don't want to run the server as root, so we're going to create a
 roomtrol user to run everything under
 	
 	$ sudo su -
-	# useradd roomtrol
+	# useradd -G rvm roomtrol
 	
 We also need to create a deployment directory and assign it to the roomtrol
 user:
