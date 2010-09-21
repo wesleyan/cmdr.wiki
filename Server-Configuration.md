@@ -24,10 +24,10 @@ probably not worth the hassle. Installing RVM is simple:
 	# ./install-system-wide
 
 When that's done, we need to actually install a ruby. We'll be using ruby
-1.9.1, since the code doesn't presently work with 1.9.2.
+1.9.2, which is the new hotness.
 	
 	# rvm package install openssl
-	# rvm install 1.9.1 -C --with-openssl-dir=/usr/local/rvm/usr
+	# rvm install 1.9.2 -C --with-openssl-dir=/usr/local/rvm/usr
 
 and wait while rvm downloads and compiles it. This will take a while. Finally,
 we need to add rvm loading code to the system-wide .bashrc file. Open /etc/bashrc
@@ -103,5 +103,55 @@ local roomtrol-server directory and run
 
 	$ bundle install              # installs all the gems we need, including capistrano
 	$ rake deploy_servers         # deploys the sproutcore app onto the server 
-	$ cap production deploy:setup # set up the directory structure on the server
-	$ 
+	$ rake deploy_roomtrol_server # set up the directory structure on the server
+
+###Setting up god
+
+We're using god to manage everything. We need to add it to init.d so that it
+will get started up at boot. Copy this to /etc/init.d/god
+	
+	#!/bin/bash
+	#
+	# God
+	#
+	# chkconfig: - 85 15
+	# description: start, stop, restart God
+	#
+
+	RETVAL=0
+
+	\. "/usr/local/rvm/environments/ruby-1.9.2-p0"
+	case "$1" in
+	    start)
+	      god -P /var/run/god.pid -l /var/log/god.log
+	      god load /var/roomtrol-server/roomtrol-server.god
+	      RETVAL=$?
+	  ;;
+	    stop)
+	      kill `cat /var/run/god.pid`
+	      RETVAL=$?
+	  ;;
+	    restart)
+	      kill `cat /var/run/god.pid`
+	      god -P /var/run/god.pid -l /var/log/god.log
+	      god load /var/roomtrol-server/roomtrol-server.god
+	      RETVAL=$?
+	  ;;
+	    status)
+	      RETVAL=$?
+	  ;;
+	    *)
+	      echo "Usage: god {start|stop|restart|status}"
+	      exit 1
+	  ;;
+	esac
+
+	exit $RETVAL
+
+And run these commands:
+
+	$ sudo su -
+	# chmod a+x /etc/init.d/god
+	# chkconfig --add god
+	# chkconfig --level 345 god on
+	# /etc/init.d/god start
