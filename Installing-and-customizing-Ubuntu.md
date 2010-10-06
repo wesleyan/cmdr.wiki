@@ -10,6 +10,22 @@ Write it to your preferred media (CD/DVD/flash drive)
 
 Install as normal, creating one user (name: "roomtrol", password: labuser password). Select no automatic updates when prompted. On the package selection screen, choose only OpenSSH and continue with install. When prompted, install grub2 to the usb stick. Remove the installation media and let the computer reboot.
 
+#System Information File
+*Every* Roomtrol install that is on a flash drive *MUST HAVE* a sysinfo.txt file in the home directory of the roomtrol user.
+    touch ~/sysinfo.txt
+This file will contain information about the current setup of the roomtrol install on the flash drive. Using this method, if a flash drive is every disconnected and we are unable to remember what the current state of the roomtrol install is, we know we can always look in the `~/sysinfo.txt` file.
+
+After creating this file please add some information to it. Here is an example:
+        File: sysinfo.txt
+        Brief: A system information file describe what you are doing on this roomtrol isntall.
+
+        Date: 6 Oct 2010
+        20101006
+
+        Name User Working on System: Evan Carmi
+
+        Fresh Install of Ubuntu 10.04
+
 #Customizing install
 
 When the computer boots up, log into the account created earlier. Run
