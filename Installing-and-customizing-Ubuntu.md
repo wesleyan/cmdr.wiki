@@ -121,7 +121,7 @@ Installing the displaylink driver is much easier, as it is in Lucid's repositori
 
 ###Configurating Xorg
 
-Copy the following to /etc/X11/xorg.conf, be mindful that the lines containing /dev/fb1 and /dev/input/event5 could change on a system-to-system basis:
+Copy the following to /etc/X11/xorg.conf, be mindful that the lines containing /dev/fb1 and /dev/input/event5 could change on a system-to-system basis. If they do change, look at /dev/input/by-id to see what is symlinked where:
 
 	Section "Files"
 	        ModulePath   "/usr/lib/xorg/modules"
