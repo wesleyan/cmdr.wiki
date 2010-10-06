@@ -216,7 +216,7 @@ The configuration file of awesome is stored in the user's `~/.config/awesome/rc.
 
 In the home directory of roomtrol create this configuration directory:
 
-	$ mkdir ~/.config/awesome/
+	$ mkdir -p ~/.config/awesome/
 
 Create configuration file for awesome named *rc.lua* in this directory and add the following:
 
