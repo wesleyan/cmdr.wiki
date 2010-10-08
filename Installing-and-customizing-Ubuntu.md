@@ -212,7 +212,7 @@ awesome is a highly configurable tiling window manager written in Lua. It should
 
 	$ sudo apt-get install awesome
 
-The configuration file of awesome is stored in the user's `~/.config/awesome/rc.lua` file.
+The configuration file of awesome is stored in roots home directory: `/root/.config/awesome/rc.lua` file.
 
 In the home directory of roomtrol create this configuration directory:
 
