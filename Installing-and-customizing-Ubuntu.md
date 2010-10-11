@@ -97,11 +97,13 @@ Save the following as /etc/init/X.conf (remove the spaces around 06):
 	description     "X11"
 
 	start on (filesystem
-	      and started hal)
-	stop on runlevel [ 06 ]
+		and started hal)
+	stop on runlevel [06]
 	respawn
 
-	exec startx /usr/lib/X11/xinit/xinitrc
+	script
+		su - root -c "xinit /usr/lib/X11/xinit/xinitrc"
+	end script
 
 ###Make DisplayLink devices work
 
@@ -214,9 +216,7 @@ awesome is a highly configurable tiling window manager written in Lua. It should
 
 The configuration file of awesome is stored in roots home directory: `/root/.config/awesome/rc.lua` file.
 
-In the home directory of roomtrol create this configuration directory:
-
-	$ mkdir -p ~/.config/awesome/
+	$ sudo mkdir -p /root/.config/awesome/
 
 Create configuration file for awesome named *rc.lua* in this directory and add the following:
 
@@ -231,14 +231,14 @@ Download the file "empty_cursor.xbm" from github, and save it as /usr/share/X11/
 
 ###Configure X start up behavior
 
-Save the following as ~/.xinitrc:
+Save the following as /usr/lib/X11/xinit/xinitrc:
 
-	sed -i 's/"exited_cleanly": false/"exited_cleanly": true/' /home/roomtrol/.config/google-chrome/Default/Preferences
-	setuidgid roomtrol google-chrome --kiosk http://localhost:4020/tp5 &
+	sed -i 's/"exited_cleanly": false/"exited_cleanly": true/' /root/.config/google-chrome/Default/Preferences
+	google-chrome --kiosk http://localhost/tp5 &
 	xsetroot -cursor /usr/share/X11/empty_cursor.xbm /usr/share/X11/empty_cursor.xbm
-	awesome
+	awesome -c /root/.config/awesome/rc.lua
 
-You can now start X with `sudo xinit` and you should see Chrome running full screen.
+You can now start X with `sudo start x` and you should see chrome running full-screen
 
 ###Install the fonts
 
