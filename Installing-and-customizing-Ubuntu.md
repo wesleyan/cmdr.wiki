@@ -10,6 +10,22 @@ Write it to your preferred media (CD/DVD/flash drive)
 
 Install as normal, creating one user (name: "roomtrol", password: labuser password). Select no automatic updates when prompted. On the package selection screen, choose only OpenSSH and continue with install. When prompted, install grub2 to the usb stick. Remove the installation media and let the computer reboot.
 
+#System Information File
+*Every* Roomtrol install that is on a flash drive *MUST HAVE* a sysinfo.txt file in the home directory of the roomtrol user.
+    touch ~/sysinfo.txt
+This file will contain information about the current setup of the roomtrol install on the flash drive. Using this method, if a flash drive is every disconnected and we are unable to remember what the current state of the roomtrol install is, we know we can always look in the `~/sysinfo.txt` file.
+
+After creating this file please add some information to it. Here is an example:
+        File: sysinfo.txt
+        Brief: A system information file describe what you are doing on this roomtrol isntall.
+
+        Date: 6 Oct 2010
+        20101006
+
+        Name User Working on System: Evan Carmi
+
+        Fresh Install of Ubuntu 10.04
+
 #Customizing install
 
 When the computer boots up, log into the account created earlier. Run
@@ -81,11 +97,13 @@ Save the following as /etc/init/X.conf (remove the spaces around 06):
 	description     "X11"
 
 	start on (filesystem
-	      and started hal)
-	stop on runlevel [ 06 ]
+		and started hal)
+	stop on runlevel [06]
 	respawn
 
-	exec startx /usr/lib/X11/xinit/xinitrc
+	script
+		su - root -c "xinit /usr/lib/X11/xinit/xinitrc"
+	end script
 
 ###Make DisplayLink devices work
 
@@ -105,7 +123,7 @@ Installing the displaylink driver is much easier, as it is in Lucid's repositori
 
 ###Configurating Xorg
 
-Copy the following to /etc/X11/xorg.conf, be mindful that the lines containing /dev/fb1 and /dev/input/event5 could change on a system-to-system basis:
+Copy the following to /etc/X11/xorg.conf, be mindful that the lines containing /dev/fb1 and /dev/input/event5 could change on a system-to-system basis. If they do change, look at /dev/input/by-id to see what is symlinked where:
 
 	Section "Files"
 	        ModulePath   "/usr/lib/xorg/modules"
@@ -196,11 +214,9 @@ awesome is a highly configurable tiling window manager written in Lua. It should
 
 	$ sudo apt-get install awesome
 
-The configuration file of awesome is stored in the user's `~/.config/awesome/rc.lua` file.
+The configuration file of awesome is stored in roots home directory: `/root/.config/awesome/rc.lua` file.
 
-In the home directory of roomtrol create this configuration directory:
-
-	$ mkdir ~/.config/awesome/
+	$ sudo mkdir -p /root/.config/awesome/
 
 Create configuration file for awesome named *rc.lua* in this directory and add the following:
 
@@ -215,14 +231,14 @@ Download the file "empty_cursor.xbm" from github, and save it as /usr/share/X11/
 
 ###Configure X start up behavior
 
-Save the following as ~/.xinitrc:
+Save the following as /usr/lib/X11/xinit/xinitrc:
 
-	sed -i 's/"exited_cleanly": false/"exited_cleanly": true/' /home/roomtrol/.config/google-chrome/Default/Preferences
-	setuidgid roomtrol google-chrome --kiosk http://localhost:4020/tp5 &
+	sed -i 's/"exited_cleanly": false/"exited_cleanly": true/' /root/.config/google-chrome/Default/Preferences
+	google-chrome --kiosk http://localhost/tp5 &
 	xsetroot -cursor /usr/share/X11/empty_cursor.xbm /usr/share/X11/empty_cursor.xbm
-	awesome
+	awesome -c /root/.config/awesome/rc.lua
 
-You can now start X with `sudo xinit` and you should see Chrome running full screen.
+You can now start X with `sudo start x` and you should see chrome running full-screen
 
 ###Install the fonts
 
