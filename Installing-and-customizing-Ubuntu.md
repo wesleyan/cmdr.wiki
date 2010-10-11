@@ -444,12 +444,14 @@ Replace /etc/nginx/nginx.conf with the following:
 
 ###Deploy touchscreen code
 
+Note: the following instructions should be followed on your local machine *not the roomtrol controller*. The instructions assume that you have a working ruby install on your machine. If not, I highly recommend RVM rather than using distro packages, because as noted above, distro packaged ruby is screwy.
+
 The code for the touchscreen interface is in the wescontrol-server repository, because it is part of the same sproutcore "application" as the web interface (and they also share a lot of code). To deploy it, we're going to need to check out that repository:
 
-	$ sudo git clone git@github.com:mwylde/roomtrol-server.git
+	$ git clone git@github.com:mwylde/roomtrol-server.git
 	$ cd roomtrol-server
-	$ sudo git submodule init
-	$ sudo git submodule update
+	$ git submodule init
+	$ git submodule update
 
 Next we need to add the controller's address to the list of controllers in the servers.json file located in the roomtrol-server directory. servers.json should look like this:
 
@@ -465,6 +467,7 @@ Next we need to add the controller's address to the list of controllers in the s
 
 This file needs to be valid json. If it's not, you'll likely get an error when you run the next commands. Now, navigate into your local roomtrol-server directory and run
 
+	$ gem install bundler     # install bundler
 	$ bundle install          # installs all the gems we need to build and deploy the sproutcore app
 	$ rake deploy_controllers # deploys the sproutcore app onto *ALL OF THE CONTROLLERS* 
 
