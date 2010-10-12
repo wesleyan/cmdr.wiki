@@ -320,6 +320,12 @@ Now we need to compile our own version of lirc, with support for iguanaIR.
 	$ sudo apt-get -b source lirc
 	$ sudo dpkg -i lirc_0.8.6-0ubuntu2_amd64.deb
 
+Now, we want to 'pin' this package at it's current version, otherwise Ubuntu will try to upgrade it to the official package in the repo:
+
+$sudo -s        
+$echo lirc hold | dpkg --set-selections
+
+
 Replace /etc/lirc/hardware.conf with the following
 
 	# /etc/lirc/hardware.conf
