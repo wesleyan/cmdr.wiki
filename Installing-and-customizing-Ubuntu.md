@@ -92,7 +92,7 @@ Then run `sudo update-grub`
 
 ###Add init files
 
-Save the following as /etc/init/X.conf (remove the spaces around 06):
+Save the following as /etc/init/x.conf (remove the spaces around 06):
 	
 	description     "X11"
 
