@@ -4,7 +4,7 @@
 
 If you encounter issues with this section, please check [[Debugging]]
 
-Download Ubuntu Server 10.04 (x86_64): http://releases.ubuntu.com/lucid/ubuntu-10.04-server-amd64.iso
+Download Ubuntu Server 10.10 (x86_64): http://releases.ubuntu.com/maverick/ubuntu-10.10-server-amd64.iso
 
 Write it to your preferred media (CD/DVD/flash drive)
 
@@ -24,7 +24,7 @@ After creating this file please add some information to it. Here is an example:
 
         Name User Working on System: Evan Carmi
 
-        Fresh Install of Ubuntu 10.04
+        Fresh Install of Ubuntu 10.10
 
 #Customizing install
 
@@ -107,17 +107,11 @@ Save the following as /etc/init/X.conf (remove the spaces around 06):
 
 ###Make DisplayLink devices work
 
-To make DisplayLink devices (like the MIMO-720S/F we're currently using) work, we need two things: udlfb and the xorg displaylink driver.
+To make DisplayLink devices (like the MIMO-720S/F we're currently using) work, we only need one additional package: the xorg displaylink driver.
 
-Run the following commands to pull udlfb from it's git repo and compile/install:
+We used to need udlfb, but with 10.10 using a newer linux kernel, it is now included and works out of the box.
 
-	git clone http://git.plugable.com/webdav/udlfb
-	cd udlfb
-	make && sudo make install && sudo depmod -a
-	cd ..
-	rm -rf udlfb
-
-Installing the displaylink driver is much easier, as it is in Lucid's repositories.
+Installing the displaylink driver easy, as it is in Maverick's repositories.
 
 	sudo apt-get install xserver-xorg-video-displaylink
 
