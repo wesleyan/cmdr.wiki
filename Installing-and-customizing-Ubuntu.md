@@ -93,17 +93,19 @@ Then run `sudo update-grub`
 ###Add init files
 
 Save the following as /etc/init/x.conf (remove the spaces around 06):
-	
-	description     "X11"
+    description     "X11"
 
-	start on (filesystem
-		and started hal)
-	stop on runlevel [06]
-	respawn
+    start on (filesystem
+              and started dbus
+              and (graphics-device-added fb0 PRIMARY_DEVICE_FOR_DISPLAY=1
+                   or drm-device-added card0 PRIMARY_DEVICE_FOR_DISPLAY=1
+                   or stopped udevtrigger))
+    stop on runlevel [06]
+    respawn
 
-	script
-		su - root -c "xinit /usr/lib/X11/xinit/xinitrc"
-	end script
+    script
+        su - root -c "xinit /usr/lib/X11/xinit/xinitrc"
+    end script	
 
 ###Make DisplayLink devices work
 
