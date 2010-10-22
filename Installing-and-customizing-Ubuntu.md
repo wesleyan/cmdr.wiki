@@ -59,7 +59,7 @@ and add an extra `fi` on its own line at the end.
 
 It also seems we need to add the following at the bottom of the .bashrc file after the above added 	`fi` statement:
 
-	# RVM
+	# RVM - this doesn't display properly, see the markdown code.
 	[[ -s "/usr/local/lib/rvm" ]] && . "/usr/local/lib/rvm"  # This loads RVM into a shell session.
 
 To check that RVM is installed correctly type `type rvm | head -n1` which should output `rvm is a function`. If you don't see this output you probably have a problem. Troubleshoot it!
