@@ -78,15 +78,31 @@ Anyways...
 
 ###Fix grub
 
-Edit /etc/grub.d/00_header, and comment out lines such that the bottom looks like this:
+Edit /etc/grub.d/00_header, locate the following lines:
 
-	cat << EOF
-	#if [ \${recordfail} = 1 ]; then
-	#  set timeout=-1
+	make_timeout ()
+	{
+	     cat << EOF
+	if [ "\${recordfail}" = 1 ]; then
+	set timeout=-1
+	else
+	    set timeout=${2}
+	fi
+	EOF
+	}
+
+Change it so it looks like the following:
+
+	make_timeout ()
+	{
+	     cat << EOF
+	#if [ "\${recordfail}" = 1 ]; then
+	#set timeout=-1
 	#else
-		set timeout=${GRUB_TIMEOUT}
+	    set timeout=${GRUB_TIMEOUT}
 	#fi
 	EOF
+	}
 
 Then run `sudo update-grub`
 
