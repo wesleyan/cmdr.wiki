@@ -264,17 +264,11 @@ Find the latest gem and download it to the computer. Alternatively, grab the sou
 
 	gem build roomtrol.gemspec
 
-(However, at the moment the gem version of couchrest (which we use to communicate with CouchDB) seems to be broken, as it asks for an old version of the json gem which is no longer available. We can get around this by installing the latest version from the git repository. These instructions may become unnecessary at some point in the future.)
-
 Once you have a gem, run:
  
 	$ sudo su
 	# source /usr/local/lib/rvm
 	# rvm 1.9.2
-	# git clone git://github.com/couchrest/couchrest.git
-	# cd couchrest
-	# gem build couchrest.gemspec
-	# gem install couchrest-1.0.0.gem
 	# gem install roomtrol-X.X.X.gem
 	# rvm wrapper 1.9.2 bootup roomtrol #this creates a wrapper script that calls rvm
 	# exit
