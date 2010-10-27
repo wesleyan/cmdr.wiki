@@ -389,12 +389,12 @@ Now, create or download an lircd.conf file, and put it in /etc/lircd.conf. Remov
 
 	description "lircd"
 
-        start on (filesystem
-                  and started dbus
-                  and (graphics-device-added fb0 PRIMARY_DEVICE_FOR_DISPLAY=1
-                           or drm-device-added card0 PRIMARY_DEVICE_FOR_DISPLAY=1
-                           or stopped udevtrigger))
-        stop on runlevel [06]
+    start on (filesystem
+              and started dbus
+              and (graphics-device-added fb0 PRIMARY_DEVICE_FOR_DISPLAY=1
+                   or drm-device-added card0 PRIMARY_DEVICE_FOR_DISPLAY=1
+                   or stopped udevtrigger))
+    stop on runlevel [06]
 	expect fork
 	respawn
 
@@ -404,12 +404,12 @@ Do the same for iguanaIR: `sudo update-rc.d -f iguanaIR remove` and in /etc/init
 
 	description "iguanaIR"
 
-        start on (filesystem
-                  and started dbus
-                  and (graphics-device-added fb0 PRIMARY_DEVICE_FOR_DISPLAY=1
-                           or drm-device-added card0 PRIMARY_DEVICE_FOR_DISPLAY=1
-                           or stopped udevtrigger))
-        stop on runlevel [06]
+    start on (filesystem
+              and started dbus
+              and (graphics-device-added fb0 PRIMARY_DEVICE_FOR_DISPLAY=1
+                   or drm-device-added card0 PRIMARY_DEVICE_FOR_DISPLAY=1
+                   or stopped udevtrigger))
+    stop on runlevel [06]
 	expect fork
 	respawn
 
