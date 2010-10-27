@@ -291,10 +291,10 @@ Add this to /etc/init/roomtrol-daemon.conf
 	respawn
 
     start on (filesystem
-            and started dbus
-            and (graphics-device-added fb0 PRIMARY_DEVICE_FOR_DISPLAY=1
-                    or drm-device-added card0 PRIMARY_DEVICE_FOR_DISPLAY=1
-                    or stopped udevtrigger))
+              and started dbus
+              and (graphics-device-added fb0 PRIMARY_DEVICE_FOR_DISPLAY=1
+                   or drm-device-added card0 PRIMARY_DEVICE_FOR_DISPLAY=1
+                   or stopped udevtrigger))
     stop on runlevel [06]
 
 	exec bootup_roomtrol
