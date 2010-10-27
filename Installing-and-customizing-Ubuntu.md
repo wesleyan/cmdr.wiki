@@ -330,7 +330,7 @@ Now we need to compile our own version of lirc, with support for iguanaIR.
 	$ cd ~/lirc
 	$ sudo apt-get build-dep lirc
 	$ sudo apt-get -b source lirc
-	$ sudo dpkg -i lirc_0.8.6-0ubuntu2_amd64.deb
+	$ sudo dpkg -i lirc_0.8.7~pre3-0ubuntu1_amd64.deb
 
 Now, we want to 'pin' this package at it's current version, otherwise Ubuntu will try to upgrade it to the official package in the repo:
 
