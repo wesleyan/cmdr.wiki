@@ -291,7 +291,7 @@ Add this to /etc/init/roomtrol-daemon.conf
                    or stopped udevtrigger))
     stop on runlevel [06]
 
-	exec bootup_roomtrol
+	exec /usr/local/rvm/bin/bootup_roomtrol
 
 ###Set up CouchDB
 
