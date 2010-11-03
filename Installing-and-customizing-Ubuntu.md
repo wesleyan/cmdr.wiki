@@ -281,17 +281,13 @@ Add this to /etc/init/roomtrol-daemon.conf
 
 	description "Roomtrol daemon script"
 
-	expect fork
+	expect daemon
 	respawn
 
-    start on (filesystem
-              and started dbus
-              and (graphics-device-added fb0 PRIMARY_DEVICE_FOR_DISPLAY=1
-                   or drm-device-added card0 PRIMARY_DEVICE_FOR_DISPLAY=1
-                   or stopped udevtrigger))
-    stop on runlevel [06]
+	start on (started rc-sysinit)
+	stop on runlevel [06]
 
-	exec /usr/local/rvm/bin/bootup_roomtrol
+	exec /usr/local/rvm/bin/bootup_roomtrol start
 
 ###Set up CouchDB
 
