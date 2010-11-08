@@ -276,6 +276,8 @@ Add this as /usr/local/bin/bootup_roomtrol
 
 	#!/usr/bin/env bash
 
+	export BUNDLE_GEMFILE=/var/roomtrol-daemon/Gemfile
+
 	if [[ -s "/usr/local/rvm/environments/ruby-1.9.2-p0" ]] ; then
 	  source "/usr/local/rvm/environments/ruby-1.9.2-p0"
 	  exec /var/roomtrol-daemon/bin/roomtrol "$@"
