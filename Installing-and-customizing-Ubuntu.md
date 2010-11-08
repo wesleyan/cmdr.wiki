@@ -260,34 +260,44 @@ Download the fonts.zip file from github and copy it to the computer. Extract to 
 
 ###Installing the daemon
 
-Find the latest gem and download it to the computer. Alternatively, grab the source from this repository and extract.  Run the following commands from within the roomtrol source directory:
+Deployment of the daemon is now very much deployment of the web interface (described below). The basic idea is you run "rake deploy" from a copy of the roomtrol-daemon repository and it copies the newest code to all of the controllers defined in servers.json.
 
-	gem build roomtrol.gemspec
+	$ git clone git@github.com:mwylde/roomtrol-daemon.git
+	$ cd roomtrol-daemon
+	$ git submodule init
+	$ git submodule update
+	$ rake deploy
 
-Once you have a gem, run:
- 
-	$ sudo su
-	# source /usr/local/lib/rvm
-	# rvm 1.9.2
-	# gem install roomtrol-X.X.X.gem
-	# rvm wrapper 1.9.2 bootup roomtrol #this creates a wrapper script that calls rvm
-	# exit
+If you get an error, you probably mis-typed the password. Try again.
 
-The X's are the current version of the gem you've built. This will take awhile while it installs all the dependencies, but when it's finished everything should be installed.
+###Create a bootup script
+
+Add this as /usr/local/bin/bootup_roomtrol
+
+	#!/usr/bin/env bash
+
+	if [[ -s "/usr/local/rvm/environments/ruby-1.9.2-p0" ]] ; then
+	  source "/usr/local/rvm/environments/ruby-1.9.2-p0"
+	  exec /var/roomtrol-daemon/bin/roomtrol "$@"
+	else
+	  echo "ERROR: Missing RVM environment file: '/usr/local/rvm/environments/ruby-1.9.2-p0'" >&2
+	  exit 1
+	fi
+
+And make it executable with `sudo chmod +x /usr/local/bin/bootup_roomtrol`
 
 ###Set the daemon to run automatically
 
-Add this to /etc/init/roomtrol-daemon.conf
+Create /etc/init/roomtrol-daemon.conf with the following:
 
 	description "Roomtrol daemon script"
 
-	expect daemon
 	respawn
 
 	start on (started rc-sysinit)
 	stop on runlevel [06]
 
-	exec /usr/local/rvm/bin/bootup_roomtrol start
+	exec bootup_roomtrol
 
 ###Set up CouchDB
 
