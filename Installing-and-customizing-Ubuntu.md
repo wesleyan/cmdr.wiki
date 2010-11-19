@@ -35,7 +35,7 @@ When the computer boots up, log into the account created earlier. Run
 
 Install needed packages:
 
-	$ sudo apt-get install couchdb xorg xorg-dev libusb-dev build-essential pkg-config xdg-utils libxslt1.1 rabbitmq-server git-core curl daemontools awesome
+	$ sudo apt-get install couchdb xorg xorg-dev libusb-dev build-essential pkg-config xdg-utils libxslt1.1 rabbitmq-server git-core curl daemontools awesome libreadline5 libreadline5-dev
 
 For graphics drivers, do `nvidia-current` or `xorg-driver-fglrx` for nvidia and ATI respectively.
 
@@ -43,9 +43,9 @@ For graphics drivers, do `nvidia-current` or `xorg-driver-fglrx` for nvidia and 
 
 Ubuntu's ruby 1.9 packages seem pretty broken, so we're going to use the excellent ruby version manager instead. RVM is an awesome bundle of scripts that makes managing multiple ruby installs painless. Installing it is very easy:
 
-	wget http://bit.ly/rvm-install-system-wide
-	chmod +x install-system-wide
-	sudo ./install-system-wide
+	wget http://bit.ly/rvm-install-system-wide --no-check-certificate
+	chmod +x rvm-install-system-wide
+	sudo ./rvm-install-system-wide
 
 On the installer's advice, we also have to change our .bashrc file (~/.bashrc). Change 
 
@@ -108,7 +108,7 @@ Then run `sudo update-grub`
 
 ###Add init files
 
-Save the following as /etc/init/x.conf (remove the spaces around 06):
+Save the following as /etc/init/x.conf:
     description     "X11"
 
     start on (filesystem
@@ -272,7 +272,7 @@ If you get an error, you probably mis-typed the password. Try again.
 
 ###Create a bootup script
 
-Add this as /usr/local/bin/bootup_roomtrol
+Add this as /usr/local/bin/bootup_roomtrol (note: brackets are missing; copy from source)
 
 	#!/usr/bin/env bash
 
