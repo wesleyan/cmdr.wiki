@@ -1,6 +1,6 @@
 ##Install stuff
 
-<pre><code>sudo apt-get install ffmpeg transcode ivtv-utils</code></pre>
+<pre><code>sudo apt-get install ffmpeg transcode ivtv-utils gstreamer0.10-x gstreamer-tools gstreamer0.10-plugins-good</code></pre>
 
 ##GStreamer pipeline
 
@@ -13,3 +13,11 @@ Here's a gst pipeline which will both display video and save it to disk:
         alsasrc ! audio/x-raw-int,rate=48000,channels=2,depth=16 ! queue ! \
         audioconvert ! queue ! mux. avimux name=mux ! \
         filesink location=test.avi
+
+##Todos:
+
+- Fix audio (currently no audio devices are detected and trying to use alsasrc throws an error)
+- Variable zoom speeds
+- Write encoding daemon
+- Web interface to videos
+- Figure out why video needs to be started before daemon
