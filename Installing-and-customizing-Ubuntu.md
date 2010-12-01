@@ -68,7 +68,7 @@ First we need to install libopenssl-ruby:
 	
 	$ sudo rvm package install openssl
 
-This will take a while on our poor atoms, so find a good book. When that's done, we need to actually install a ruby. We'll be using ruby 1.9.2, since that fixes a bunch of issues, particularly those related to performance, in earlier releases of the 1.9 branch. To do so, simply run 
+This will take a while on our poor atoms, so find a good book. If you get any problems doing this (possibly on your development workstation that you want to deploy from) you may need to install the following packages: zlib1g-dev libssl-dev.  When that's done, we need to actually install a ruby. We'll be using ruby 1.9.2, since that fixes a bunch of issues, particularly those related to performance, in earlier releases of the 1.9 branch. To do so, simply run 
 
 	$ sudo rvm install 1.9.2 -C --with-openssl-dir=/usr/local/rvm/usr
 	
