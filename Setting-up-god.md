@@ -15,6 +15,8 @@ First, we install god using gems and create a wrapper script so that you can sta
     rvm wrapper 1.9.2 bootup god
     exit
 
+
+
 ## Symlink god on to bin path
 
 We now put a link to this script on the bin path so a shell can find it.
@@ -131,3 +133,13 @@ You can know use god and upstart to manage processes:
           quit                               stop god
           terminate                          stop god and all tasks
           check   
+
+## Checking everything started properly
+
+If you want to quickly (perhaps after a reboot) make sure that all the processes have started you can use the following command and should see the example output:
+    roomtrol@roomtrol-dev3:~$ ps -e | egrep "god|lircd|igdaemon|roomtrol"
+      586 ?        00:00:02 god
+     1117 ?        00:00:04 roomtrol
+     1124 ?        00:00:05 igdaemon
+     1126 ?        00:00:00 lircd
+
