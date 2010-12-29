@@ -40,6 +40,7 @@ Install needed packages:
 For graphics drivers, do `nvidia-current` or `xorg-driver-fglrx` for nvidia and ATI respectively.
 
 ###Install RVM (ruby version manager)
+Note: this blog article explains these steps somehwat: http://ryanbigg.com/2010/12/ubuntu-ruby-rvm-rails-and-you/
 
 Ubuntu's ruby 1.9 packages seem pretty broken, so we're going to use the excellent ruby version manager instead. RVM is an awesome bundle of scripts that makes managing multiple ruby installs painless. Installing it is very easy:
 
