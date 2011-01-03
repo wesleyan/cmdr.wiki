@@ -15,3 +15,5 @@ We need a secure way to send commands from the server to the devices. I see two 
 h3. Configuring devices
 
 This is a little bit tricky, because obviously in order for configuration to do any good it has to be in the client's couchdb database. However, I'm not sure if we want to do replication from the server to the clients, because then every client will get everybody else's data which it has no use for. Maybe we should send the commands directly to the client's couchdb which will then get replicated by to the server automatically.
+
+EDIT: Actually, it turns out that in CouchDB 0.11 (released in May) "replication filters":http://blog.couchone.com/post/468392274/whats-new-in-apache-couchdb-0-11-part-three-new were added. This will let us use replication to do what we need, because we can specify that only the documents belonging to that client will get synced back. In other news, CouchDB is still incredibly awesome.
