@@ -4,6 +4,7 @@ This is the roomtrol wiki, where information about various aspects of roomtrol--
 
 + [Setting up Ubuntu](https://github.com/mwylde/roomtrol-daemon/wiki/Installing-and-customizing-Ubuntu): how to install and customize Ubuntu for computers serving as controllers.
 + [Setting up god](https://github.com/mwylde/roomtrol-daemon/wiki/Setting-up-god): how to setup and use god to monitor processes.
++ [Setting up and using heavenly (gitpusshuten)](https://github.com/mwylde/roomtrol-daemon/wiki/Installing-and-using-Gitpusshuten): Setting up and using heavenly.
 + [Writing devices drivers](https://github.com/mwylde/roomtrol-daemon/wiki/Device): how to use Device to write device drivers (taken from the Device docs, which has more information)
 + [Writing RS232 device drivers](https://github.com/mwylde/roomtrol-daemon/wiki/RS232Device): how to use RS232Device to write drivers for such devices
 + [[Copying-and-Deploying-Images-using-DD]]: how to use dd to copy and deploy images of Roomtrol Setups

@@ -256,7 +256,43 @@ You can now start X with `sudo start x` and you should see chrome running full-s
 
 Download the fonts.zip file from github and copy it to the computer. Extract to /usr/share/fonts. (Note: you probably need to apt-get install unzip to extract the files).
 
-#Installing Roomtrol
+#Installing Roomtrol#
+
+## Installing and Updating Roomtrol with Heavenly ##
+
+We assume you've followed the setting up heavenly guide.
+
+To push a version of roomtrol to your staging server do:
+    # Pushes develop branch to staging environment so for example you or your client can test it
+    heavenly push branch develop to staging
+
+    # Pushes the master branch to production, which releases a new version of your application
+    heavenly push branch master to production
+
+    # Pushes version "1.5.2" (git tag 1.5.2) of your application to production
+    heavenly push tag 1.5.2 to production
+
+The heavenly post hooks will run 'bundle install'. You need to manually 
+
+Add this as /usr/local/bin/bootup_roomtrol (note: brackets are missing; copy from source)
+
+	#!/usr/bin/env bash
+
+	export BUNDLE_GEMFILE=/var/roomtrol-daemon/roomtrol.staging/Gemfile
+
+	if [[ -s "/usr/local/rvm/environments/ruby-1.9.2-p0" ]] ; then
+	  source "/usr/local/rvm/environments/ruby-1.9.2-p0"
+	  exec /var/roomtrol-daemon/bin/roomtrol "$@"
+	else
+	  echo "ERROR: Missing RVM environment file: '/usr/local/rvm/environments/ruby-1.9.2-p0'" >&2
+	  exit 1
+	fi
+
+And make it executable with `sudo chmod +x /usr/local/bin/bootup_roomtrol`
+
+And some point we might go ahead and automate this.
+
+
 
 ###Installing the daemon
 
