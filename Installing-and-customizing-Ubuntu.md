@@ -75,7 +75,9 @@ This will take a while on our poor atoms, so find a good book. If you get any pr
 	
 and wait while rvm downloads and compiles it. This will also take a while. I hope that book is engrossing. In any case I had to do this like four times to get the OpenSSL thing right, so you're not in much of a position to complain.
 
-Anyways...
+# Set a default rvm version so our bootup script can use the default #
+
+    $ sudo rvm --default use 1.9.2
 
 ###Fix grub
 
@@ -281,11 +283,11 @@ Add this as /usr/local/bin/bootup_roomtrol (note: brackets are missing; copy fro
 
 	export BUNDLE_GEMFILE=/var/roomtrol-daemon/roomtrol.staging/Gemfile
 
-	if [[ -s "/usr/local/rvm/environments/ruby-1.9.2-p0" ]] ; then
-	  source "/usr/local/rvm/environments/ruby-1.9.2-p0"
-	  exec /var/roomtrol-daemon/bin/roomtrol "$@"
+	if [[ -s "/usr/local/rvm/environments/default" ]] ; then
+	  source "/usr/local/rvm/environments/default"
+	  exec /var/roomtrol-daemon/roomtrol.staging/bin/roomtrol "$@"
 	else
-	  echo "ERROR: Missing RVM environment file: '/usr/local/rvm/environments/ruby-1.9.2-p0'" >&2
+	  echo "ERROR: Missing RVM environment file: '/usr/local/rvm/environments/default" >&2
 	  exit 1
 	fi
 
