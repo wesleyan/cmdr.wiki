@@ -35,7 +35,8 @@ When the computer boots up, log into the account created earlier. Run
 
 Install needed packages:
 
-	$ sudo apt-get install couchdb xorg xorg-dev libusb-dev build-essential pkg-config xdg-utils libxslt1.1 rabbitmq-server git-core curl daemontools awesome libreadline5 libreadline5-dev
+	$ sudo apt-get install couchdb xorg xorg-dev libusb-dev build-essential \
+          pkg-config xdg-utils libxslt1.1 rabbitmq-server git-core curl daemontools awesome libreadline5 libreadline5-dev
 
 For graphics drivers, do `nvidia-current` or `xorg-driver-fglrx` for nvidia and ATI respectively.
 
