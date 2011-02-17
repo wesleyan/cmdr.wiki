@@ -15,7 +15,7 @@ Here's a gst pipeline which will both display video and save it to disk:
         filesink location=test.avi
 
 ##x264 in Ubuntu
-	sudo apt-get install build-essential subversion git-core checkinstall yasm texi2html libfaac-dev libfaad-dev libmp3lame-dev libopencore-amrnb-dev libopencore-amrwb-dev libsdl1.2-dev libtheora-dev libx11-dev libxfixes-dev libxvidcore-dev zlib1g-dev
+	sudo apt-get install build-essential subversion git-core checkinstall yasm texi2html libfaac-dev libfaad-dev libmp3lame-dev libopencore-amrnb-dev libopencore-amrwb-dev libsdl1.2-dev libtheora-dev libx11-dev libxfixes-dev libxvidcore-dev zlib1g-dev libtheora-dev libopencore-amrwb-dev libxvidcore-dev
 	git clone git://git.videolan.org/x264.git
 	cd x264
 	./configure
