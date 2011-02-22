@@ -26,6 +26,7 @@ Here's a gst pipeline which will both display video and save it to disk:
 	cd ffmpeg
 	./configure --enable-gpl --enable-version3 --enable-nonfree --enable-postproc --enable-pthreads --enable-libfaac --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libtheora --enable-libx264 --enable-libxvid --enable-x11grab
 	make
+        sudo make install
 	sudo checkinstall --pkgname=ffmpeg --pkgversion "4:SVN-r`svn info | grep vision | awk '{ print $NF }'`" --backup=no --default hash x264 ffmpeg	
 
 ##Todos:
