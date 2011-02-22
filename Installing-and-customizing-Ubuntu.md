@@ -283,7 +283,7 @@ Add this as /usr/local/bin/bootup_roomtrol (note: brackets are missing; copy fro
 
 	export BUNDLE_GEMFILE=/var/roomtrol-daemon/roomtrol.staging/Gemfile
 
-	if [[ -s "/usr/local/rvm/environments/default" ]] ; then
+	if '[[ -s "/usr/local/rvm/environments/default" ]] ; then
 	  source "/usr/local/rvm/environments/default"
 	  exec /var/roomtrol-daemon/roomtrol.staging/bin/roomtrol "$@"
 	else
