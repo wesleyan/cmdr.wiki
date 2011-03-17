@@ -381,7 +381,7 @@ Now, we want to 'pin' this package at it's current version, otherwise Ubuntu wil
     $ sudo -s        
     $ echo lirc hold | dpkg --set-selections
 
-Now, create or download an lircd.conf file, and put it in /etc/lircd.conf. Remove the init scripts that come with lirc by doing `sudo update-rc.d -f lirc remove`, and replace them with an upstart script /etc/init/lirc.conf:
+Now, create or download an lircd.conf file, and put it in /etc/lirc/lircd.conf. Remove the init scripts that come with lirc by doing `sudo update-rc.d -f lirc remove`, and replace them with an upstart script /etc/init/lirc.conf:
 
 	description "lircd"
 
