@@ -353,6 +353,13 @@ This should start CouchDB, but let's check anyways:
 
 If we see the Welcome JSON string then it's running. We need to create a database and and a document. This can be easily done through a GUI. It may possibly be done even more easily through the command line.
 
+#### Setup Database ####
+First, to easily access the database from another computer we make it completely unsecured. To do this you need to establish a ssh tunnel from you dev workstation to the device (for allb004 we do):
+    
+    ssh -ND 8000 roomtrol@roomtrol-allb004.class.wesleyan.edu
+
+Now, set your browser to proxy through localhost:8000. By default, browsers don't ignore proxy settings for localhost, delete these ignored settings and then go to `http://129.133.127.4:5984/_utils/config.html` and under the *httpd* section change *bind_address* from *127.0.0.1* to *0.0.0.0*. Now you can access the database without the proxy from any computer simply via http://roomtrol-allb004.class.wesleyan.edu:5984/_utils/
+
 ###Set up IR transceiver
 
 Add the IguanaWorks source to apt by editing /etc/apt/sources.list.  Add the following:
