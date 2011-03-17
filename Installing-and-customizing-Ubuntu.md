@@ -36,7 +36,7 @@ When the computer boots up, log into the account created earlier. Run
 Install needed packages:
 
 	$ sudo apt-get install couchdb xorg xorg-dev libusb-dev build-essential \
-          pkg-config xdg-utils libxslt1.1 rabbitmq-server git-core curl daemontools awesome libreadline5 libreadline5-dev avahi-daemon avahi-utils libavahi-compat-libdnssd-dev
+          pkg-config xdg-utils libxslt1.1 rabbitmq-server git-core curl daemontools awesome libreadline5 libreadline5-dev avahi-daemon avahi-utils libavahi-compat-libdnssd-dev vim htop nginx
 
 For graphics drivers, do `nvidia-current` or `xorg-driver-fglrx` for nvidia and ATI respectively.
 
@@ -353,6 +353,13 @@ This should start CouchDB, but let's check anyways:
 
 If we see the Welcome JSON string then it's running. We need to create a database and and a document. This can be easily done through a GUI. It may possibly be done even more easily through the command line.
 
+#### Setup Database ####
+First, to easily access the database from another computer we make it completely unsecured. To do this you need to establish a ssh tunnel from you dev workstation to the device (for allb004 we do):
+    
+    ssh -ND 8000 roomtrol@roomtrol-allb004.class.wesleyan.edu
+
+Now, set your browser to proxy through localhost:8000. By default, browsers don't ignore proxy settings for localhost, delete these ignored settings and then go to `http://129.133.127.4:5984/_utils/config.html` and under the *httpd* section change *bind_address* from *127.0.0.1* to *0.0.0.0*. Now you can access the database without the proxy from any computer simply via http://roomtrol-allb004.class.wesleyan.edu:5984/_utils/
+
 ###Set up IR transceiver
 
 Add the IguanaWorks source to apt by editing /etc/apt/sources.list.  Add the following:
@@ -381,7 +388,7 @@ Now, we want to 'pin' this package at it's current version, otherwise Ubuntu wil
     $ sudo -s        
     $ echo lirc hold | dpkg --set-selections
 
-Now, create or download an lircd.conf file, and put it in /etc/lircd.conf. Remove the init scripts that come with lirc by doing `sudo update-rc.d -f lirc remove`, and replace them with an upstart script /etc/init/lirc.conf:
+Now, create or download an lircd.conf file, and put it in /etc/lirc/lircd.conf. Remove the init scripts that come with lirc by doing `sudo update-rc.d -f lirc remove`, and replace them with an upstart script /etc/init/lirc.conf:
 
 	description "lircd"
 
