@@ -10,6 +10,7 @@ This is the roomtrol wiki, where information about various aspects of roomtrol--
 + [[Copying-and-Deploying-Images-using-DD]]: how to use dd to copy and deploy images of Roomtrol Setups
 + [[Debugging]]: for debugging
 + [Server deployment](https://github.com/mwylde/roomtrol-daemon/wiki/Server-Configuration): how to set up a CentOS server for use with roomtrol
++ [Deploying to chef](https://github.com/mwylde/roomtrol-daemon/wiki/Deploying-via-chef): how to edit the chef cookbooks and deploy to a controller
 + [Guide to using CURL to communicate with daemon](https://github.com/mwylde/roomtrol-daemon/wiki/Roomtrol-Daemon-and-Curl): how to turn on and off projector and other devices using curl to communicate with roomtrol-daemon
 + [Setting up monitoring with munin](https://github.com/mwylde/roomtrol-daemon/wiki/Setting-up-munin): how to monitor devices with munin
 
