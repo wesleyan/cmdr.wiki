@@ -36,7 +36,7 @@ When the computer boots up, log into the account created earlier. Run
 Install needed packages:
 
 	$ sudo apt-get install couchdb xorg xorg-dev libusb-dev build-essential \
-          pkg-config xdg-utils libxslt1.1 rabbitmq-server git-core curl daemontools awesome libreadline5 libreadline5-dev
+          pkg-config xdg-utils libxslt1.1 rabbitmq-server git-core curl daemontools awesome libreadline5 libreadline5-dev avahi-daemon avahi-utils libavahi-compat-libdnssd-dev vim htop nginx
 
 For graphics drivers, do `nvidia-current` or `xorg-driver-fglrx` for nvidia and ATI respectively.
 
@@ -61,8 +61,7 @@ and add an extra `fi` on its own line at the end.
 
 It also seems we need to add the following at the bottom of the .bashrc file after the above added 	`fi` statement:
 
-	# RVM - this doesn't display properly, see the markdown code.
-	[[ -s "/usr/local/lib/rvm" ]] && . "/usr/local/lib/rvm"  # This loads RVM into a shell session.
+	'[[ -s "/usr/local/lib/rvm" ]] && . "/usr/local/lib/rvm"  # This loads RVM into a shell session.
 
 To check that RVM is installed correctly type `type rvm | head -n1` which should output `rvm is a function`. If you don't see this output you probably have a problem. Troubleshoot it!
 
@@ -76,7 +75,9 @@ This will take a while on our poor atoms, so find a good book. If you get any pr
 	
 and wait while rvm downloads and compiles it. This will also take a while. I hope that book is engrossing. In any case I had to do this like four times to get the OpenSSL thing right, so you're not in much of a position to complain.
 
-Anyways...
+# Set a default rvm version so our bootup script can use the default #
+
+    $ sudo rvm --default use 1.9.2
 
 ###Fix grub
 
@@ -282,11 +283,11 @@ Add this as /usr/local/bin/bootup_roomtrol (note: brackets are missing; copy fro
 
 	export BUNDLE_GEMFILE=/var/roomtrol-daemon/roomtrol.staging/Gemfile
 
-	if [[ -s "/usr/local/rvm/environments/ruby-1.9.2-p0" ]] ; then
-	  source "/usr/local/rvm/environments/ruby-1.9.2-p0"
-	  exec /var/roomtrol-daemon/bin/roomtrol "$@"
+	if '[[ -s "/usr/local/rvm/environments/default" ]] ; then
+	  source "/usr/local/rvm/environments/default"
+	  exec /var/roomtrol-daemon/roomtrol.staging/bin/roomtrol "$@"
 	else
-	  echo "ERROR: Missing RVM environment file: '/usr/local/rvm/environments/ruby-1.9.2-p0'" >&2
+	  echo "ERROR: Missing RVM environment file: '/usr/local/rvm/environments/default" >&2
 	  exit 1
 	fi
 
@@ -352,6 +353,13 @@ This should start CouchDB, but let's check anyways:
 
 If we see the Welcome JSON string then it's running. We need to create a database and and a document. This can be easily done through a GUI. It may possibly be done even more easily through the command line.
 
+#### Setup Database ####
+First, to easily access the database from another computer we make it completely unsecured. To do this you need to establish a ssh tunnel from you dev workstation to the device (for allb004 we do):
+    
+    ssh -ND 8000 roomtrol@roomtrol-allb004.class.wesleyan.edu
+
+Now, set your browser to proxy through localhost:8000. By default, browsers don't ignore proxy settings for localhost, delete these ignored settings and then go to `http://129.133.127.4:5984/_utils/config.html` and under the *httpd* section change *bind_address* from *127.0.0.1* to *0.0.0.0*. Now you can access the database without the proxy from any computer simply via http://roomtrol-allb004.class.wesleyan.edu:5984/_utils/
+
 ###Set up IR transceiver
 
 Add the IguanaWorks source to apt by editing /etc/apt/sources.list.  Add the following:
@@ -380,7 +388,7 @@ Now, we want to 'pin' this package at it's current version, otherwise Ubuntu wil
     $ sudo -s        
     $ echo lirc hold | dpkg --set-selections
 
-Now, create or download an lircd.conf file, and put it in /etc/lircd.conf. Remove the init scripts that come with lirc by doing `sudo update-rc.d -f lirc remove`, and replace them with an upstart script /etc/init/lirc.conf:
+Now, create or download an lircd.conf file, and put it in /etc/lirc/lircd.conf. Remove the init scripts that come with lirc by doing `sudo update-rc.d -f lirc remove`, and replace them with an upstart script /etc/init/lirc.conf:
 
 	description "lircd"
 
