@@ -46,8 +46,8 @@ Note: this blog article explains these steps somehwat: http://ryanbigg.com/2010/
 Ubuntu's ruby 1.9 packages seem pretty broken, so we're going to use the excellent ruby version manager instead. RVM is an awesome bundle of scripts that makes managing multiple ruby installs painless. Installing it is very easy:
 
 	wget https://github.com/wayneeseguin/rvm/raw/1.3.0/contrib/install-system-wide --no-check-certificate
-	chmod +x rvm-install-system-wide
-	sudo ./rvm-install-system-wide
+	chmod +x install-system-wide
+	sudo ./install-system-wide
 
 On the installer's advice, we also have to change our .bashrc file (~/.bashrc). Change 
 
