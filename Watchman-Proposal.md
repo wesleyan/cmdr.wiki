@@ -51,7 +51,7 @@ logic that will makes the rule specifications easier to read and write.
 Behaviors
 ----------
 
-Behaviors are simply variables that change continuously over time. 
+A behavior is simply a variable that changes continuously over time. 
 It is specified by the sampling method used to get the current
 value of that behavior.
 
