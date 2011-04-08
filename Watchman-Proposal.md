@@ -1,6 +1,3 @@
-WATCHMAN -- an integrated monitoring solution for roomtrol
-========================================================
-
 Rationale
 ---------
 
