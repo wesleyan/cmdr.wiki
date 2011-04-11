@@ -100,7 +100,7 @@ When the predicate is true, the actions are executed sequentially.
 Notifications
 -------------
 
-The action of sending an e-mail or a text message to a person. The notification
+A notification is the action of sending an e-mail or a text message to a person. The notification
 should include information on the rule that led to the user being notified, as well
 as a summary of watchman's operation at that day.
 
