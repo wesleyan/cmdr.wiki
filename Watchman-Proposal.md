@@ -3,13 +3,13 @@ Rationale
 
 Since roomtrol depends on many external frameworks, it's impossible to verify that
  any of those black-box components is not going to fail at any given point. We could try 
-to anticipate error-prone situations by hard-coding responses to them into roomtrol, but that would
-result in bloated code, will not scale well,
+to anticipate error-prone situations by hard-coding relevant responses into roomtrol, but that would
+result in bloated code, is not going to scale well,
 will not be easily adaptable to changing circumstances, and may still be insufficient in eradicating all possible errors.
 
 A better solution would be to take those concerns out of the main system and make
 a separate module responsible for them. That is Watchman. It's monitoring solution that detects failures and takes
-the right actions to recover from it. It samples
+the right actions to recover from them. It samples
 the system's behaviors (such as the load average) and monitors the system's state changes
 (such as the network interface going down), looks up a user-specified set of rules that
 dictate what actions it should take in response to those behaviors, and performs those 
@@ -46,7 +46,7 @@ Interface
 Interfaces describe a single component of the system (e.g., a process), by specifying the
  its behaviors, states, and available actions. Of course, not all behaviors, states and actions
 are associated with an interface. But interfaces give us an object-oriented
-logic that will makes the rule specifications easier to read and write.
+logic that will make the rule specifications easier to read and write.
 
 Behaviors
 ----------
@@ -56,7 +56,7 @@ It is specified by the sampling method used to get the current
 value of that behavior.
 
 Behaviors are sampled lazily; that is, if no active rule cares
-about some behavior, that behavior is not sampled at all. Moreover,
+about some behavior, that behavior will not be sampled at all. Moreover,
 if a rule is applied only at specific instances of time and not
 continuously (more on that later), behaviors will be sampled
 only at those instances. 
@@ -78,7 +78,7 @@ sources (e.g. polls the projector for its state, checks whether
 database has been updated) to determine whether roomtrol
 successfully performed the test, returning success/fail.
 
-The purpose of tests is both to identify whether the system works
+The purpose of tests is to identify whether the system works
 (determined by the outcome of the tests), whether the system
 works well (determined by measuring the performance of the system
 during tests), and whether the current rules are sensible (e.g.,
@@ -94,7 +94,7 @@ When the predicate is true, the actions are executed sequentially.
   or apply at one-time instances ("1/13/11 12.30AM"). 
 * Operators: rules can be combined with conjunction and disjunction operators, and also be negated.
 * Behaviors: rules can perform checks on the value of a behavior, or the behavior's rate of change.
-* States: rules can check whether the system or interface is in a specific state or not.
+* States: rules can check whether the system or some interface is in a specific state or not.
 * Tests: rules can check whether a test has been completed successfully or not.
 
 Notifications
@@ -118,7 +118,7 @@ simple tab-completion and be accessible through the network.
 Syncing
 -------
 
-A **environment** specifies the set of rules that are active during
+An **environment** specifies the set of rules that are active during
 watchman's operation. A centralized repository of environments will be on github. 
 At any point, one can replace the current environment with some environment from the
 repository. Daily backups ensure that the environment associated with a
