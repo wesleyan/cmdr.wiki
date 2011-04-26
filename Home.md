@@ -4,7 +4,7 @@ Books link - create a bookmark in Wesfiles to '/departments/ITS/IMS/Classroom Su
 
 This is the roomtrol wiki, where information about various aspects of roomtrol--from planning docs, to information about writing devices and setting up controllers--is located. All of the pages can be found [here](https://github.com/mwylde/roomtrol-daemon/wiki/_pages), but below are some highlights:
 
-+ [Goals for the end of spring 2011](https://github.com/mwylde/roomtrol-daemon/wiki/Goals-spring-2011): what we plan to finish this spring.
++ [Goals for the end of spring 2011]([[Goals-spring-2011]]): what we plan to finish this spring.
 + [Setting up Ubuntu](https://github.com/mwylde/roomtrol-daemon/wiki/Installing-and-customizing-Ubuntu): how to install and customize Ubuntu for computers serving as controllers.
 + [Setting up god](https://github.com/mwylde/roomtrol-daemon/wiki/Setting-up-god): how to setup and use god to monitor processes.
 + [Setting up and using heavenly (gitpusshuten)](https://github.com/mwylde/roomtrol-daemon/wiki/Installing-and-using-Gitpusshuten): Setting up and using heavenly.
