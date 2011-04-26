@@ -6,7 +6,7 @@ This is the roomtrol wiki, where information about various aspects of roomtrol--
 
 + [[Goals for the end of spring 2011|Goals-spring-2011]]: what we plan to finish this spring.
 + [[Setting up Ubuntu|Installing-and-customizing-Ubuntu]]: how to install and customize Ubuntu for computers serving as controllers.
-+ [[Setting up god|/Setting-up-god]]: how to setup and use god to monitor processes.
++ [[Setting up god|Setting-up-god]]: how to setup and use god to monitor processes.
 + [[Setting up and using heavenly (gitpusshuten)|Installing-and-using-Gitpusshuten]]: Setting up and using heavenly.
 + [[Writing devices drivers|Device]]: how to use Device to write device drivers (taken from the Device docs, which has more information)
 + [[Writing RS232 device drivers|RS232Device]]: how to use RS232Device to write drivers for such devices
