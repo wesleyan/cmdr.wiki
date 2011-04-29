@@ -1,5 +1,5 @@
 # Goals for end of semester
-* *DONE* Install hardware for dashboard
+* **DONE** Install hardware for dashboard
 * Get todo app running
 * Find a method for communicating better
 * Install/deploy the new roomtrol daemon (websockets)
