@@ -4,11 +4,11 @@
 
 If you encounter issues with this section, please check [[Debugging]]
 
-Download Ubuntu Server 10.10 (x86_64): http://releases.ubuntu.com/maverick/ubuntu-10.10-server-amd64.iso
+Download Ubuntu Server 11.04 (x86_64): http://releases.ubuntu.com/natty/ubuntu-11.04-server-amd64.iso
 
 Write it to your preferred media (CD/DVD/flash drive)
 
-Install as normal, creating one user (name: "roomtrol", password: labuser password). Select no automatic updates when prompted. On the package selection screen, choose only OpenSSH and continue with install. When prompted, install grub2 to the usb stick. Remove the installation media and let the computer reboot.
+Install as normal, creating one user (name: "roomtrol", password: labuser password). Select no automatic updates when prompted. On the package selection screen, choose only OpenSSH and continue with install. When prompted, install grub2 to the unit's storage media. Remove the installation media and let the computer reboot.
 
 #System Information File
 *Every* Roomtrol install that is on a flash drive *MUST HAVE* a sysinfo.txt file in the home directory of the roomtrol user.
@@ -19,12 +19,12 @@ After creating this file please add some information to it. Here is an example:
         File: sysinfo.txt
         Brief: A system information file describe what you are doing on this roomtrol isntall.
 
-        Date: 6 Oct 2010
-        20101006
+        Date: 29 April 2011
+        20110429
 
         Name User Working on System: Evan Carmi
 
-        Fresh Install of Ubuntu 10.10
+        Fresh Install of Ubuntu 11.04
 
 #Customizing install
 
@@ -36,7 +36,7 @@ When the computer boots up, log into the account created earlier. Run
 Install needed packages:
 
 	$ sudo apt-get install couchdb xorg xorg-dev libusb-dev build-essential \
-          pkg-config xdg-utils libxslt1.1 rabbitmq-server git-core curl daemontools awesome libreadline5 libreadline5-dev avahi-daemon avahi-utils libavahi-compat-libdnssd-dev vim htop nginx
+          pkg-config xdg-utils libxslt1.1 rabbitmq-server git-core curl daemontools awesome libreadline6-dev avahi-daemon avahi-utils libavahi-compat-libdnssd-dev htop nginx
 
 For graphics drivers, do `nvidia-current` or `xorg-driver-fglrx` for nvidia and ATI respectively.
 
