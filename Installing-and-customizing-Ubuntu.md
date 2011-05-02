@@ -362,9 +362,11 @@ Now, set your browser to proxy through localhost:8000. By default, browsers don'
 
 ###Set up IR transceiver
 
-Add the IguanaWorks source to apt by editing /etc/apt/sources.list.  Add the following:
+Add the IguanaWorks source to apt by editing creating a new file called "iguanaworks.list" in /etc/apt/sources.list.d/  
+Add the following:
 
-	deb http://iguanaworks.net/downloads/debian binary-amd64/
+	# IguanWorks repo:
+        deb http://iguanaworks.net/downloads/debian binary-amd64/
 
 And run
 
