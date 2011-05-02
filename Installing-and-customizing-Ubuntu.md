@@ -215,9 +215,10 @@ Edit /usr/share/hal/fdi/policy/20thirdparty/50-eGalax.fdi and add this line
 
 Also change "longtouched_action" to "down" and "longtouchtimer" to 30.
 
-###Install Chrome
+###Install Chrome and it's dependancies
 
-	$ sudo apt-get install libgconf2-4
+	$ sudo apt-get install gconf2-common libasound2 libgconf2-4 libidl0 libnspr4-0d libnss3 libnss3-1d
+  liborbit2 libpython2.7
 	$ sudo wget http://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
 	$ sudo dpkg -i google-chrome-stable_current_amd64.deb
 
