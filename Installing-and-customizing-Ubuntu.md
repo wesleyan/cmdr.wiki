@@ -128,9 +128,9 @@ Save the following as /etc/init/x.conf:
 
 To make DisplayLink devices (like the MIMO-720S/F we're currently using) work, we only need one additional package: the xorg displaylink driver.
 
-We used to need udlfb, but with 10.10 using a newer linux kernel, it is now included and works out of the box.
+We used to need udlfb, but starting Ubuntu 10.10 and continuing with 11.04, it is now included in the linux kernel and works out of the box.
 
-Installing the displaylink driver easy, as it is in Maverick's repositories.
+Installing the displaylink driver easy, as it is in Natty's repositories.
 
 	sudo apt-get install xserver-xorg-video-displaylink
 
