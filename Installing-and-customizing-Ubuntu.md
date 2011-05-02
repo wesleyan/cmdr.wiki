@@ -43,13 +43,11 @@ For graphics drivers, do `nvidia-current` or `xorg-driver-fglrx` for nvidia and 
 ###Install RVM (ruby version manager)
 Note: this blog article explains these steps somehwat: http://ryanbigg.com/2010/12/ubuntu-ruby-rvm-rails-and-you/
 
-Ubuntu's ruby 1.9 packages seem pretty broken, so we're going to use the excellent ruby version manager instead. RVM is an awesome bundle of scripts that makes managing multiple ruby installs painless. Installing it is very easy:
+Ubuntu's ruby 1.9 packages seem pretty broken, so we're going to use the excellent ruby version manager instead. RVM is an awesome bundle of scripts that makes managing multiple ruby installs painless. Installing it is very easy; run the following **as root**:
 
-	wget https://github.com/wayneeseguin/rvm/raw/1.3.0/contrib/install-system-wide --no-check-certificate
-	chmod +x install-system-wide
-	sudo ./install-system-wide
+	bash < <(curl -s https://rvm.beginrescueend.com/install/rvm)
 
-On the installer's advice, we also have to change our .bashrc file (~/.bashrc). Change 
+Return to the roomtrol user.  On the installer's advice, we also have to change our .bashrc file (~/.bashrc). Change 
 
 	[ -z "$PS1" ] && return
 
@@ -61,7 +59,7 @@ and add an extra `fi` on its own line at the end.
 
 It also seems we need to add the following at the bottom of the .bashrc file after the above added 	`fi` statement:
 
-	'[[ -s "/usr/local/lib/rvm" ]] && . "/usr/local/lib/rvm"  # This loads RVM into a shell session.
+	'[[ -s "/usr/local/rvm/scripts/rvm" ]] && source "/usr/local/rvm/scripts/rvm"  # This loads RVM into a shell session.
 
 To check that RVM is installed correctly type `type rvm | head -n1` which should output `rvm is a function`. If you don't see this output you probably have a problem. Troubleshoot it!
 
