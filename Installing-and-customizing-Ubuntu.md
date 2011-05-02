@@ -110,6 +110,7 @@ Then run `sudo update-grub`
 ###Add init files
 
 Save the following as /etc/init/x.conf:
+
     description     "X11"
 
     start on (filesystem
