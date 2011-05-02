@@ -13,6 +13,10 @@ Install the gem as root through rvm with:
 Ensure installation worked with:
     heavenly help
 
+If you get a message about i18n not being installed, perform the following
+    rvmsudo gem install i18n
+
+
 Setup heavenly in the roomtrol git repository.
     cd /path/to/roomtrol-daemon/
     heavenly initialize
