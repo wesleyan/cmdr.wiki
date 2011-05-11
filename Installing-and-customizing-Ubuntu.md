@@ -4,11 +4,11 @@
 
 If you encounter issues with this section, please check [[Debugging]]
 
-Download Ubuntu Server 10.10 (x86_64): http://releases.ubuntu.com/maverick/ubuntu-10.10-server-amd64.iso
+Download Ubuntu Server 11.04 (x86_64): http://releases.ubuntu.com/natty/ubuntu-11.04-server-amd64.iso
 
 Write it to your preferred media (CD/DVD/flash drive)
 
-Install as normal, creating one user (name: "roomtrol", password: labuser password). Select no automatic updates when prompted. On the package selection screen, choose only OpenSSH and continue with install. When prompted, install grub2 to the usb stick. Remove the installation media and let the computer reboot.
+Install as normal, creating one user (name: "roomtrol", password: labuser password). Select no automatic updates when prompted. On the package selection screen, choose only OpenSSH and continue with install. When prompted, install grub2 to the unit's storage media. Remove the installation media and let the computer reboot.
 
 #System Information File
 *Every* Roomtrol install that is on a flash drive *MUST HAVE* a sysinfo.txt file in the home directory of the roomtrol user.
@@ -19,12 +19,12 @@ After creating this file please add some information to it. Here is an example:
         File: sysinfo.txt
         Brief: A system information file describe what you are doing on this roomtrol isntall.
 
-        Date: 6 Oct 2010
-        20101006
+        Date: 29 April 2011
+        20110429
 
         Name User Working on System: Evan Carmi
 
-        Fresh Install of Ubuntu 10.10
+        Fresh Install of Ubuntu 11.04
 
 #Customizing install
 
@@ -36,20 +36,18 @@ When the computer boots up, log into the account created earlier. Run
 Install needed packages:
 
 	$ sudo apt-get install couchdb xorg xorg-dev libusb-dev build-essential \
-          pkg-config xdg-utils libxslt1.1 rabbitmq-server git-core curl daemontools awesome libreadline5 libreadline5-dev avahi-daemon avahi-utils libavahi-compat-libdnssd-dev vim htop nginx
+          pkg-config xdg-utils libxslt1.1 rabbitmq-server git-core curl daemontools awesome libreadline6-dev avahi-daemon avahi-utils libavahi-compat-libdnssd-dev htop nginx
 
 For graphics drivers, do `nvidia-current` or `xorg-driver-fglrx` for nvidia and ATI respectively.
 
 ###Install RVM (ruby version manager)
 Note: this blog article explains these steps somehwat: http://ryanbigg.com/2010/12/ubuntu-ruby-rvm-rails-and-you/
 
-Ubuntu's ruby 1.9 packages seem pretty broken, so we're going to use the excellent ruby version manager instead. RVM is an awesome bundle of scripts that makes managing multiple ruby installs painless. Installing it is very easy:
+Ubuntu's ruby 1.9 packages seem pretty broken, so we're going to use the excellent ruby version manager instead. RVM is an awesome bundle of scripts that makes managing multiple ruby installs painless. Installing it is very easy; run the following **as root**:
 
-	wget https://github.com/wayneeseguin/rvm/raw/1.3.0/contrib/install-system-wide --no-check-certificate
-	chmod +x install-system-wide
-	sudo ./install-system-wide
+	bash < <(curl -s https://rvm.beginrescueend.com/install/rvm)
 
-On the installer's advice, we also have to change our .bashrc file (~/.bashrc). Change 
+Return to the roomtrol user.  On the installer's advice, we also have to change our .bashrc file (~/.bashrc). Change 
 
 	[ -z "$PS1" ] && return
 
@@ -61,7 +59,7 @@ and add an extra `fi` on its own line at the end.
 
 It also seems we need to add the following at the bottom of the .bashrc file after the above added 	`fi` statement:
 
-	'[[ -s "/usr/local/lib/rvm" ]] && . "/usr/local/lib/rvm"  # This loads RVM into a shell session.
+	'[[ -s "/usr/local/rvm/scripts/rvm" ]] && source "/usr/local/rvm/scripts/rvm"  # This loads RVM into a shell session.
 
 To check that RVM is installed correctly type `type rvm | head -n1` which should output `rvm is a function`. If you don't see this output you probably have a problem. Troubleshoot it!
 
@@ -112,6 +110,7 @@ Then run `sudo update-grub`
 ###Add init files
 
 Save the following as /etc/init/x.conf:
+
     description     "X11"
 
     start on (filesystem
@@ -130,9 +129,9 @@ Save the following as /etc/init/x.conf:
 
 To make DisplayLink devices (like the MIMO-720S/F we're currently using) work, we only need one additional package: the xorg displaylink driver.
 
-We used to need udlfb, but with 10.10 using a newer linux kernel, it is now included and works out of the box.
+We used to need udlfb, but starting Ubuntu 10.10 and continuing with 11.04, it is now included in the linux kernel and works out of the box.
 
-Installing the displaylink driver easy, as it is in Maverick's repositories.
+Installing the displaylink driver easy, as it is in Natty's repositories.
 
 	sudo apt-get install xserver-xorg-video-displaylink
 
@@ -217,9 +216,10 @@ Edit /usr/share/hal/fdi/policy/20thirdparty/50-eGalax.fdi and add this line
 
 Also change "longtouched_action" to "down" and "longtouchtimer" to 30.
 
-###Install Chrome
+###Install Chrome and it's dependancies
 
-	$ sudo apt-get install libgconf2-4
+	$ sudo apt-get install gconf2-common libasound2 libgconf2-4 libidl0 libnspr4-0d libnss3 libnss3-1d
+  liborbit2 libpython2.7
 	$ sudo wget http://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
 	$ sudo dpkg -i google-chrome-stable_current_amd64.deb
 
@@ -362,9 +362,11 @@ Now, set your browser to proxy through localhost:8000. By default, browsers don'
 
 ###Set up IR transceiver
 
-Add the IguanaWorks source to apt by editing /etc/apt/sources.list.  Add the following:
+Add the IguanaWorks source to apt by editing creating a new file called "iguanaworks.list" in /etc/apt/sources.list.d/  
+Add the following:
 
-	deb http://iguanaworks.net/downloads/debian binary-amd64/
+	# IguanWorks repo:
+        deb http://iguanaworks.net/downloads/debian binary-amd64/
 
 And run
 
