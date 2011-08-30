@@ -9,7 +9,7 @@ OS X).
 
 We need some things to start out with:
 
-sudo yum install -y git gcc-c++ patch readline readline-devel zlib zlib-devel libyaml-devel libffi-devel couchdb avahi-devel avahi-compat-libdns_sd-devel
+    sudo yum install -y git gcc-c++ patch readline readline-devel zlib zlib-devel libyaml-devel libffi-devel couchdb avahi-devel avahi-compat-libdns_sd-devel
 
 ###Installing RVM
 
@@ -49,6 +49,16 @@ user:
 	# chown roomtrol /var/roomtrol-server
 	# mkdir /var/www/
 	# chown roomtrol /var/www
+
+###Modify sudo
+In order for our automated sudo scripts to work, we need to make some modifications to the sudo policies.
+
+    sudo su -
+    visudo
+
+Find the line `Defaults    requiretty` and comment it out (prepend with a #). Also, add this line:
+
+    roomtrol        ALL=(ALL)       NOPASSWD: ALL
 
 ###Add deploy public key
 
