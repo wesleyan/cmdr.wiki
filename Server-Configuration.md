@@ -3,14 +3,13 @@
 This document will outline the steps neccessary to set up roomtrol server
 on a linux machine. These instructions were written for CentOS 5.5, but
 they should work with some modification for other linux distributions (or
-OS X). Note that much of this guide will change when we move to a more
-sensible deployment strategy (like capistrano).
+OS X).
 
 ###Installing packages
 
 We need some things to start out with:
 
-sudo yum install -y git gcc-c++ patch readline readline-devel zlib zlib-devel libyaml-devel libffi-devel iconv-develle couchdb
+sudo yum install -y git gcc-c++ patch readline readline-devel zlib zlib-devel libyaml-devel libffi-devel couchdb avahi-devel avahi-compat-libdns_sd-devel
 
 ###Installing RVM
 
@@ -82,7 +81,7 @@ to the server.
 	$ sudo git submodule init
 	$ sudo git submodule update
 
-###Pushing with Capistrano
+###Pushing the source
 
 Finally we're ready to actually push the code to the server. First, we need
 to make sure that the server's address is in the servers.json file located in
@@ -155,3 +154,13 @@ And run these commands:
 	# chkconfig --add god
 	# chkconfig --level 345 god on
 	# /etc/init.d/god start
+
+### Configuring apache
+
+We're using apache even though it kind of sucks, because it's installed by default on CentOS. We need to make a small change to the configuration to point it to the correct web directory. Edit /etc/httpd/conf/httpd.conf and change the line
+
+    DocumentRoot /var/www/html
+
+to
+
+    DocumentRoot /var/www
