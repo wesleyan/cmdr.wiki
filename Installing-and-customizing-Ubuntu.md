@@ -1,6 +1,6 @@
 #Installing Ubuntu
 
-*Note: this guide was recently converted to markdown from textile, and some errors may have been inadvertently added. Please correct these errors as you find them.*
+**Note: this guide is largely for historical interest only. Up-to-date information about setting up a roomtrol box is contained with the chef cookbooks.**
 
 If you encounter issues with this section, please check [[Debugging]]
 
