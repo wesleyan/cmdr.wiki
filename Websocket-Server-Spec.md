@@ -3,7 +3,7 @@
 ## Server -> Browser
 
 ### Initialization
-* Get the list of buildings, rooms, devices
+* Get the list of buildings, rooms, devices, drivers
 
 ### Controller changes
 * New controller detected
@@ -84,8 +84,66 @@ message, which looks like this:
         ]
       }
     }
-  ]  
+  ],
+  "devices": [
+    {
+      "id": "7F9E3A55-3219-4D76-AF7C-E5632C09D7A4",
+      "class": "Computer",
+      "name": "pc",
+      "belongs_to": "bb8271cd726b8dfc27d10f91d41f32b1",
+      "controller": null,
+      "device": true,
+      "attributes": {
+        "state_vars": {
+          "reachable": {
+            "type": "boolean",
+            "editable": false,
+            "display_order": 1,
+            "state": true
+          }
+        }
+      },
+      "config": {
+        "ip_address": "ozymandias.class",
+        "mac_address": "00:19:B9:2D:93:B6"
+      },
+      "commands": {
+        "start": {
+          "action": "#<Proc:0x00000003206928@/var/roomtrol-daemon/lib/roomtrol/devices/Computer.rb:41>"
+        }
+      }
+    }
+  ],
+  "drivers": [
+    {
+      "id": "3f68460e2bddd547d10e1f1f9e7aab9f",
+      "name": "ExtronVideoSwitcher",
+      "depends_on": "VideoSwitcher",
+      "description": "Controls Extron video switchers that support SIS",
+      "author": "Micah Wylde",
+      "email": "mwylde@wesleyan.edu",
+      "driver": true,
+      "config": {
+        "port": {
+          "type": "port"
+        },
+        "baud": {
+          "value": 9600
+        },
+        "data_bits": {
+          "value": 8
+        },
+        "stop_bits": {
+          "value": 1
+        },
+        "parity": {
+          "value": 0
+        },
+        "message_end": {
+          "value": "\r\n"
+        }
+      }
     }
   ]
-```
+}
 ```
