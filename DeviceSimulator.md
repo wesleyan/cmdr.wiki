@@ -20,7 +20,7 @@ Play with minicom to see how roomtrol-daemon interacts with devices.
 Helpful Links
 -----
 http://linux.die.net/man/4/ptmx
-
+http://www.ruby-doc.org/stdlib-1.9.3/libdoc/pty/rdoc/PTY.html#method-c-getpty
 
 Example usage
 -----
