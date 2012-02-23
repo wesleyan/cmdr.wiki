@@ -10,7 +10,7 @@ This project will run as a separate process external from roomtrol-daemon. It wi
 To Start
 -----
 Understand Linux devices.
-Understand Linux terminals and pseudo terminals and difference between the two.
+Understand Linux terminals and pseudo terminals and the difference between the two.
 Play with minicom to see how roomtrol-daemon interacts with devices.
 
 Helpful Links
