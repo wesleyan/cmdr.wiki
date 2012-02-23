@@ -18,6 +18,7 @@ http://linux.die.net/man/4/ptmx
 Example usage:
 
 $ ./simulator --device_class EpsonProjector
+
   Slave is on: /dev/pts/5
   Master is on: /dev/ptmx/7
   Slave: PWR=ON
