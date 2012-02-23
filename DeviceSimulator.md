@@ -18,7 +18,7 @@ Helpful Links
 http://linux.die.net/man/4/ptmx
 
 
-Example usage:
+Example usage
 -----
 $ ./simulator --device_class EpsonProjector
 
