@@ -14,12 +14,15 @@ The way to accomplish this is to write a program in Ruby that simulates the beha
 To Start
 -----
 Understand Linux devices.
+
 Understand Linux terminals and pseudo terminals and the difference between the two.
+
 Play with minicom to see how roomtrol-daemon interacts with devices.
 
 Helpful Links
 -----
 http://linux.die.net/man/4/ptmx
+
 http://www.ruby-doc.org/stdlib-1.9.3/libdoc/pty/rdoc/PTY.html#method-c-getpty
 
 Example usage
