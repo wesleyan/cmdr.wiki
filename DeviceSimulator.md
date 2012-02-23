@@ -3,7 +3,7 @@
 Rationale
 ------
 
-We need a program that will enable local testing of roomtrol-daemon. Instead of deploying every time we make a change to an actual remote Roomtrol box, we should just be able to run Roomtrol on our development machines, and expect it to behave just like it would if it were running on a computer connected to actual projectors and switchers.
+We need a program that will enable local testing of roomtrol-daemon. Instead of deploying to an actual remote Roomtrol box every time we make a change, we should just be able to run Roomtrol on our development machines, and expect it to behave just like it would if it were running on a computer connected to actual projectors and switchers.
 
 We also need to be able to develop device drivers for devices that we don't even have. As long as we have the complete RS232 Specifications for a given model of a device, we should be able to simulate exactly how an actual device behaves, and thus write a working driver for it without ever touching the device.
 
