@@ -1,7 +1,22 @@
-These instructions were written using the Opscode Platform (hosted
-Chef), but basically the same stuff should apply for running on our
-own server.
+## Preparing the Asus Net Top Box
 
+1) Plug the box into the wall, a VGA or DVI monitor, a keyboard, and the network. 
+2) Find a plain Ubuntu 10.04 Server USB stick. Plug it into the Roomtrol box's back USB port. Power on the machine.
+3) The USB stick setup program usually proceeds through an entire installation of Ubuntu Server without asking any questions. If it does ask a question just hit yes or continue so that it can proceed.
+4) When it restarts after finishing, you should be sitting at a Ubuntu login prompt. Log in using username 'roomtrol' and the labuser password.
+
+## Add the Asus Box to the Hardware Inventory 
+
+So that Wesleyan's DHCP server assigns it the same IP/hostname assigned to it every time, we need to add the Asus box to the hardware inventory.
+
+1) Generate and print out an inventory bar code for the Asus box using the bar code printer in the IMS office. Note the number of the unique bar code, beginning with "EQP".
+2) Having logged into the roomtrol account, type 'ifconfig eth0' at the bash shell prompt. This will tell you the IP address that was initially assigned to the box by the IP address. It will also tell you the HWaddr(MAC address) of the box's ethernet controller. NOTE: Do not shut down the box or restart before completing the rest of these hardware inventory steps. This could cause you to lose this IP.
+3) Make sure you have hardware inventory access in your portfolio
+ 
+
+## Change the hostname of the box
+
+For reasons that are unknown to us, Ubuntu server reports 
 ## Setting up your local machine
 
 The first step is to clone the repository and set up chef locally, on
