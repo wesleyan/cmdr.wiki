@@ -17,9 +17,19 @@ backing it up) and create a new rooms database with the new documents.
     
     @docs.each do |doc|
       old_id = doc["_id"]
-      doc.delete "_rev"
       if !old_id.start_with?("_design")
         new_id = UUIDTools::UUID.random_create.to_s
+
+        # This part makes sure that the action documents
+        # stay in order so that they are displayed in the
+        # proper order.
+        if doc.has_key?("action") && doc["action"]
+          while @actions[-1] && new_id < @actions[-1]
+            new_id = UUIDTools::UUID.random_create.to_s
+          end
+          @actions << new_id
+        end
+
         doc["_id"] = new_id
         @id_map[old_id] = new_id
       end
@@ -33,5 +43,6 @@ backing it up) and create a new rooms database with the new documents.
         old = doc["settings"]["source"]
         doc["settings"]["source"] = @id_map[old]
       end
+      doc.delete "_rev"
       @clone.save_doc(doc)
     end
