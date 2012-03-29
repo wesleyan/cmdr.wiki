@@ -11,6 +11,8 @@ The script needs to do the following:
 
 It should take no more than three of days to write this script in bash, ruby or python, or (preferably) in JavaScript using Node.js. It should be no more than 50 lines of code.
 
+Also, don't worry about the tray empty status for now. We can work on that afterwards.
+
 If you do choose to do it in Javascript you need to learn how to use Node.js. Node.js is an Asynchronous server-side javascript platform based on Google's lightning-fast V8 engine. You can use the Node.js 'exec' function as demonstrated in http://snippets.dzone.com/posts/show/12069' to execute the snmpget command. You can use the "felix-couchdb" module to the post the resulting Javascript hash to CouchDB. Remember: JSON is just really just a Javascript object expressed in string form.
 
 However, if you feel that Javascript would take too long, please write it in whatever language is fastest for you. I'm going to be presenting Dashboard to ITS next week and I would really like to be able to say that I have this feature working.
