@@ -21,4 +21,4 @@ If you do choose to do it in Javascript you need to learn how to use Node.js. No
 
 However, if you feel that Javascript would take too long, please write it in whatever language is fastest for you. I'm going to be presenting Dashboard to ITS next week and I would really like to be able to say that I have this feature working.
 
-Due Date: 8 days from now.
+Due Date: 10 days from now.
