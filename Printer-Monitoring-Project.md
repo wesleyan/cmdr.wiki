@@ -4,10 +4,13 @@ All the SNMP commands that will extract the toner information from the printers 
 
 The script needs to do the following: 
 
-1) check a printer for these values by using the commands listed in the link above, substituting the printer's IP for our IP.
-2) compute the value for toner to a percentage. The percentage is the ratio of the remaining number of pages over the max number of pages.
+1) Check a printer for these values by using the commands listed in the link above, substituting the printer's IP for our IP.
+
+2) Convert the value for toner to a percentage. The percentage is the ratio of the remaining number of pages over the max number of pages.
+
 3) Put toner percentage into a single json array along with the id of the printer(we'll use the printer's domain name, for example QAC-HP4015-BW.class.wesleyan.edu
-3) post it as a JSON document to a couchdb database. I will work on getting Dashboard to listen to this database and pull changes into its feed instantly.
+
+4) Post it as a JSON document to a couchdb database. I will work on getting Dashboard to listen to this database and pull changes into its feed instantly.
 
 It should take no more than three of days to write this script in bash, ruby or python, or (preferably) in JavaScript using Node.js. It should be no more than 50 lines of code.
 
