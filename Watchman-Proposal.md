@@ -127,3 +127,9 @@ specific room isn't lost.
 Available tests, behaviors, states and actions are also stored in a centralized
 repository, and are updated daily for every room. All of them are available
 to all clients; no reason to allow customization here.
+
+Notes:
+
+Useful for testing this is setting up a SSH tunnel from your local machine to a roomtrol box. This makes localhost:1412 actually send data to roomtrol-host:1412 so you can easily test.
+
+  ssh -NL 1412:localhost:1412 roomtrol@roomtrol-dev1.class
