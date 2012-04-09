@@ -12,7 +12,7 @@ The script needs to do the following:
 
 4) Post it as a JSON document to a couchdb database. I will work on getting Dashboard to listen to this database and pull changes into its feed instantly.
 
-It should take no more than three of days to write this script in bash, ruby or python, or (preferably) in JavaScript using Node.js. It should be no more than 50 lines of code.
+It should take no more than three days to write this script in bash, ruby, python, or (preferably) in JavaScript using Node.js. It should be no more than 50 lines of code.
 
 Also, don't worry about the tray empty status for now. We can work on that afterwards.
 
