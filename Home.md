@@ -4,6 +4,7 @@ Books link - create a bookmark in Wesfiles to '/departments/ITS/IMS/Classroom Su
 
 This is the roomtrol wiki, where information about various aspects of roomtrol--from planning docs, to information about writing devices and setting up controllers--is located. All of the pages can be found [here](https://github.com/mwylde/roomtrol-daemon/wiki/_pages), but below are some highlights:
 
++ [[Deploying a new Roomtrol Controller|Deploying-a-new-Roomtrol-Controller]]: how to edit the chef cookbooks and deploy to a controller
 + [[Goals for the end of spring 2011|Goals-spring-2011]]: what we plan to finish this spring.
 + [[Setting up Ubuntu|Installing-and-customizing-Ubuntu]]: how to install and customize Ubuntu for computers serving as controllers.
 + [[Setting up god|Setting-up-god]]: how to setup and use god to monitor processes.
@@ -13,7 +14,6 @@ This is the roomtrol wiki, where information about various aspects of roomtrol--
 + [[Copying and Deploying Images using DD|Copying-and-Deploying-Images-using-DD]]: how to use dd to copy and deploy images of Roomtrol Setups
 + [[Debugging]]: for debugging
 + [[Server deployment|Server-Configuration]]: how to set up a CentOS server for use with roomtrol
-+ [[Deploying a new Roomtrol Controller|Deploying-a-new-Roomtrol-Controller]]: how to edit the chef cookbooks and deploy to a controller
 + [[Guide to using CURL to communicate with daemon|Roomtrol-Daemon-and-Curl]]: how to turn on and off projector and other devices using curl to communicate with roomtrol-daemon
 + [[Setting up monitoring with munin|Setting-up-munin]]: how to monitor devices with munin
 + [[Simulator Project|DeviceSimulator]]: a project to simulate a device with pseudo terminals
