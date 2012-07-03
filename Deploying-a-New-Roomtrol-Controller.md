@@ -109,7 +109,7 @@ In order to do so, first, clone the roomtrol-daemon repository at imsdev/roomtro
 
     git clone git@github.com:/imsdev/roomtrol-daemon
 
-Then, check out the drivers submodule into the roomtrol-daemon repository:
+Then, check out the drivers submodule into the roomtrol-daemon working directory:
 
     cd roomtrol-daemon
     git submodule init
@@ -131,3 +131,18 @@ Finally, run the deploy_tp rake task, which will transfer the touchscreen web in
 
 Plug in a touchscreen to the roomtrol box. X should restart and you should see the "Server disconnect" screen. Roomtrol is installed, but since we haven't configured our CouchDB database yet, it can't yet run.
  
+## Configure roomtrol-daemon via CouchDB
+
+Open a web browser, and navigate to the CouchDB web interface at http://roomtrol-ROOMNUM.class.wesleyan.edu:5984/_utils .
+
+Click on "Replicator" on the side panel.  In order to greatly simplify configuration, we're going to replicate the 'rooms' database of an existing Roomtrol controller to our new Roomtrol controller. It can be almost any other box in any room with an AV configuration that's similar to the one to which we're deploying. So, put the address of a source CouchDB rooms database into the left side of the Replicator page, ex. http://roomtrol-dev1.class.wesleyan.edu:5984/rooms . Make the destination database the local "rooms" database. Click Replicate.
+
+Go back to the Overview page, and click on "rooms." There should be a bunch of new documents in the Rooms database. Change the view to "by_mac." There should be two mac addresses listed. One is the MAC address of the current box, and the other is the MAC address of the box you replicated from. The document for the current box is an empty configuration that is created by default by roomtrol-daemon when it can't find an existing entry for the MAC address. We want to use the complete configuration we replicated from the other controller as our configuration. So you need to copy the MAC address from the empty configuration into the complete configuration's MAC address field, and delete the empty configuration document. This should be pretty straight-forward using the web interface. Just remember that to edit something on the CouchDB page you have to double click it. Also, remember that you must click both the green arrow and "Save Document" in order to save changes.
+
+Finally, we need to restart roomtrol-daemon to take account of the changes we made. Log in via SSH to the box and run the following command:
+
+     sudo restart roomtrol-daemon
+
+This will restart roomtrol-daemon, which should be running properly now. In about 10 seconds the touchscreen interface should reconnect to the daemon, and you should be able to use it.
+
+There might be a couple other configuration details to change for a new room. For instance, the URI of the PJLink-compliant or the BluRay players need to be changed to reflect the address of the projector in the new room.
