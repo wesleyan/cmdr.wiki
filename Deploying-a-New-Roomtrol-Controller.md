@@ -11,22 +11,41 @@ So that Wesleyan's DHCP server assigns it the same IP/hostname assigned to it ev
 
 1) Generate and print out an inventory bar code for the Asus box using the bar code printer in the IMS office. Note the number of the unique bar code, beginning with "EQP".
 2) Having logged into the roomtrol account, type 'ifconfig eth0' at the bash shell prompt. This will tell you the IP address that was initially assigned to the box by the IP address. It will also tell you the HWaddr(MAC address) of the box's ethernet controller. NOTE: Do not shut down the box or restart before completing the rest of these hardware inventory steps. This could cause you to lose this IP.
-3) Make sure you have hardware inventory access in your portfolio
- 
+3) Make sure you have hardware inventory access in your portfolio.
+4) More or less using an existing Roomtrol hardware inventory record as a guide, add a new hardware inventory record with the assigned IP/HWAddr/Bar code that you retrieved in steps 1 and 2. When you get to the 'Machine name" field, use the naming convention: roomtrol-ROOMNUM. Make sure you are in the 'class' subdomain. Thus, the final hostname will be roomtrol-ROOMNUM.class.wesleyan.edu, where ROOMNUM is the building name/room number, i.e. fisk101.
 
-## Change the hostname of the box
 
-For reasons that are unknown to us, Ubuntu server reports 
+## Change the hostname of the box to reflect inventory hostname:
+
+You need to go into /etc/hosts and change the following line:
+
+       127.0.1.1	ubuntu.wesleyan.edu	ubuntu
+
+to read:
+
+       127.0.1.1	roomtrol-ROOMNUM.class.wesleyan.edu	roomtrol-ROOMNUM
+
+You also need to change /etc/hostname to read:
+
+        roomtrol-ROOMNUM
+
+Restart the box to make these changes take effect.
 
 ## Set up RVM/Ruby on your administration machine.
 
-Install RVM:
+Go to the machine you're planning to administer the new Roomtrol controller from.
+
+First, install RVM:
 
     curl -L https://get.rvm.io | bash -s stable --ruby
 
 Install Ruby 1.9.3:
 
      rvm install 1.9.3
+
+Make sure you are using the newly installed Ruby 1.9.3:
+
+     rvm use 1.9.3
 
 Install Chef gem:
 
@@ -35,8 +54,7 @@ Install Chef gem:
 
 ## Setting up your local machine
 
-We must set up Chef locally, on
-the machine you're going to deploy from, and register it with the Chef server. 
+We must set up Chef locally, on the machine you're going to deploy from, and register it with the Chef server. 
 
 First, you need to create a .chef directory in your home directory. Then you need to get USERNAME.pem file and a ORGANIZATION-validator.pem. Each of these is only generated once. The USERNAME.pem client key is created upon client creation in the Chef web administration console (http://imsvm.wesleyan.edu:4040 ) . It must be copied and posted into the .chef directory. The validator key was generated when Chef server was first set up. You can copy it from another machine that already has Chef. It should be located at /etc/chef/validation.pem. Copy it to the same location on the new machine.
 
@@ -85,7 +103,9 @@ And after a (potentially long time) everything should be set up!
 
 ## Deploying roomtrol-daemon
 
-First, clone the roomtrol-daemon repository at imsdev/roomtrol-daemon :
+Now that chef-client has run successfully, we have our base system set up. This system the provides all the dependencies(i.e. couchdb, rabbitmq, nginx) that roomtrol-daemon needs to run. However, we have not yet installed Roomtrol itself.
+
+In order to do so, first, clone the roomtrol-daemon repository at imsdev/roomtrol-daemon :
 
     git clone git@github.com:/imsdev/roomtrol-daemon
 
@@ -99,6 +119,15 @@ For consistency's sake, make sure you've installed the entire bundle of Roomtrol
 
     bundle install
 
-Finally, edit servers.json, changing "
+Edit servers.json, replacing "roomtrol-dev1.class.wesleyan.edu" with the hostname of whatever controller you are pointing to, i.e. roomtrol-fisk101.class.wesleyan.edu. Servers.json tells our deploy task which machine we're attempting to deploy roomtrol on.
 
+Run the deploy_test rake task, which should zip up roomtrol, transfer it to the machine, unpack it, and attempt to run it for the first time:
 
+     rake deploy_test
+
+Finally, run the deploy_tp rake task, which will transfer the touchscreen web interface to the controller:
+
+     rake deploy_tp 
+
+Plug in a touchscreen to the roomtrol box. X should restart and you should see the "Server disconnect" screen. Roomtrol is installed, but since we haven't configured our CouchDB database yet, it can't yet run.
+ 
