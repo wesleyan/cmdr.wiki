@@ -17,26 +17,40 @@ So that Wesleyan's DHCP server assigns it the same IP/hostname assigned to it ev
 ## Change the hostname of the box
 
 For reasons that are unknown to us, Ubuntu server reports 
+
+## Set up RVM/Ruby on your administration machine.
+
+Install RVM:
+
+    curl -L https://get.rvm.io | bash -s stable --ruby
+
+Install Ruby 1.9.3:
+
+     rvm install 1.9.3
+
+Install Chef gem:
+
+     gem install chef
+
+
 ## Setting up your local machine
 
-The first step is to clone the repository and set up chef locally, on
-the machine you're going to deploy from. Note that this is not
-necessary if you're not changing the repices at all and you can skip
-to deploying to a node.
+We must set up Chef locally, on
+the machine you're going to deploy from, and register it with the Chef server. 
 
-First you need a USERNAME.pem file and a
-ORGANIZATION-validator.pem. I'm not sure where these come from in a
-self-install, but in the Platform you just download them from the
-website when you create your account. You should also get/generate a
-knife.rb file.
+First, you need to create a .chef directory in your home directory. Then you need to get USERNAME.pem file and a ORGANIZATION-validator.pem. Each of these is only generated once. The USERNAME.pem client key is created upon client creation in the Chef web administration console (http://imsvm.wesleyan.edu:4040 ) . It must be copied and posted into the .chef directory. The validator key was generated when Chef server was first set up. You can copy it from another machine that already has Chef. It should be located at /etc/chef/validation.pem. Copy it to the same location on the new machine.
 
-Then, clone the chef repository
-(http://github/mwylde/roomtrol-chef). Create a .chef directory inside
-roomtrol-chef directory, and copy those three files (USERNAME.pem,
-ORGANIZATION-validator.pem and knife.rb) into that directory. Update
-the cookbooks in the cookbooks/ directory, and then run `knife
-cookbook upload --all` inside the directory. If that runs without
-issue, everything should be ready to deploy.
+Then you need to run the following in your home directory:
+
+     knife configure
+
+This will guide you through the process of generating a knife.rb file to set up your local machine as a Chef client. If the process works, the following command should return a list of Chef nodes:
+
+     knife node list
+
+If you are planning to modify the recipes/cookbooks in any way, you must clone the Chef repository:
+
+     git clone git@github.com:/imsdev/roomtrol-chef).
 
 ## Bootstrapping a node
 
@@ -68,3 +82,23 @@ Finally, log into the node via SSH and run the following command
     sudo chef-client
 
 And after a (potentially long time) everything should be set up!
+
+## Deploying roomtrol-daemon
+
+First, clone the roomtrol-daemon repository at imsdev/roomtrol-daemon :
+
+    git clone git@github.com:/imsdev/roomtrol-daemon
+
+Then, check out the drivers submodule into the roomtrol-daemon repository:
+
+    cd roomtrol-daemon
+    git submodule init
+    git submodule update
+
+For consistency's sake, make sure you've installed the entire bundle of Roomtrol's Ruby dependencies:
+
+    bundle install
+
+Finally, edit servers.json, changing "
+
+
