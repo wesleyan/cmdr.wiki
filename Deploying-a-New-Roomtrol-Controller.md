@@ -11,7 +11,7 @@ So that Wesleyan's DHCP server assigns it the same IP/hostname assigned to it ev
 
 1) Generate and print out an inventory bar code for the Asus box using the bar code printer in the IMS office. Note the number of the unique bar code, beginning with "EQP".]
 
-2) Having logged into the roomtrol account, type 'ifconfig eth0' at the bash shell prompt. This will tell you the IP address that was initially assigned to the box by the IP address. It will also tell you the HWaddr(MAC address) of the box's ethernet controller. NOTE: Do not shut down the box or restart before completing the rest of these hardware inventory steps. This could cause you to lose this IP.
+2) Having logged into the roomtrol account, type 'ifconfig eth0' at the bash shell prompt. This will tell you the IP address that was initially assigned to the box. It will also tell you the HWaddr(MAC address) of the box's ethernet controller. NOTE: Do not shut down the box or restart before completing the rest of these hardware inventory steps. This could cause you to lose this IP.
 
 3) Make sure you have hardware inventory access in your portfolio.
 
@@ -111,12 +111,6 @@ Now that chef-client has run successfully, we have our base system set up. This 
 In order to do so, first, clone the roomtrol-daemon repository at imsdev/roomtrol-daemon :
 
     git clone git@github.com:/imsdev/roomtrol-daemon
-
-Then, check out the drivers submodule into the roomtrol-daemon working directory:
-
-    cd roomtrol-daemon
-    git submodule init
-    git submodule update
 
 For consistency's sake, make sure you've installed the entire bundle of Roomtrol's Ruby dependencies:
 
