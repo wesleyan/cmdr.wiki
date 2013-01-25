@@ -153,4 +153,5 @@ It is also important to add the box to Zenoss so that we can be alerted if anyth
 * Name or IP: roomtrol-ROOM.class
 * Device Class: /Server/Linux/roomtrol
 * Location (under "more"): /BUILDING/ROOMNUM
+
 The rest can be left as is.
