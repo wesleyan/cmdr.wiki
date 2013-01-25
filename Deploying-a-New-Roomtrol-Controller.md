@@ -149,4 +149,8 @@ There might be a couple other configuration details to change for a new room. Fo
 ## Bookkeeping
 For roomtrol boxes that go into new rooms, be sure to add the building/room to the list of rooms with roomtrol in it (Found here: https://github.com/imsdev/roomtrol-daemon/wiki/List-of-Rooms-with-Roomtrol) so that we can keep track of all the places where we have roomtrol as it continues to spread across campus.
 
-It is also important to add the box to Zenoss so that we can be alerted if anything happens to fail on the box. 
+It is also important to add the box to Zenoss so that we can be alerted if anything happens to fail on the box. This can be done by going to Zenoss, selecting the infrastructure tab, and clicking the add a device button (Looks like a small computer with a plus in the screen). Then fill it out with the following:
+* Name or IP: roomtrol-ROOM.class
+* Device Class: /Server/Linux/roomtrol
+* Location (under "more"): /BUILDING/ROOMNUM
+The rest can be left as is.
