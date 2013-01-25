@@ -73,6 +73,7 @@ If you are planning to modify the recipes/cookbooks in any way, you must clone t
 
      git clone git@github.com:/imsdev/roomtrol-chef).
 
+
 ## Bootstrapping a node
 
 In order to make a vanilla Ubuntu server install a Roomtrol machine,
@@ -103,6 +104,7 @@ Finally, log into the node via SSH and run the following command
     sudo chef-client
 
 And after a (potentially long time) everything should be set up!
+
 
 ## Deploying roomtrol-daemon
 
@@ -143,3 +145,8 @@ Finally, we need to restart roomtrol-daemon to take account of the changes we ma
 This will restart roomtrol-daemon, which should be running properly now. In about 10 seconds the touchscreen interface should reconnect to the daemon, and you should be able to use it.
 
 There might be a couple other configuration details to change for a new room. For instance, the URI of the PJLink-compliant or the BluRay players need to be changed to reflect the address of the projector/Blu-Ray player in the new room. All of these documents are editable under the "devices_for_room" view in the CouchDB rooms database.
+
+## Bookkeeping
+For roomtrol boxes that go into new rooms, be sure to add the building/room to the list of rooms with roomtrol in it (Found here: https://github.com/imsdev/roomtrol-daemon/wiki/List-of-Rooms-with-Roomtrol) so that we can keep track of all the places where we have roomtrol as it continues to spread across campus.
+
+It is also important to add the box to Zenoss so that we can be alerted if anything happens to fail on the box. 
