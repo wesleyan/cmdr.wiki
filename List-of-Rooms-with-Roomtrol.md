@@ -1,5 +1,5 @@
 #
-## Allbritton
+## Allbritton (allb)
 
 * 004
 * 103
@@ -7,19 +7,19 @@
 * 304
 * 311
 
-## Judd
+## Judd (judd)
 * 113
 * 116
 
-## Exley
+## Exley (scie)
 * 339
 * 509a
 
-## Usdan
+## Usdan (usdan)
 * 108
 * 114
 
-## Fisk
+## Fisk (fisk)
 * 101
 * 115
 * 116
@@ -33,5 +33,5 @@
 * 413
 * 414
 
-## TST
+## Theater Studios (tst)
 * 101
