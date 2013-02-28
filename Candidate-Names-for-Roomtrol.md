@@ -30,3 +30,4 @@
 * [7/26/12 1:28:33 PM] Jonathan Lyons: Accu-room
 * Omniductor
 * Tumikna == Turkish-ish for "all control"
+* Tuttipersuasione == Italian for "All Persuasion"
