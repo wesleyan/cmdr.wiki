@@ -26,5 +26,5 @@
 * [7/26/12 1:28:11 PM] Arthur Burkart: roomreinor
 * [7/26/12 1:28:14 PM] Arthur Burkart: roomreiner
 * [7/26/12 1:28:15 PM] Jonathan Lyons: Room-ccupation
-* [7/26/12 1:28:31 PM] Arthur Burkart: roomagic
+* [7/26/12 1:28:31 PM] Arthur Burkart: Roomagic       <======== I quite like this one (Arthur)
 * [7/26/12 1:28:33 PM] Jonathan Lyons: Accu-room
