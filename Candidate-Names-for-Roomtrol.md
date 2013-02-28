@@ -32,3 +32,4 @@
 * Tumikna == Turkish-ish for "all control"
 * Tutti-Persuasione == Italian for "All Persuasion"
 * Samaster == A play on the Hindi word "samasta" which means "all"
+* Rubisala == Spanish-ish words for "ruby" and "room"
