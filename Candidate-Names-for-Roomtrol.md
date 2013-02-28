@@ -29,3 +29,4 @@
 * [7/26/12 1:28:31 PM] Arthur Burkart: Roomagic       <======== I quite like this one (Arthur)
 * [7/26/12 1:28:33 PM] Jonathan Lyons: Accu-room
 * Omniductor
+* Tumikna == Turkish-ish for "all control"
