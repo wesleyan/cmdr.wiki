@@ -2,7 +2,7 @@
 Books link - create a bookmark in Wesfiles to '/departments/ITS/IMS/Classroom Support/Books' and then go there to visit the ebooks collection.
 
 
-This is the roomtrol wiki, where information about various aspects of roomtrol--from planning docs, to information about writing devices and setting up controllers--is located. All of the pages can be found [here](https://github.com/mwylde/roomtrol-daemon/wiki/_pages), but below are some highlights:
+This is the roomtrol wiki, where information about various aspects of roomtrol--from planning docs, to information about writing devices and setting up controllers--is located. All of the pages can be found [here](https://github.com/imsdev/roomtrol-daemon/wiki/_pages), but below are some highlights:
 
 + [[Deploying a new Roomtrol Controller|Deploying-a-new-Roomtrol-Controller]]: how to edit the chef cookbooks and deploy to a controller
 + [[List of rooms with Roomtrol in it|List-of-Rooms-with-Roomtrol]]: Rooms on campus controlled by Roomtrol
