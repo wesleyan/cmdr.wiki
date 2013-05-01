@@ -31,7 +31,7 @@ a string function provided to :action.
 
 Using these three abstractions, you can write device drivers using very little code. For
 example, here's a subset of the ExtronVideoSwitcher driver (the full source can be found
-[here](https://github.com/mwylde/roomtrol-devices/blob/master/ExtronVideoSwitcher.rb)).
+[here](https://github.com/imsdev/roomtrol-devices/blob/master/ExtronVideoSwitcher.rb)).
 
 	configure do
 		baud        9600
