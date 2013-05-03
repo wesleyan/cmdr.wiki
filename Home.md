@@ -14,4 +14,6 @@ This is the roomtrol wiki, where information about various aspects of roomtrol--
 + [[Simulator Project|DeviceSimulator]]: a project to simulate a device with pseudo terminals
 + [[Printer Monitoring Project|Printer-Monitoring-Project]]: a project to automatically check printer toner levels and notify dashboard when they get below a certain level
 
-This wiki contains information for the three roomtrol repositories: [roomtrol-daemon](https://github.com/imsdev/roomtrol-daemon), [roomtrol-server](https://github.com/imsdev/roomtrol-server) and [roomtrol-devices](https://github.com/imsdev/roomtrol-devices), each of which have more information in their READMEs and inline documentation. Note: Github has deprecated the downloads feature. All of the old downloads can be found [here](https://github.com/imsdev/roomtrol-daemon/downloads).
+This wiki contains information for the three roomtrol repositories: [roomtrol-daemon](https://github.com/imsdev/roomtrol-daemon), [roomtrol-server](https://github.com/imsdev/roomtrol-server) and [roomtrol-devices](https://github.com/imsdev/roomtrol-devices), each of which have more information in their READMEs and inline documentation. 
+
+**Note**: Github has deprecated the downloads feature. All of the old downloads can be found [here](https://github.com/imsdev/roomtrol-daemon/downloads).
