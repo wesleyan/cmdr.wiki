@@ -3,20 +3,20 @@ Here are some mockups I've made of the configuration pages for WescontrolWeb. Th
 
 h1. General
 
-!{width:50em}https://github.com/imsdev/roomtrol-daemon/downloads/configure-general.png!
+!{width:50em}https://s3.amazonaws.com/github/downloads/imsdev/roomtrol-daemon/configure-general.png?AWSAccessKeyId=AKIAISTNZFOVBIJMK3TQ&Expires=1367593164&Signature=eaeCVAYJs1GTlUhP1ElEVbVhRy8%3D!
 
 h1. Devices
 
-!{width:400px}https://github.com/imsdev/roomtrol-daemon/downloads/configure-devices.png!
+!{width:400px}https://s3.amazonaws.com/github/downloads/imsdev/roomtrol-daemon/configure-devices.png?AWSAccessKeyId=AKIAISTNZFOVBIJMK3TQ&Expires=1367593238&Signature=6nZS%2FAxKfl3WL0%2BqmczCMf5Nc7c%3D!
 
 h1. Sources
 
-!{width:400px}https://github.com/imsdev/roomtrol-daemon/downloads/configure-sources.png!
+!{width:400px}https://s3.amazonaws.com/github/downloads/imsdev/roomtrol-daemon/configure-sources.png?AWSAccessKeyId=AKIAISTNZFOVBIJMK3TQ&Expires=1367593255&Signature=Ith8wA9phBC14YAoSzIqBVXuVs8%3D!
 
 h1. Actions
 
-!{width:400px}https://github.com/imsdev/roomtrol-daemon/downloads/configure-actions.png!
+!{width:400px}https://s3.amazonaws.com/github/downloads/imsdev/roomtrol-daemon/configure-actions.png?AWSAccessKeyId=AKIAISTNZFOVBIJMK3TQ&Expires=1367593271&Signature=qxJCJ%2BmUQA1HLKncXV%2FLESfnTYg%3D!
 
 h1. Preview
 
-!{width:400px}https://github.com/imsdev/roomtrol-daemon/downloads/configure-preview.png!
+!{width:400px}https://s3.amazonaws.com/github/downloads/imsdev/roomtrol-daemon/configure-preview.png?AWSAccessKeyId=AKIAISTNZFOVBIJMK3TQ&Expires=1367593284&Signature=O2fs30YAHgNkBNalMKXD6aEiEps%3D!
