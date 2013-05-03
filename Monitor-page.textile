@@ -29,4 +29,4 @@ h3. Fine grain
 
 h2. Initial design
 
-!https://github.com/downloads/mwylde/wescontrol/monitor.003.png!
+!https://github.com/imsdev/roomtrol-daemon/downloads/monitor.003.png!
