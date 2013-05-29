@@ -89,7 +89,7 @@ rake deploy tp
 
 ## Finishing Up on the Roomtrol Device
 
-Now, all that is left is installing the security keys for Roomtrol.  Execute ```ruby security_scripts/encrypt.rb```, which will create a key.yml and credentials.yml file after being supplied the username and password of your choosing.  Then, copy key.yml and credentials.yml to the root directory of roomtrol and to tp6/src/security/ .  A note, if you deviate from the "standard" username and password combination, you must also change the password used by CouchDB.  This change can be made in the file /etc/couchdb/local.ini under the 'admins' section.  Just replace the username=hashed-password section there with your own combination.  After this is all done, simply restart the Roomtrol box and the device should boot directly into Roomtrol.
+Now, all that is left is installing the security keys for Roomtrol.  Execute ```ruby security_scripts/encrypt.rb```, which will create a key.yml and credentials.yml file after being supplied the username and password of your choosing.  Then, copy key.yml and credentials.yml to the root directory of roomtrol and to tp6/src/security/ .  A note, if you deviate from the "standard" username and password combination, you must also change the password used by CouchDB.  This change can be made in the file /etc/couchdb/local.ini under the 'admins' section.  Just replace the username=hashed-password section there with your own combination.
  
 ## Configure roomtrol-daemon via CouchDB
 
