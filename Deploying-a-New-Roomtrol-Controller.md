@@ -79,12 +79,12 @@ It is also important that in this root directory you create a file called 'serve
 
 It is now necessary to ensure your private workstation is up-to-date and capable of installing Roomtrol.  You must also have the Java JRE installed (most systems have this by default) or you will get cryptic error messages.  Execute the following from your workstation:
 ```shell
-        curl -L https://get.rvm.io | bash -s stable --ruby=1.9.3 --autolibs=enabled
-	rvm use 1.9.3
-	gem install rake bundler
-        bundle install
-	rake deploy test
-        rake deploy tp
+curl -L https://get.rvm.io | bash -s stable --ruby=1.9.3 --autolibs=enabled
+rvm use 1.9.3
+gem install rake bundler
+bundle install
+rake deploy test
+rake deploy tp
 ```
 
 ## Finishing Up on the Roomtrol Device
