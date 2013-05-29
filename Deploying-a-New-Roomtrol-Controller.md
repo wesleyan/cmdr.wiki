@@ -69,70 +69,27 @@ Where roles.json looks like the following
 }
 ```
 
-## Back To All Instructions
-Assuming this completed successfuly, it is necessary to ensure your private workstation is up-to-date and capable of installing Roomtrol.  You need to install RVM, Ruby version 1.9.3, and then execute the following from the roomtrol-daemon directory.  ENSURE that rvm is actually working or there will be errors.  Your system must also have Java JRE installed (most already will) or this will lead to confusing error messages.  It is also important that in this root directory you create a file called 'servers.json', that looks like the following:
-
+## All Instructions: From Your Workstation
+It is also important that in this root directory you create a file called 'servers.json', that looks like the following:
+```json
 {
 	"test": [ "ROOMTROL_DEVICE_HOSTNAME" ]
 }
+```
 
-``
+It is now necessary to ensure your private workstation is up-to-date and capable of installing Roomtrol.  You must also have the Java JRE installed (most systems have this by default) or you will get cryptic error messages.  Execute the following from your workstation:
+```shell
+        curl -L https://get.rvm.io | bash -s stable --ruby=1.9.3 --autolibs=enabled
 	rvm use 1.9.3
-	gem install bundler
-	gem install rake
+	gem install rake bundler
+        bundle install
 	rake deploy test
-``
+        rake deploy tp
+```
+
+## Finishing Up on the Roomtrol Device
 
 Now, all that is left is installing the security keys for Roomtrol.  Execute 'ruby security_scripts/encrypt.rb', which will create a key.yml and credentials.yml file after being supplied the username and password of your choosing.  Then, copy key.yml and credentials.yml to the root directory of roomtrol and to tp6/src/security/ .  A note, if you deviate from the "standard" username and password combination, you must also change the password used by CouchDB.  This change can be made in the file /etc/couchdb/local.ini under the 'admins' section.  Just replace the username=hashed-password section there with your own combination.  After this is all done, simply restart the Roomtrol box and the device should boot directly into Roomtrol.
-
-## Set up RVM/Ruby on your administration machine.
-
-Go to the machine you're planning to administer the new Roomtrol controller from.
-
-First, install RVM:
-
-    curl -L https://get.rvm.io | bash -s stable --ruby=1.9.3 --autolibs=enabled
-
-Install Ruby 1.9.3:
-
-     rvm install 1.9.3
-
-Make sure you are using the newly installed Ruby 1.9.3:
-
-     rvm use 1.9.3
-
-Install gems for deployment:
-
-     gem install rake bundler
-
-
-## Setting up your local machine
-
-
-
-## Deploying roomtrol-daemon
-
-Now that chef-client has run successfully, we have our base system set up. This system the provides all the dependencies(i.e. couchdb, rabbitmq, nginx) that roomtrol-daemon needs to run. However, we have not yet installed Roomtrol itself.
-
-In order to do so, first, clone the roomtrol-daemon repository at imsdev/roomtrol-daemon :
-
-    git clone git@github.com:/imsdev/roomtrol-daemon
-
-For consistency's sake, make sure you've installed the entire bundle of Roomtrol's Ruby dependencies:
-
-    bundle install
-
-Edit servers.json, replacing "roomtrol-dev1.class.wesleyan.edu" with the hostname of whatever controller you are pointing to, i.e. roomtrol-fisk101.class.wesleyan.edu. Servers.json tells our deploy task which machine we're attempting to deploy roomtrol on.
-
-Run the deploy_test rake task, which should zip up roomtrol, transfer it to the machine, unpack it, and attempt to run it for the first time:
-
-     rake deploy_test
-
-Finally, run the deploy_tp rake task, which will transfer the touchscreen web interface to the controller:
-
-     rake deploy_tp 
-
-Plug in a touchscreen to the roomtrol box. X should restart and you should see the "Server disconnect" screen. Roomtrol is installed, but since we haven't configured our CouchDB database yet, it can't yet run.
  
 ## Configure roomtrol-daemon via CouchDB
 
