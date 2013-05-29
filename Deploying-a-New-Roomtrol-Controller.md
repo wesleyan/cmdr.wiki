@@ -36,7 +36,7 @@ Restart the box to make these changes take effect.
 
 ## IF NOT AT WESLEYAN
 
-Assuming we are not at Wesleyan, it is also necessary to copy over the cookbooks that will be necessary, using scp or some such tool.  After this is done, execute the following to install the proper tools.
+Assuming we are not at Wesleyan, it is also necessary to copy over the cookbooks that will be necessary, using scp or some such tool.  After this is done, execute the following from the root directory of the chef-cookbooks to install the proper tools.
 
 ```
 	sudo chef-solo -j roles.json
