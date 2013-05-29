@@ -1,7 +1,7 @@
 ## Preparing the Asus Net Top Box
 
 1. Plug the box into the wall, a VGA or DVI monitor, a keyboard, and the network. 
-2. Find a plain Ubuntu 10.04 Server USB stick. Plug it into the Roomtrol box's back USB port. Power on the machine.
+2. Plug the USB Ubuntu 12.04 stick into the Roomtrol box's back USB port. Power on the machine.
 3. The USB stick setup program usually proceeds through an entire installation of Ubuntu Server without asking any questions. If it does ask a question just hit yes or continue so that it can proceed.
 4. When it restarts after finishing, you should be sitting at a Ubuntu login prompt. Log in using username 'roomtrol' and the labuser password.
 
