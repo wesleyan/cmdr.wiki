@@ -34,13 +34,64 @@ You also need to change /etc/hostname to read:
 
 Restart the box to make these changes take effect.
 
+## IF NOT AT WESLEYAN
+
+Assuming we are not at Wesleyan, it is also necessary to copy over the cookbooks that will be necessary, using scp or some such tool.  After this is done, execute the following to install the proper tools.
+
+```
+	sudo chef-solo -j roles.json
+```
+
+Where roles.json looks like the following
+
+```json
+{
+  "run_list": [  "recipe[apt]",
+          "recipe[sudo]",
+          "recipe[xorg::roomtrol]",
+          "recipe[erlang]",
+          "recipe[rabbitmq::roomtrol]",
+          "recipe[couchdb]",
+          "recipe[roomtrol-randoms::roomtrol]",
+          "recipe[nginx::roomtrol]",
+          "recipe[rvm::roomtrol]" ]
+  "default_attributes": {
+    "authorization": {
+      "sudo": {
+        "users": ["roomtrol"],
+        "passwordless": true
+      }
+    },
+    "rvm": {
+      "global_gems": [ { "name": "bundler" },  { "name": "rake", "version": "0.9.2" } ]
+    }
+  }
+}
+```
+
+## Back To All Instructions
+Assuming this completed successfuly, it is necessary to ensure your private workstation is up-to-date and capable of installing Roomtrol.  You need to install RVM, Ruby version 1.9.3, and then execute the following from the roomtrol-daemon directory.  ENSURE that rvm is actually working or there will be errors.  Your system must also have Java JRE installed (most already will) or this will lead to confusing error messages.  It is also important that in this root directory you create a file called 'servers.json', that looks like the following:
+
+{
+	"test": [ "ROOMTROL_DEVICE_HOSTNAME" ]
+}
+
+``
+	rvm use 1.9.3
+	gem install bundler
+	gem install rake
+	rake deploy test
+``
+
+Now, all that is left is installing the security keys for Roomtrol.  Execute 'ruby security_scripts/encrypt.rb', which will create a key.yml and credentials.yml file after being supplied the username and password of your choosing.  Then, copy key.yml and credentials.yml to the root directory of roomtrol and to tp6/src/security/ .  A note, if you deviate from the "standard" username and password combination, you must also change the password used by CouchDB.  This change can be made in the file /etc/couchdb/local.ini under the 'admins' section.  Just replace the username=hashed-password section there with your own combination.  After this is all done, simply restart the Roomtrol box and the device should boot directly into Roomtrol.
+
 ## Set up RVM/Ruby on your administration machine.
 
 Go to the machine you're planning to administer the new Roomtrol controller from.
 
 First, install RVM:
 
-    curl -L https://get.rvm.io | bash -s stable --ruby
+    curl -L https://get.rvm.io | bash -s stable --ruby=1.9.3 --autolibs=enabled
 
 Install Ruby 1.9.3:
 
@@ -50,60 +101,13 @@ Make sure you are using the newly installed Ruby 1.9.3:
 
      rvm use 1.9.3
 
-Install Chef gem:
+Install gems for deployment:
 
-     gem install chef
+     gem install rake bundler
 
 
 ## Setting up your local machine
 
-We must set up Chef locally, on the machine you're going to deploy from, and register it with the Chef server. 
-
-First, you need to create a .chef directory in your home directory. Then you need to get USERNAME.pem file and a ORGANIZATION-validator.pem. Each of these is only generated once. The USERNAME.pem client key is created upon client creation in the Chef web administration console (http://imsvm.wesleyan.edu:4040 ) . It must be copied and posted into the .chef directory. The validator key was generated when Chef server was first set up. You can copy it from another machine that already has Chef. It should be located at /etc/chef/validation.pem. Copy it to the same location on the new machine.
-
-Then you need to run the following in your home directory:
-
-     knife configure
-
-This will guide you through the process of generating a knife.rb file to set up your local machine as a Chef client. If the process works, the following command should return a list of Chef nodes:
-
-     knife node list
-
-If you are planning to modify the recipes/cookbooks in any way, you must clone the Chef repository:
-
-     git clone git@github.com:/imsdev/roomtrol-chef).
-
-
-## Bootstrapping a node
-
-In order to make a vanilla Ubuntu server install a Roomtrol machine,
-we need first to bootstrap Chef. This can easily be done with the
-following command: 
-
-    knife bootstrap HOSTNAME --distro ubuntu10.04-gems -x roomtrol --sudo -P PASSWORD
-
-Now, the node should be all set up and ready to be deployed to. Verify
-this with the following command:
-
-    knife node list
-
-You should see your new node in that list, though its name may be not
-what you expect. That name is the node's fully-qualified domain name
-(FQDN) and is how we will identify the node in the following commands.
-
-## Deploying to a node
-
-First, add the roomtrol-controller role to the node. This makes it so
-that the node gets all of the recipes associated with being a
-controller.
-
-    knife node run_list add NODE_FQDN "role[roomtrol-controller]"
-
-Finally, log into the node via SSH and run the following command
-         
-    sudo chef-client
-
-And after a (potentially long time) everything should be set up!
 
 
 ## Deploying roomtrol-daemon
