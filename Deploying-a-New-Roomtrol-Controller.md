@@ -35,6 +35,13 @@ You also need to change /etc/hostname to read:
 Restart the box to make these changes take effect.
 
 ## IF NOT AT WESLEYAN
+If you are not at Wesleyan, you will encounter errors at the end of OS installation, since the script pulls some packages from a Wesleyan server.  If this occurs, you can ignore these errors and manually execute the following commands once the system has started to install Chef version 11.4.2 (it is important you use this version as 11.4.4 will cause errors on the APT package.)
+
+```shell
+	wget https://opscode-omnibus-packages.s3.amazonaws.com/ubuntu/11.04/x86_64/chef_11.4.2-1.ubuntu.11.04_amd64.deb
+	sudo dpkg -i chef_11.4.2-1.ubuntu.11.04_amd64.deb
+	rm chef_11.4.2-1.ubuntu.11.04_amd64.deb
+```
 
 Assuming we are not at Wesleyan, it is also necessary to copy over the cookbooks that will be necessary, using scp or some such tool.  After this is done, execute the following from the root directory of the chef-cookbooks to install the proper tools.
 
