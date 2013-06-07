@@ -105,12 +105,12 @@ In order to greatly simplify configuration, we're going to replicate the 'rooms'
 Go to the CouchDB web interface at http://roomtrol-ROOMNUM.class.wesleyan.edu:5984/_utils, login as roomtrol, and create a database 'rooms'.
 
 Run these commands, replacing source roomtrol room and target roomtrol room with the codes for the rooms the boxes are in (ie. allb004, fisk101) and password with the roomtrol password.
-'''
+```
 sudo stop roomtrol-daemon
 
 curl -X POST http://roomtrol-[source roomtrol room].class.wesleyan.edu:5984/_replicate  -d '{"source":"http://roomtrol:[password]@roomtrol-[source roomtrol room].class.wesleyan.edu:5984/rooms", "target":"http://roomtrol:[password]@roomtrol-[target roomtrol room].class.wesleyan.edu:5984/rooms"}' -H "Content-Type: application/json"
-'''
-Go back to the CouchDB web interface, and go to the 'rooms' database, which should now be populated. Change the view to "by_mac", and one document should appear, with the MAC address of the Roomtrol box you replicated the database of. Open this document, and change the fields name, mac, and hostname (roomtrol-[room].class) to those matching the new box. A MAC address for the new Roomtrol box can be found by running '''ifconfig''' in the terminal, and looking for the line '''eth0      Link encap:Ethernet  HWaddr xx:xx:xx:xx:xx:xx'''. This last part is the MAC address.
+```
+Go back to the CouchDB web interface, and go to the 'rooms' database, which should now be populated. Change the view to "by_mac", and one document should appear, with the MAC address of the Roomtrol box you replicated the database of. Open this document, and change the fields name, mac, and hostname (roomtrol-[room].class) to those matching the new box. A MAC address for the new Roomtrol box can be found by running ```ifconfig``` in the terminal, and looking for the line ```eth0      Link encap:Ethernet  HWaddr xx:xx:xx:xx:xx:xx```. This last part is the MAC address.
 
 Just remember that to edit something on the CouchDB page you have to double click it. Also, remember that you must click both the green checkmark and "Save Document" in order to save changes.
 
