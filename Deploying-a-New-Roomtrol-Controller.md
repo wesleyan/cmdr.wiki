@@ -100,15 +100,23 @@ Now, all that is left is installing the security keys for Roomtrol.  Execute ```
  
 ## Configure roomtrol-daemon via CouchDB
 
-Open a web browser, and navigate to the CouchDB web interface at http://roomtrol-ROOMNUM.class.wesleyan.edu:5984/_utils .
+In order to greatly simplify configuration, we're going to replicate the 'rooms' database of an existing Roomtrol controller to our new Roomtrol controller. It can be almost any other box in any room with an AV configuration that's similar to the one to which we're deploying. It's easier, faster, and more likely to succeed if replication is done in the command line. Roomtrol must be stopped while replicating, otherwise it will interfere.
 
-Click on "Replicator" on the side panel.  In order to greatly simplify configuration, we're going to replicate the 'rooms' database of an existing Roomtrol controller to our new Roomtrol controller. It can be almost any other box in any room with an AV configuration that's similar to the one to which we're deploying. So, put the address of a source CouchDB rooms database into the left side of the Replicator page, ex. http://login:password@roomtrol-dev1.class.wesleyan.edu:5984/rooms . Make the destination database the local "rooms" database, where login:password are the authentication details for the source database(usually login: 'roomtrol'. Get someone to tell you the password.). Click Replicate.
+Go to the CouchDB web interface at http://roomtrol-ROOMNUM.class.wesleyan.edu:5984/_utils, login as roomtrol, and create a database 'rooms'.
 
-Go back to the Overview page, and click on "rooms." There should be a bunch of new documents in the Rooms database. Change the view to "by_mac." There should be two mac addresses listed. One is the MAC address of the current box, and the other is the MAC address of the box you replicated from. The document for the current box is an empty configuration that is created by default by roomtrol-daemon when it can't find an existing entry for the MAC address. We want to use the complete configuration we replicated from the other controller as our configuration. So you need to copy the MAC address from the empty configuration into the complete configuration's MAC address field, and delete the empty configuration document. This should be pretty straight-forward using the web interface. Just remember that to edit something on the CouchDB page you have to double click it. Also, remember that you must click both the green checkmark and "Save Document" in order to save changes.
+Run these commands, replacing source roomtrol room and target roomtrol room with the codes for the rooms the boxes are in (ie. allb004, fisk101) and password with the roomtrol password.
+'''
+sudo stop roomtrol-daemon
 
-Finally, we need to restart roomtrol-daemon to take account of the changes we made. Log in via SSH to the box and run the following command:
+curl -X POST http://roomtrol-[source roomtrol room].class.wesleyan.edu:5984/_replicate  -d '{"source":"http://roomtrol:[password]@roomtrol-[source roomtrol room].class.wesleyan.edu:5984/rooms", "target":"http://roomtrol:[password]@roomtrol-[target roomtrol room].class.wesleyan.edu:5984/rooms"}' -H "Content-Type: application/json"
+'''
+Go back to the CouchDB web interface, and go to the 'rooms' database, which should now be populated. Change the view to "by_mac", and one document should appear, with the MAC address of the Roomtrol box you replicated the database of. Open this document, and change the fields name, mac, and hostname (roomtrol-[room].class) to those matching the new box. A MAC address for the new Roomtrol box can be found by running '''ifconfig''' in the terminal, and looking for the line '''eth0      Link encap:Ethernet  HWaddr xx:xx:xx:xx:xx:xx'''. This last part is the MAC address.
 
-     sudo restart roomtrol-daemon
+Just remember that to edit something on the CouchDB page you have to double click it. Also, remember that you must click both the green checkmark and "Save Document" in order to save changes.
+
+Finally, we need to start roomtrol-daemon to take account of the changes we made. Log in via SSH to the box and run the following command:
+
+     sudo start roomtrol-daemon
 
 This will restart roomtrol-daemon, which should be running properly now. In about 10 seconds the touchscreen interface should reconnect to the daemon, and you should be able to use it.
 
