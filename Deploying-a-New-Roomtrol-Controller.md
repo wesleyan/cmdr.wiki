@@ -104,7 +104,7 @@ In order to greatly simplify configuration, we're going to replicate the 'rooms'
 
 Go to the CouchDB web interface at http://roomtrol-ROOMNUM.class.wesleyan.edu:5984/_utils, login as roomtrol, and create a database 'rooms'.
 
-Run these commands, replacing source roomtrol room and target roomtrol room with the codes for the rooms the boxes are in (ie. allb004, fisk101) and password with the roomtrol password.
+SSH into the box and run these commands, replacing source roomtrol room and target roomtrol room with the codes for the rooms the boxes are in (ie. allb004, fisk101) and password with the roomtrol password.
 ```
 sudo stop roomtrol-daemon
 
