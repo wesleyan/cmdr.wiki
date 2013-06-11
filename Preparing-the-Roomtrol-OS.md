@@ -19,4 +19,4 @@ And now it is time to repackage this as an ISO you can burn to disc or flash dri
 	mkisofs -D -r -V "ubuntu-auto" -cache-inodes -J -l -b isolinux/isolinux.bin -c isolinux/boot.cat -no-emul-boot -boot-load-size 4 -boot-info-table -o ~/autoinstall.iso .
 ```
 
-Now, inside your home directory there will be an iso file, autoinstall.iso that you can burn to a USB drive (easily done with unetbootin) to install the correct OS for Roomtrol automatically.  Now, after burning this image to a flash drive, with whatever of the many unix tools you choose, insert this into the device and install this operating system.
+Now, inside your home directory there will be an iso file, autoinstall.iso that you can burn to a USB drive to install the correct OS for Roomtrol automatically.  Startup Disk Creator from Ubuntu does this perfectly.  Now, after burning this image to a flash drive, with whatever of the many unix tools you choose, insert this into the device and install this operating system.
