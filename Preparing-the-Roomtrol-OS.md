@@ -2,9 +2,9 @@ Download Ubuntu Server 12.04 LTS 64-bit
 
 Now mount the ISO with the following commands
 ```shell
-    mkdir ubuntu-12.04
-    sudo mount -o loop ubuntu-12.04.iso ubuntu-12.04
-    chmod -R 777 ubuntu-12.04
+    mkdir ubuntu-12.04-mnt
+    sudo mount -o loop ubuntu-12.04.iso ubuntu-12.04-mnt
+    cp -r ubuntu-12.04-mnt ubuntu-12.04
 ```
 where ubuntu-12.04.iso is the name of the image file.  Now we need to copy the configuration files so that chef and other dependencies will be pre-installed and so the configuration can occur without the user needing to do anything.
 
