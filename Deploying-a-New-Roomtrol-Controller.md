@@ -34,6 +34,8 @@ You also need to change /etc/hostname to read:
         roomtrol-ROOMNUM
 
 Restart the box to make these changes take effect.
+## IF AT WESLEYAN
+Run ```sudo chef-client``` and now you must go into https://ims-chef.wesleyan.edu:8443 and login (or have someone with administrative access login) and add the roomtrol role to this box's node. (The name of the node is your FQDN.)  After that, just run ```sudo chef-client``` and wait until it has completed.
 
 ## IF NOT AT WESLEYAN
 If you are not at Wesleyan, you will encounter errors at the end of OS installation, since the script pulls some packages from a Wesleyan server.  If this occurs, you can ignore these errors and manually execute the following commands once the system has started to install Chef version 11.4.2 (it is important you use this version as 11.4.4 will cause errors on the APT package.)
