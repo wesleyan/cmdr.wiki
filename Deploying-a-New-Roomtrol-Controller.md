@@ -3,6 +3,7 @@
 1. Plug the box into the wall, a VGA or DVI monitor, a keyboard, and the network. 
 2. Plug the USB Ubuntu 12.04 stick into the Roomtrol box's back USB port. Power on the machine.
 3. The USB stick setup program usually proceeds through an entire installation of Ubuntu Server without asking any questions. If it does ask a question just hit yes or continue so that it can proceed.
+4. After it restarts, you will see an "fd0 read error," this is due to the BIOS setting about legacy USB ports, but is necessary for you to use a keyboard, and can be ignored.  Due to the video drivers in the new boxes, after this error, the screen will go dark, then come back up bright but blank.  You have to pull the power plug out and then restart the box.  That will cause it to use a safer resolution, and will solve the problem.  It is a strange solution but it is much easier than messing around in a prompt.
 4. When it restarts after finishing, you should be sitting at a Ubuntu login prompt. Log in using username 'roomtrol' and the labuser password.
 
 ## Add the Asus Box to the Hardware Inventory 
@@ -76,35 +77,30 @@ Where roles.json looks like the following
 }
 ```
 
-## All Instructions: From Your Workstation
-It is also important that in this root directory you create a file called 'servers.json', that looks like the following:
-```json
-{
-	"test": [ "ROOMTROL_DEVICE_HOSTNAME" ]
-}
+## All Instructions: On The Roomtrol Box
+The easiest way to deploy roomtrol is to scp a zipped file over to /var/roomtrol-daemon, and the run the following commands inside that directory.
 ```
-
-It is now necessary to ensure your private workstation is up-to-date and capable of installing Roomtrol.  You must also have the Java JRE installed (most systems have this by default) or you will get cryptic error messages.  Execute the following from your workstation:
-```shell
-curl -L https://get.rvm.io | bash -s stable --ruby=1.9.3 --autolibs=enabled
+sudo /bin/bash --login
 rvm use 1.9.3
-gem install rake bundler
 bundle install
-rake deploy test
-rake deploy tp
+apt-get install default-jre npm
+npm install -g coffee-script
+cd tp6/src
+slinky build -o /var/www/tp6
+cd ../../security_scripts
+ruby encrypt.rb # And enter in your username and password
+cp *yml ../
+mkdir /var/www/tp6/security
+cp *yml /var/www/tp6/security/
 ```
-
-## Finishing Up on the Roomtrol Device
-
-Now, all that is left is installing the security keys for Roomtrol.  Execute ```ruby security_scripts/encrypt.rb```, which will create a key.yml and credentials.yml file after being supplied the username and password of your choosing.  Then, copy key.yml and credentials.yml to the root directory of roomtrol and to tp6/src/security/ .  A note, if you deviate from the "standard" username and password combination, you must also change the password used by CouchDB.  This change can be made in the file /etc/couchdb/local.ini under the 'admins' section.  Just replace the username=hashed-password section there with your own combination.
  
 ## Configure roomtrol-daemon via CouchDB
 
 In order to greatly simplify configuration, we're going to replicate the 'rooms' database of an existing Roomtrol controller to our new Roomtrol controller. It can be almost any other box in any room with an AV configuration that's similar to the one to which we're deploying. It's easier, faster, and more likely to succeed if replication is done in the command line. Roomtrol must be stopped while replicating, otherwise it will interfere.
 
-Go to the CouchDB web interface at http://roomtrol-ROOMNUM.class.wesleyan.edu:5984/_utils, login as roomtrol, and create a database 'rooms'.
+Go to the CouchDB web interface at http://roomtrol-ROOMNUM.class.wesleyan.edu:5984/_utils, login as roomtrol, and create a database 'rooms' and 'roomtrol-users'.
 
-SSH into the box and run these commands, replacing source roomtrol room and target roomtrol room with the codes for the rooms the boxes are in (ie. allb004, fisk101) and password with the roomtrol password.
+SSH into the box and run these commands, replacing source roomtrol room and target roomtrol room with the codes for the rooms the boxes are in (ie. allb004, fisk101) and password with the roomtrol password.  You must run the bottom command both for the rooms DB and for the roomtrol-users DB.
 ```
 sudo stop roomtrol-daemon
 
