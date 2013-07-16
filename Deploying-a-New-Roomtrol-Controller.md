@@ -33,7 +33,7 @@ You also need to change /etc/hostname to read:
 
         roomtrol-ROOMNUM
 
-Restart the box to make these changes take effect.
+Restart the box to make these changes take effect. You can use the command "sudo reboot". You will have to yank the power cord when the screen turns bright again.
 ## IF AT WESLEYAN
 Run ```sudo chef-client``` and now you must go into https://ims-chef.wesleyan.edu:8443 and login (or have someone with administrative access login) and add the roomtrol role to this box's node. (The name of the node is your FQDN.)  After that, just run ```sudo chef-client``` and wait until it has completed.
 
