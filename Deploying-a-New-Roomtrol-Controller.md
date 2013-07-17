@@ -1,7 +1,7 @@
 ## Preparing the Asus Net Top Box
 
 1. Plug the box into the wall, a VGA or DVI monitor, a keyboard, and the network. 
-2. Plug the USB Ubuntu 12.04 stick into the Roomtrol box's back USB port. Power on the machine.
+2. Plug the USB Ubuntu 12.04 stick into the Roomtrol box's back USB port. Power on the machine.Press F8 to enter the boot menu, and select the USB stick. 
 3. The USB stick setup program usually proceeds through an entire installation of Ubuntu Server without asking any questions. If it does ask a question just hit yes or continue so that it can proceed.
 4. After it restarts, you will see an "fd0 read error," this is due to the BIOS setting about legacy USB ports, but is necessary for you to use a keyboard, and can be ignored.  Due to the video drivers in the new boxes, after this error, the screen will go dark, then come back up bright but blank.  You have to pull the power plug out and then restart the box.  Pull the power cord immediately when the menu screen goes bright. That will cause it to use a safer resolution, and will solve the problem.  It is a strange solution but it is much easier than messing around in a prompt.
 4. When it restarts after finishing, you should be sitting at a Ubuntu login prompt. Log in using username 'roomtrol' and the labuser password.
@@ -73,7 +73,21 @@ Where roles.json looks like the following
 ```
 
 ## All Instructions: On The Roomtrol Box
-The easiest way to deploy roomtrol is to scp a zipped file over to /var/roomtrol-daemon, and the run the following commands inside that directory.
+The easiest way to deploy roomtrol is to scp a zipped file over to /var/roomtrol-daemon. To zip a file use 
+```
+tar -czfv <compressed_file>.tar.gz <file>
+```
+To scp the file use:
+```
+scp <file> <username>@<IP address or hostname>:<Destination>
+```
+scp uses the home folder as the destination unless the destination begins with "/". To unzip the compressed file run 
+```
+tar -C <destination> -xzvf <file>.tar.gz 
+```
+In this case the destination will be /var/roomtrol-daemon.
+
+Next cd into /var/roomtrol-daemon and run the following the commands:
 ```
 sudo /bin/bash --login
 rvm use 1.9.3
@@ -105,7 +119,9 @@ Go back to the CouchDB web interface, and go to the 'rooms' database, which shou
 
 Just remember that to edit something on the CouchDB page you have to double click it. Also, remember that you must click both the green checkmark and "Save Document" in order to save changes.
 
-Finally, we need to start roomtrol-daemon to take account of the changes we made. Log in via SSH to the box and run the following command:
+Finally, we need to start roomtrol-daemon to take account of the changes we made. Log in via SSH to the box and cd over to /var/roomtrol-daemon. Run the following commands.
+
+     sudo /bin/bash --login
 
      sudo start roomtrol-daemon
 
