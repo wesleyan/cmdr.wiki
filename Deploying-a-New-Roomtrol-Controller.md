@@ -73,7 +73,7 @@ Where roles.json looks like the following
 ```
 
 ## All Instructions: On The Roomtrol Box
-The easiest way to deploy roomtrol is to scp a zipped file over to /var/roomtrol-daemon. To zip a file use 
+The easiest way to deploy roomtrol is to scp a zipped file over to /var/roomtrol-daemon. Clone the github repo and zip it. To zip a file use 
 ```
 tar -czfv <compressed_file>.tar.gz <file>
 ```
