@@ -1,4 +1,4 @@
-Download Ubuntu Server 12.04 LTS 64-bit
+Download Ubuntu Server 12.04 LTS 32-bit
 
 Now mount the ISO with the following commands
 ```shell
@@ -6,11 +6,11 @@ Now mount the ISO with the following commands
     sudo mount -o loop ubuntu-12.04.iso ubuntu-12.04-mnt
     cp -r ubuntu-12.04-mnt ubuntu-12.04
 ```
-where ubuntu-12.04.iso is the name of the image file.  Now we need to copy the configuration files so that chef and other dependencies will be pre-installed and so the configuration can occur without the user needing to do anything.
+where ubuntu-12.04.iso is the name of the image file.  Now we need to copy the configuration files so that chef and other dependencies will be pre-installed and so the configuration can occur without the user needing to do anything. The cfg files can be found in the preseed folder of roomtrol-daemon.
 
 ```shell
 	mv txt.cfg ubuntu-12.04/isolinux/
-	mv preeseed.cfg ubuntu-12.04/preseed/
+	mv preseed.cfg ubuntu-12.04/preseed/
 ```
 And now it is time to repackage this as an ISO you can burn to disc or flash drive.
 
