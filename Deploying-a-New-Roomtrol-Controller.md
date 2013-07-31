@@ -33,7 +33,7 @@ You also need to change /etc/hostname to read:
 
         roomtrol-ROOMNUM
 
-Restart the box to make these changes take effect. You can use the command "sudo reboot". You will have to yank the power cord when the screen turns bright again.
+Restart the box to make these changes take effect. You can use the command "sudo reboot". 
 ## IF AT WESLEYAN
 Run ```sudo chef-client``` and now you must go into https://ims-chef.wesleyan.edu:8443 and login (or have someone with administrative access login) and add the roomtrol role to this box's node. (The name of the node is your FQDN.)  After that, just run ```sudo chef-client``` and wait until it has completed.
 
@@ -138,3 +138,14 @@ It is also important to add the box to Zenoss so that we can be alerted if anyth
 * Location (under "more"): /BUILDING/ROOM
 
 The rest can be left as is.
+
+## Troubleshooting
+If roomtrol is not starting, try running sudo bin/roomtrol from /var/roomtrol-daemon to start it manually. If you receive the following error message:
+
+        /usr/local/rvm/rubies/ruby-1.9.3-p429/lib/ruby/site_ruby/1.9.1/rubygems/custom_require.rb:36:in `require': cannot load such file -- bundler (LoadError)
+
+Then run the following commands.
+
+        gem install bundler
+        gem install rake -v 0.9.2.2
+        bundle update rake
