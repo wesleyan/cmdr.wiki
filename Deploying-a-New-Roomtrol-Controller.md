@@ -85,8 +85,6 @@ scp uses the home folder as the destination unless the destination begins with "
 ```
 tar -C <destination> -xzvf <file>.tar.gz 
 ```
-In this case the destination will be /var/roomtrol-daemon.
-
 Next cd into /var/roomtrol-daemon and run the following the commands:
 ```
 sudo /bin/bash --login
