@@ -20,3 +20,5 @@ And now it is time to repackage this as an ISO you can burn to disc or flash dri
 ```
 
 Now, inside your home directory there will be an iso file, autoinstall.iso that you can burn to a USB drive to install the correct OS for Roomtrol automatically.  Startup Disk Creator from Ubuntu does this perfectly.  Now, after burning this image to a flash drive, with whatever of the many unix tools you choose, insert this into the device and install this operating system.
+
+If you are preparing a USB, you can just burn the Ubuntu Server image on to the USB with Startup Disk Creator, then manually drag and drop preseed.cfg and txt.cfg into their respective folders manually.
