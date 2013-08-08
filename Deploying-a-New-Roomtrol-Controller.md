@@ -147,3 +147,5 @@ Then run the following commands.
         gem install bundler
         gem install rake -v 0.9.2.2
         bundle update rake
+
+If gem install bundler produces a warning, make sure you are using 1.9.3-p448 not 1.9.3-p429, as it seems to make a difference.
