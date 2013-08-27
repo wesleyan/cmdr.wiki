@@ -1,4 +1,5 @@
 Download Ubuntu Server 12.04.2 LTS 32-bit
+
 (Note: There is a 12.04.3 but the kernel installed with this version caused problems with the touchscreen.
 Until a solution is found, we recommend using 12.04.2.)
 
