@@ -44,6 +44,9 @@
 ## PAC (pac)
 * 002
 
+## Russell House (rhouse)
+* Millett Room (no number)
+
 ## Theater Studios (tst)
 * 101
 
