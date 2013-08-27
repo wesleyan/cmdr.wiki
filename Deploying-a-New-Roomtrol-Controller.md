@@ -3,7 +3,7 @@
 1. Plug the box into the wall, a VGA or DVI monitor, a keyboard, and the network. 
 2. Turn on the machine and enter the BIOS (press F2 when the Asus splash screen first appears). Press
 enter to load previous values. Using the keyboard, navigate to the "Advanced" settings tab and change
-"Restore AC Power Loss" to "Power On". Save the changes and reset, then turn off the machine.
+"Restore AC Power Loss" to "Power On". Save the changes and reset and then turn off the machine.
 2. Plug the USB Ubuntu 12.04 stick into the Roomtrol box's back USB port. Power on the machine.Press F8 to enter the boot menu, and select the USB stick. 
 3. The USB stick setup program usually proceeds through an entire installation of Ubuntu Server without asking any questions. If it does ask a question just hit yes or continue so that it can proceed.
 4. After it restarts, you will see an "fd0 read error," this is due to the BIOS setting about legacy USB ports, but is necessary for you to use a keyboard, and can be ignored.  Due to the video drivers in the new boxes, after this error, the screen will go dark, then come back up bright but blank.  You have to pull the power plug out and then restart the box.  Pull the power cord immediately when the menu screen goes bright. That will cause it to use a safer resolution, and will solve the problem.  It is a strange solution but it is much easier than messing around in a prompt.
