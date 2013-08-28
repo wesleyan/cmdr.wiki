@@ -11,7 +11,6 @@
 * Beckham Hall
 
 ## Exley (scie)
-* 309
 * 339
 * 509a
 
