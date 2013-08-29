@@ -29,6 +29,6 @@ h3. Fine grain
 
 h2. Initial design
 
-!https://github.com/imsdev/roomtrol-daemon/downloads/monitor.003.png!
+!https://github.com/downloads/imsdev/roomtrol-daemon/monitor.003.png!
 
-!https://s3.amazonaws.com/github/downloads/imsdev/roomtrol-daemon/monitor_page.png?AWSAccessKeyId=AKIAISTNZFOVBIJMK3TQ&Expires=1367593416&Signature=X%2BujK3YJYHKfFLiUK1hSkaBbm0A%3D!
+!https://github.com/downloads/imsdev/roomtrol-daemon/monitor_page.png!
