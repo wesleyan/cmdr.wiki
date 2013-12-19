@@ -12,7 +12,7 @@
 
 ## Exley (scie)
 * 339
-* 509a
+* 509a   (roomtrol-sc509a.class.wesleyan.edu)
 
 ## Exley (esc)
 * 58
