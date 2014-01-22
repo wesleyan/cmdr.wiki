@@ -12,7 +12,7 @@ Now mount the ISO with the following commands
 where ubuntu-12.04.iso is the name of the image file.  Now we need to copy the configuration files so that chef and other dependencies will be pre-installed and so the configuration can occur without the user needing to do anything. The cfg files can be found in the preseed folder of roomtrol-daemon.
 
 ```shell
-	mv txt.cfg ubuntu-12.04/isolinux/
+	mv isolinux.cfg ubuntu-12.04/isolinux/
 	mv preseed.cfg ubuntu-12.04/preseed/
 ```
 And now it is time to repackage this as an ISO you can burn to disc or flash drive.
