@@ -14,7 +14,7 @@ a hostname of cmdr-#{room} with #{room} defined as before.
 * 311
 
 ##Beckham Hall (beckham)
-* Beckham Hall
+* Beckham Hall (no number)
 
 ## Exley (scie)
 * 339
