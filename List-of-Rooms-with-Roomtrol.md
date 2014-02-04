@@ -27,7 +27,7 @@ a hostname of cmdr-#{room} with #{room} defined as before.
 * 137
 * 139
 * 141
-* 184 (Woodhead Lounge)
+* 184
 * 309
 * 405
 
