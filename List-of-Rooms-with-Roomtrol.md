@@ -1,5 +1,5 @@
 #
-Rooms typically have a hostname of the form roomtrol-#{room}.class
+Rooms typically have a hostname of the form roomtrol-#{room}
 where #{room} is the building code appended with the room number,
 with exceptions marked in () next to the room number.
 
