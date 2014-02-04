@@ -1,4 +1,10 @@
 #
+Rooms typically have a hostname of the form roomtrol-#{room}.class
+where #{room} is the building code appended with the room number,
+with exceptions marked in () next to the room number.
+
+Rooms marked with a * have been moved to the newer name and have
+a hostname of cmdr-#{room} with #{room} defined as before.
 ## Allbritton (allb)
 
 * 004
