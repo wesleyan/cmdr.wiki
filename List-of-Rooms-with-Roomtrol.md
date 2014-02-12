@@ -24,6 +24,7 @@ a hostname of cmdr-#{room} with #{room} defined as before.
 * 58
 * 72
 * 74
+* 109
 * 137
 * 139
 * 141
