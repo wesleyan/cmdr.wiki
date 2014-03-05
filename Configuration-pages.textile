@@ -3,20 +3,20 @@ Here are some mockups I've made of the configuration pages for WescontrolWeb. Th
 
 h1. General
 
-!{width:50em}https://github.com/downloads/imsdev/roomtrol-daemon/configure-general.png!
+!{width:50em}https://github.com/downloads/wesleyan/cmdr/configure-general.png!
 
 h1. Devices
 
-!{width:400px}https://github.com/downloads/imsdev/roomtrol-daemon/configure-devices.png!
+!{width:400px}https://github.com/downloads/wesleyan/cmdr/configure-devices.png!
 
 h1. Sources
 
-!{width:400px}https://github.com/downloads/imsdev/roomtrol-daemon/configure-sources.png!
+!{width:400px}https://github.com/downloads/wesleyan/cmdr/configure-sources.png!
 
 h1. Actions
 
-!{width:400px}https://github.com/downloads/imsdev/roomtrol-daemon/configure-actions.png!
+!{width:400px}https://github.com/downloads/wesleyan/cmdr/configure-actions.png!
 
 h1. Preview
 
-!{width:400px}https://github.com/downloads/imsdev/roomtrol-daemon/configure-preview.png!
+!{width:400px}https://github.com/downloads/wesleyan/cmdr/configure-preview.png!
