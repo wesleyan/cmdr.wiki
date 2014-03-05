@@ -12,3 +12,4 @@ This is the cmdr wiki, where information about various aspects of cmdr--from pla
 
 #Proposed/work-in-progress projects
 + [[Device Simulator Project]]: A device simulator to enable local testing.
++ [[Watchman Project]]: A hypervisor-esque monitoring system to improve cmdr reliability and recovery from failure.
