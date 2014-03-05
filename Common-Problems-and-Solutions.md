@@ -8,7 +8,8 @@ To fix, delete the folder /var/lib/rabbitmq/mnesia and restart rabbitmq-server
 
 #### Problems with evtouch
 
-```X.Org X Server 1.7.6
+```
+X.Org X Server 1.7.6
 Release Date: 2010-03-17
 X Protocol Version 11, Revision 0
 Build Operating System: Linux 2.6.24-27-server x86_64 Ubuntu
@@ -40,8 +41,8 @@ State: S_ONEANDAHALFTAP	Action: down		Button: 3
 (EE) ioctl EVIOCGNAME failed: Inappropriate ioctl for device
 Unable to query/initialize EVTouch hardware.
 [dix] couldn't enable device 13
-(EE) Couldn't init device "e2i Technology, Inc. USB Touchpanel"```
-
+(EE) Couldn't init device "e2i Technology, Inc. USB Touchpanel"
+```
 
 If you run into problems getting Xorg to start up and see an error similar to the one above it may have something to do with evtouch being installed. In ```/usr/lib/X11/xorg.conf.d/``` there are a few different configuration files. If there is a evtouch one, probably named ```10-evtouch.conf``` rename it or remove it. For example, put it in a bak/ directory in that same location. This was preventing Xorg from working properly even with the evdev driver setting in Xorg.conf. It seemed the Xorg somewhere used this ```10-evtouch.conf``` configuration file, which was missing a MatchDevicePath directive which threw the ```(EE) ioctl EVIOCGNAME failed: Inappropriate ioctl for device``` error. This blog was helpful in troubleshooting: http://www.viitalat.net/index.php/htpc/2010/07/15/lg-1730sf-on-ubuntu-10-04
 
