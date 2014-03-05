@@ -1,7 +1,6 @@
-Download Ubuntu Server 12.04.2 LTS 32-bit
+Download Ubuntu Server 12.04.2 LTS x86 or x86_64 depending on your hardwares.
 
-(Note: There is a 12.04.3 but the kernel installed with this version caused problems with the touchscreen.
-Until a solution is found, we recommend using 12.04.2.)
+(Note: There is a 12.04.3/4 but the kernel installed with this version caused problems with our [Mimo Touch2](http://www.mimomonitors.com/products/mimo-touch2) touchscreen. Until a solution is found, we recommend using 12.04.2)
 
 Now mount the ISO with the following commands
 ```shell
