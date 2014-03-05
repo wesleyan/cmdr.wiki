@@ -5,7 +5,7 @@ This is the cmdr wiki, where information about various aspects of cmdr--from pla
 + [[Common problems and solutions|Common-Problems-and-Solutions]]: A list of problems that might arise and how to resolve them.
 + [[Preparing the cmdr OS]]: How to create the automatic installation media used in a typical cmdr deployment
 + [[Deploying a new cmdr controller|Deploying-a-new-cmdr-controller]]: How to use Chef to deploy to a cmdr controller
-+ [[Writing device drivers|Device]]: how to use Device to write device drivers (taken from the Device docs, which has more information)
++ [[Writing device drivers|Device]]: How to use the Device subclass to write device drivers.
 + [Writing RS-232 device drivers](https://github.com/wesleyan/cmdr-devices/wiki/RS232Device): how to use RS232Device to write drivers for said devices.
 + [[Debugging]]: for debugging
 + [[Using curl to interact with cmdr]]: manipulating and polling devices using curl
