@@ -7,16 +7,16 @@ h1. General
 
 h1. Devices
 
-!{width:400px}https://github.com/downloads/wesleyan/cmdr/configure-devices.png!
+!{width:400px}https://raw.github.com/wesleyan/cmdr-server/mockups/configure-devices.png!
 
 h1. Sources
 
-!{width:400px}https://github.com/downloads/wesleyan/cmdr/configure-sources.png!
+!{width:400px}https://raw.github.com/wesleyan/cmdr-server/mockups/configure-sources.png!
 
 h1. Actions
 
-!{width:400px}https://github.com/downloads/wesleyan/cmdr/configure-actions.png!
+!{width:400px}https://raw.github.com/wesleyan/cmdr-server/mockups/configure-actions.png!
 
 h1. Preview
 
-!{width:400px}https://github.com/downloads/wesleyan/cmdr/configure-preview.png!
+!{width:400px}https://raw.github.com/wesleyan/cmdr-server/mockups/configure-preview.png!
