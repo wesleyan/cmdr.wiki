@@ -1,4 +1,4 @@
-Download Ubuntu Server 12.04.2 LTS x86 or x86_64 depending on your hardwares.
+Download Ubuntu Server 12.04.2 LTS [x86](http://old-releases.ubuntu.com/releases/12.04.1/ubuntu-12.04.2-server-i386.iso) or [x86_64](http://old-releases.ubuntu.com/releases/12.04.1/ubuntu-12.04.2-server-amd64.iso) depending on your hardware needs.
 
 (Note: There is a 12.04.3/4 but the kernel installed with this version caused problems with our [Mimo Touch2](http://www.mimomonitors.com/products/mimo-touch2) touchscreen. Until a solution is found, we recommend using 12.04.2)
 
