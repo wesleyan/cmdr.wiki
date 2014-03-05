@@ -9,3 +9,6 @@ This is the cmdr wiki, where information about various aspects of cmdr--from pla
 + [Writing RS-232 device drivers](https://github.com/wesleyan/cmdr-devices/wiki/RS232Device): how to use RS232Device to write drivers for said devices.
 + [[Debugging]]: for debugging
 + [[Using curl to interact with cmdr]]: manipulating and polling devices using curl
+
+#Proposed/work-in-progress projects
++ [[Device Simulator Project]]: A device simulator to enable local testing.
