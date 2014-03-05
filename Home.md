@@ -1,6 +1,6 @@
 #The cmdr project
 
-This is the cmdr wiki, where information about various aspects of cmdr--from planning docs, to information about writing devices and setting up controllers--is located. All of the pages can be found [here](https://github.com/wesleyan/cmdr/wiki/_pages), but below are some highlights:
+This is the cmdr wiki, where information about various aspects of cmdr--from planning docs to information about writing devices and setting up controllers--is located. All of the pages can be found [here](https://github.com/wesleyan/cmdr/wiki/_pages), but below are some highlights:
 
 + [[Common problems and solutions|Common-Problems-and-Solutions]]: A list of problems that might arise and how to resolve them.
 + [[Preparing the cmdr OS]]: How to create the automatic installation media used in a typical cmdr deployment
