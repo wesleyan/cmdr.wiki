@@ -1,9 +1,9 @@
 Rationale
 ---------
 
-Since roomtrol depends on many external frameworks, it's impossible to verify that
+Since cmdr depends on many external frameworks, it's impossible to verify that
  any of those black-box components is not going to fail at any given point. We could try 
-to anticipate error-prone situations by hard-coding relevant responses into roomtrol, but that would
+to anticipate error-prone situations by hard-coding relevant responses into cmdr, but that would
 result in bloated code, is not going to scale well,
 will not be easily adaptable to changing circumstances, and may still be insufficient in eradicating all possible errors.
 
@@ -18,24 +18,11 @@ actions.
 In order to spot performance issues, the system must be in use.
 But we'd like to detect and fix performance issues before those appear during a lecture. 
 So we use tests. While the classroom is not in use, we simulate common (and uncommon)
-usage case scenarios, during which we monitor the performance of the system. If roomtrol
+usage case scenarios, during which we monitor the performance of the system. If cmdr
 passes those tests successfully, we can be fairly confident that it won't fail
 during the real deal. Tests allow us both to fine-tune our response rules and deal with
 more complicated issues that require changes to the source code, which would be
 very difficult to correct on the spot.
-
-Roadmap
--------
-
-A rough sketch of when I expect to finish each component of the system. 
-I expect the system to be fully functional by the end of the semester.
-
-* Week of 04/04: Finish proposal
-* Week of 04/11: Develop interface, behavior and state frameworks and write some interfaces, behaviors and states
-* Week of 04/18: Develop test framework and write some tests
-* Week of 04/25: Develop rules and actions
-* Week of 05/02: Glue all components together and write user-facing shell
-* Week of 05/09: Test the system
 
 Specification
 ==============
@@ -72,10 +59,10 @@ occuring.
 Tests
 -----
 
-Tests simulate specific roomtrol usage cases (e.g. "open projector 
+Tests simulate specific cmdr usage cases (e.g. "open projector 
 and switch to the VCR") and receive results from multiple
 sources (e.g. polls the projector for its state, checks whether
-database has been updated) to determine whether roomtrol
+database has been updated) to determine whether cmdr
 successfully performed the test, returning success/fail.
 
 The purpose of tests is to identify whether the system works
@@ -130,6 +117,6 @@ to all clients; no reason to allow customization here.
 
 Notes:
 
-Useful for testing this is setting up a SSH tunnel from your local machine to a roomtrol box. This makes localhost:1412 actually send data to roomtrol-host:1412 so you can easily test.
+Useful for testing this is setting up a SSH tunnel from your local machine to a cmdr box. This makes localhost:1412 actually send data to cmdr-host:1412 so you can easily test.
 
-  ssh -NL 1412:localhost:1412 roomtrol@roomtrol-dev1.class
+  ssh -NL 1412:localhost:1412 cmdr@cmdr-dev1.class
