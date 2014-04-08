@@ -3,6 +3,7 @@ cmdr is a low-cost solution to control devices typically found in
 multimedia classrooms. The main project can be found [here](https://github.com/wesleyan/cmdr).
 
 cmdr consists primarily of three parts.
+
 1. [cmdr-daemon](https://github.com/wesleyan/cmdr): This is the main 
     program that controls the devices.
 2. [cmdr-devices](https://github.com/wesleyan/cmdr-devices): The drivers
@@ -101,7 +102,8 @@ found in the actual file documentation.
   This is the main device file that all other devices inherit from.
   It specifies the Domain Specific Language (DSL) that the device
   drivers are written in. More information about writing device
-  drivers can be found in the documentaion.
+  drivers can be found [here](https://github.com/wesleyan/cmdr-devices/wiki/Device).
+  The documentation provides other useful information as well.
 
 * `SocketDevice.rb`
 
