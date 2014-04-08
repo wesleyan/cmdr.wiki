@@ -51,6 +51,7 @@ cmdr is a decently sized project with a Ruby backend and
 JavaScript frontend communicating with websockets. 
 
 The basic flow of command is as follows:
+
 1. A user interacts with the touchscreen. This initiates a request
    which is sent to the backend over a websocket.
 2. The backend receives the message. The message is interpreted
