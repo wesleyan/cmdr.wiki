@@ -121,3 +121,40 @@ found in the actual file documentation.
 
   This class is essentially a mirror of `SocketDevice` except
   that it specifies communication over RS232 serial connections.
+
+##Setting up the Database
+cmdr looks for a `rooms` database. If this database does not exist, 
+cmdr will automatically create it and populate it with some default data.
+The default is very minimal and will not provide enough data for
+cmdr to do anything useful. So let's add some documents.
+
+###Configuring the Database
+**Note:** Currently, configuring the database is a nightmare. Documents have to 
+be manually added and adjusted to whatever is needed. This aspect of cmdr 
+is currently a work in progress. Right now, we suggest using CouchDB's 
+replication features to copy a configured database and make the necessary changes.
+
+The `rooms` database contains various types of documents:
+
+* `building`: This document represents a building. Buildings contain rooms and rooms
+  contain devices.
+* `room`: This document represents a room. It is identified with the MAC address 
+  of the current device running cmdr and lists the devices contained in this 
+  room as well as some metadata.
+* `device`: These documents define the devices belonging to a room. They contain the following
+  fields:
+  * `class`: The type of device. This should be the name of the driver that this device uses.
+  * `belongs_to`: This is the id of the room document that this device belongs to.
+  * `attributes`: Information about a specific device. Configuration of a device
+     should be done inside a `config` hash inside this field.
+* `source`: These documents define the actual inputs/outputs for the room. Example: A
+  pc plugged into the hdmi port is a source.
+  * `name`: The name of the source.
+  * `input`: This defines the channels on the input/output devices to use.
+* `action`: These documents list the options we care about. An action defines something
+  that can happen in the room (eg change to a specific source). All actions are 
+  displayed on the touchscreen.
+  * `name`: The text that displays on the touchscreen.
+  * `settings`: Various settings for the action. 
+    * `source`: The id of the associated source document. When the action is selected,
+    it will change the state of the room to those listed in the document with this id.
