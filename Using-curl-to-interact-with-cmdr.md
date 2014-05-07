@@ -15,8 +15,10 @@ You can check the value of any `state_var` by querying /devices/projector with t
 
 ## Turning projector on or off ##
 To turn a projector *on* send a `post` request to devices/projector/power
+
     curl -XPOST -d '{"value": true}' username:password@localhost:1412/devices/projector/power
 
 To turn a projector *off* send a `post` request to devices/projector/power
+
     curl -XPOST -d '{"value": false}' username:password@localhost:1412/devices/projector/power
 
