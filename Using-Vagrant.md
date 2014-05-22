@@ -9,7 +9,7 @@ curl -O http://ims.wesleyan.edu/vagrant/cmdr-Vagrantfile
 mv cmdr-Vagrantfile Vagrantfile
 ```
 
-Then, we're going to run a single command that will automatically download our base box from [Vagrant Cloud](https://vagrantcloud.com) and provision it appropriately:
+Then, we're going to run a single command that will automatically download our base box from [Vagrant Cloud](https://vagrantcloud.com/wesleyan/cmdr) and provision it appropriately:
 
 ```
 vagrant up
