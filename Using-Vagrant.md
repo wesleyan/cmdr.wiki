@@ -23,7 +23,7 @@ vagrant ssh
 
 Our Vagrantfile fowards internal ports so that they're accessing outside:
 
-*You can access CouchDB on port 5985
-*You can access the cmdr web interface on port 8080
-*You can access websockets on port 8085
-*You can access cmdrHTTP on port 1415
+* You can access CouchDB on port 5985
+* You can access the cmdr web interface on port 8080
+* You can access websockets on port 8085
+* You can access cmdrHTTP on port 1415
