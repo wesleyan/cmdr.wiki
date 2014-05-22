@@ -21,7 +21,7 @@ Now, we'll connect to the box:
 vagrant ssh
 ```
 
-Our Vagrantfile fowards internal ports so that they are accessible outside of Vagrant:
+Our Vagrantfile fowards internal ports so that they are accessible outside of Vagrant on your local host:
 
 * You can access CouchDB on port 5985
 * You can access the cmdr web interface on port 8080
