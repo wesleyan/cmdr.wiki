@@ -9,6 +9,7 @@ This is the cmdr wiki, where information about various aspects of cmdr--from pla
 + [Writing device drivers](https://github.com/wesleyan/cmdr-devices/wiki/Device): How to use the Device subclass to write device drivers.
 + [Writing RS-232 device drivers](https://github.com/wesleyan/cmdr-devices/wiki/RS232Device): how to use RS232Device to write drivers for said devices.
 + [[Using curl to interact with cmdr]]: manipulating and polling devices using curl
++ [[Using Vagrant]]: How to use download and install our Vagrant box to quickly get a fully working development environment.
 
 #Proposed/work-in-progress projects
 + [[Device Simulator Project]]: A device simulator to enable local testing.
