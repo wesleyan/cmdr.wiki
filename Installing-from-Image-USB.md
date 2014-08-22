@@ -4,7 +4,7 @@
 1. After cmdr starts, press `CTRL+ALT+F1` to get to the login screen.
 1. Login with user `cmdr` and the password.
 1. Run `sudo dd if=/dev/sdb of=/dev/sda`.  This will take about 40 minutes.
-1. Restart box and remove drive
+1. After the command finishes, restart the box and remove the USB drive.
 1. Run `ifconfig`, if you see an ethernet device (i.e. `eth0`), continue at the next step, otherwise run `ifconfig -a` and note the number next to the eth device, you should see either `eth0` or `eth1`.  Run `sudo vim /etc/network/interfaces` and replace the name of the eth device with the correct one.
 1. Run `sudo couchdb`.  If you encounter an error about a missing directory at `/var/run/couchdb` run `sudo vim /etc/couchdb/default.ini` and delete the line that mentions that directory.
 1. Set the hostname like described in the other wiki by editing `/etc/hostname` and `/etc/hosts`.
