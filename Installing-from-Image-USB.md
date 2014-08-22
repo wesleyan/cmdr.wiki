@@ -1,6 +1,6 @@
 1. Insert 32 GB USB into drive.
 1. Hold F2 on boot to boot into the USB drive.  The BIOS options page will appear.  If you get the message about load previous values you can select yes or no, it doesn't matter.  Then go to the boot menu and select the 3rd boot device, it should be called `hp 1.0` or something similar.
-1. Press `s` to skip mounting when the error about the swap drive appears.
+1. While booting, you will have to press `s` to skip mounting when the error about the swap drive appears.
 1. After cmdr starts, press `CTRL+ALT+F1` to get to the login screen.
 1. Login with user `cmdr` and the password.
 1. Run `sudo dd if=/dev/sdb of=/dev/sda`.  This will take about 40 minutes.
