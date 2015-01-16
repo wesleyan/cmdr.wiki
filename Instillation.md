@@ -22,4 +22,5 @@ at cmdr root:
 cd security_scripts
 ruby encrypt.rb
 input a username + password for couchdb
+cd ../bin
 ./cmdr
